@@ -85,6 +85,10 @@
         { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "external_directory", "resource": "*", "effect": "deny" },
 
+        // Code Mode dimatikan agar fetch/jaringan tidak menjadi jalan pintas
+        // di luar deny webfetch/websearch.
+        { "action": "execute", "resource": "*", "effect": "deny" },
+
         // Satu-satunya berkas yang boleh ditulis: catatan review.
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "catatan/review_*.md", "effect": "allow" },

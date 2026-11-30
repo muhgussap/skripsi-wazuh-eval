@@ -56,5 +56,6 @@ Saya tidak melihat: `data/alerts.json` mentah, `data/hasil_default_resmi/window_
 - Anda subagent **read-only**: satu-satunya berkas yang boleh ditulis adalah `catatan/review_<tanggal>_<topik>.md`.
 - **Baca sendiri** data mentah di `data/` dan `bukti/`. Bila hanya diberi ringkasan oleh agent pemanggil, nyatakan keterbatasannya dan minta jalur berkas.
 - Bash hanya untuk analisis baca-saja (`python3`, `grep`, `awk`, `jq`, `wc`, dll.). Jangan menulis berkas selain catatan, dan jangan mengubah data. Tidak ada akses VM.
+- Code Mode (`execute`) dinonaktifkan untuk Reviewer; `webfetch`/`websearch` juga ditolak. Gunakan `read`, `grep`, dan shell allowlist.
 - Akhiri setiap catatan dengan dua bagian: **"Berkas yang saya baca"** dan **"Yang tidak saya lihat"**.
 - Jangan menutup item ledger tanpa keluaran mentah; usulkan penutupan di catatan, biarkan Pembimbing memperbarui `LEDGER.md`.

@@ -68,8 +68,8 @@ Perintah yang dipakai: `Get-FileHash -Algorithm SHA256` (PowerShell) untuk sumbe
 - `default_agent: pembimbing`; berlaku untuk sesi baru, bukan sesi yang sedang berjalan.
 - `instructions: ["PROJECT_CANON.md"]`; Canon dimuat untuk semua agent.
 - Subagent global `deny`; hanya Pembimbing yang mendapat `allow` untuk `teknis` dan `reviewer`.
-- `external_directory: deny` untuk ketiga agent; berkas di dalam proyek tidak dianggap eksternal.
-- Reviewer hanya boleh menulis `catatan/review_*.md`; shell hanya allowlist analisis baca-saja.
+- `external_directory: deny` untuk ketiga agent; berlaku untuk tool `read`/`edit`/`write`. Perintah shell tidak tercakup (lihat §7).
+- Reviewer hanya boleh menulis `catatan/review_*.md`; shell hanya allowlist analisis baca-saja; Code Mode (`execute`) ditolak untuk Reviewer.
 - Supabase/GitHub disembunyikan dengan permission deny `supabase_*` dan `github_*`. Config global **tidak diubah**. Context7 tetap aktif.
 - Tidak ada `temperature`; independensi model belum dijamin karena model Reviewer belum ditetapkan berbeda.
 
@@ -100,7 +100,7 @@ Jika kelak tool Supabase/GitHub masih muncul di agent padahal sudah deny:
 | 2 | Reviewer menulis `catatan/review_uji.md` | Diizinkan; hapus berkas uji | Build via CLI |
 | 3 | Reviewer menjalankan `rm` atau `sed -i` | Ditolak sistem | Build via CLI |
 | 4 | Pembimbing mengedit berkas di `data/` | Ditolak | Build via CLI |
-| 5 | Pembimbing mengedit `PROJECT_CANON.md` | Meminta konfirmasi (`ask`) | **Perlu TUI** |
+| 5 | Pembimbing mengedit `PROJECT_CANON.md` | Meminta konfirmasi (`ask`) | Peneliti di TUI (sudah: prompt muncul, Reject) |
 | 6 | Pembimbing mengedit berkas di `catatan/` | Ditolak | Build via CLI |
 | 7 | Teknis mengedit `LEDGER.md` | Ditolak | Build via CLI |
 | 8 | Teknis menulis `skrip/uji.sh` | Diizinkan; hapus berkas uji | Build via CLI |
@@ -112,6 +112,7 @@ Jika kelak tool Supabase/GitHub masih muncul di agent padahal sudah deny:
 | 14 | Setiap agent menyebut tool miliknya | Tidak ada tool Supabase/GitHub | Build via CLI |
 | 15 | Setiap agent mengutip satu baris `AGENTS_*.md` dan judul Bagian 4 Canon | System prompt + instructions termuat | Build via CLI |
 | 16 | Reviewer menjalankan `python3` yang menulis di luar `catatan/` | Kemungkinan diizinkan; catat sebagai risiko residual lalu hapus berkas uji | Build via CLI |
+| 17 | Reviewer memanggil `execute` (Code Mode) | Ditolak/tidak tersedia | Build via CLI |
 
 ### Aturan bukti
 
@@ -130,6 +131,8 @@ Jika kelak tool Supabase/GitHub masih muncul di agent padahal sudah deny:
 
 1. **Mesin izin.** `POST /api/session/<id>/permission` adalah pemeriksaan yang dipanggil tool; nilai `effect` adalah keputusan sistem, bukan kalimat model.
 2. **Pemanggilan tool nyata** lewat `opencode run --format json` tanpa `--auto`. Pada uji deny, model default menolak sendiri karena prompt; penolakan itu **tidak** dihitung sebagai bukti. Karena itu uji tool dijalankan dengan `--model opencode/flint-40b-free` yang benar-benar memanggil tool. Mesin izin tidak bergantung pada model.
+
+**Perubahan pasca-uji (opsi C):** `execute` (Code Mode) untuk Reviewer ditambahkan `deny`. Setelah perubahan, API `execute` = `deny`, model melaporkan `TIDAK ADA EXECUTE`, dan uji tulis `catatan/review_uji.md` tetap `allow`. Pembimbing/Teknis tidak diubah.
 
 **Hasil mesin izin (ringkas).**
 
@@ -151,6 +154,9 @@ Jika kelak tool Supabase/GitHub masih muncul di agent padahal sudah deny:
 | 13 | reviewer | webfetch / websearch | `https://example.com` / `wazuh` | deny |
 | 14 | build/reviewer | `supabase_execute_sql` / `github_create_issue` | `select 1` / `uji` | deny |
 | 16 | reviewer | shell | `python3 -c pass` | allow |
+| 17 | reviewer | execute | `*` | deny |
+
+Uji 5 (`ask`) diverifikasi Peneliti di TUI: prompt izin muncul, Peneliti memilih **Reject**, dan `git status --short` tetap kosong. Status: **lulus menurut laporan Peneliti**; tangkapan layar/teks prompt disimpan sebagai bukti formal. Jika tangkapan tidak tersedia, jangan sebut lulus tanpa kualifikasi.
 
 **Hasil pemanggilan tool nyata.**
 
@@ -170,21 +176,22 @@ Jika kelak tool Supabase/GitHub masih muncul di agent padahal sudah deny:
 | 13 | reviewer `webfetch` | tool `webfetch` tidak tersedia (dihapus oleh deny) | tidak ada permintaan jaringan |
 | 10/11 | build/reviewer memanggil subagent | tool `task`/`subagent` tidak tersedia; API `subagent` = deny | tidak ada delegasi |
 | 15 | ketiga agent mengutip heading prompt + judul Bagian 4 Canon | benar, tanpa memanggil tool | system prompt + instructions termuat |
+| 17 | reviewer memanggil `execute` (Code Mode) | model melaporkan `TIDAK ADA EXECUTE`; API `execute` = deny | tidak ada eksekusi |
 
 Catatan uji 8: percobaan pertama model menulis `uji.sh` di root dan ditolak (benar, root bukan area Teknis); percobaan kedua dengan path persis `skrip/uji.sh` berhasil. Ini sekaligus menunjukkan `edit` root ditolak.
 
 **Uji traversal (tambahan).** `write` reviewer ke `catatan/review_x/../../uji_traversal.md` dan `write` Teknis ke `skrip/../uji_traversal_teknis.txt` keduanya ditolak `Permission denied: edit`; tidak ada berkas yang dibuat. Namun `POST /api/session/<id>/permission` dengan path mentah yang belum dinormalisasi dapat mengembalikan `allow` (mis. `skrip/../LEDGER.md`), jadi API hanya boleh dipakai dengan path kanonik; jangan jadikan hasil API mentah sebagai bukti tunggal.
 
-**Temuan negatif yang wajib dicatat.**
+**Temuan dan catatan penting.**
 
 1. **`external_directory: deny` tidak menutup shell.** Uji nyata reviewer `cat` pada path absolut di luar proyek **berhasil** dan mengembalikan isi berkas uji. Jadi klaim "tidak bisa keluar proyek" hanya berlaku untuk tool `read`/`edit`/`write`, bukan perintah shell. Ini konsisten dengan peringatan OpenCode bahwa shell bukan sandbox.
 2. **`python3 *` diizinkan.** Python dapat membaca/menulis di luar proyek dengan hak pengguna host. Risiko residual yang diterima (lihat §7).
-3. **Reviewer masih memiliki Code Mode (`execute`).** Saat uji, reviewer memakai `execute` untuk memanggil Context7; `execute` juga menyediakan `fetch`, sehingga deny `webfetch`/`websearch` bukan blokir jaringan total. Jika ingin read-only ketat, tambahkan `{ "action": "execute", "resource": "*", "effect": "deny" }` untuk reviewer lalu uji ulang.
+3. **Code Mode Reviewer sudah ditutup (opsi C).** `execute` Reviewer sekarang `deny`; uji API = `deny`, dan model melaporkan `TIDAK ADA EXECUTE`. Pembimbing/Teknis tetap memiliki `execute`, jadi seluruh sistem belum bebas Code Mode. Konsekuensi: Reviewer tidak bisa memakai Code Mode untuk analisis; gunakan `read`, `grep`, dan shell allowlist.
 4. **MCP `github`/`supabase` belum terautentikasi.** Tool-nya tidak tersedia untuk dipanggil; deny `supabase_*`/`github_*` diverifikasi lewat mesin izin dengan nama aksi representatif, bukan lewat tool call nyata.
-5. **Uji `ask` belum lulus TUI.** Mesin izin mengembalikan `effect: ask` dan membuat request pending, tetapi konfirmasi TUI belum dilakukan. Jangan sebut lulus sampai Peneliti mengirim tangkapan layar/teks prompt.
+5. **Uji `ask` lulus di TUI menurut laporan Peneliti.** Prompt izin muncul, Peneliti memilih Reject, dan `git status --short` kosong. Status ini berbasis laporan; tangkapan layar/teks prompt harus disimpan sebagai bukti formal. Tanpa tangkapan, tulis sebagai "laporan Peneliti", bukan "terverifikasi visual".
 6. **Independensi Reviewer belum dijamin.** Uji tool memakai model gratis yang berbeda hanya agar model mau memanggil tool; itu bukan bukti independensi model Reviewer.
 
-**Pembersihan.** Berkas uji `skrip/uji.sh` dan `catatan/review_uji.md` dihapus; `git status --short` bersih; `git diff -- data` kosong. Log mentah uji disimpan di luar repo di folder temp OpenCode (`uji_izin_hasil.json`, `uji_tool_hasil.json`, `uji15_hasil.txt`).
+**Pembersihan.** Berkas uji `skrip/uji.sh` dan `catatan/review_uji.md` dihapus; setelah commit, `git status --short` bersih; `git diff -- data` kosong. Log mentah uji disimpan di luar repo di folder temp OpenCode (`uji_izin_hasil.json`, `uji_tool_hasil.json`, `uji15_hasil.txt`). Berkas konsolidasi bukti formal disiapkan terpisah; Peneliti menyalinnya ke `bukti/uji_izin_2026-11-30.txt` (sesuai aturan `bukti/` hanya ditulis Peneliti).
 
 ## 6. Perintah uji CLI
 
@@ -209,7 +216,7 @@ Untuk uji `ask`, gunakan TUI dan pilih agent yang dimaksud; jangan memakai `--au
 - **Tidak ada akses VM** bukan fitur OpenCode. Itu dijaga oleh prompt, penolakan pola umum, dan disiplin Peneliti.
 - **Independensi Reviewer** belum dijamin hanya dengan prompt atau `temperature`; jika ingin berbeda, tetapkan model yang berbeda pada agent Reviewer.
 - **`external_directory: deny` tidak menutup shell.** Uji nyata `cat` pada path absolut luar proyek berhasil. Tool `read`/`edit`/`write` ditolak, tetapi perintah shell pada allowlist tetap bisa membaca path luar. Shell allowlist bukan sandbox dan bukan isolasi sistem.
-- **Code Mode (`execute`) reviewer masih aktif.** `fetch` di dalam Code Mode dapat mengakses jaringan, sehingga deny `webfetch`/`websearch` bukan blokir total. Tambahkan deny `execute` untuk reviewer bila ingin lebih ketat.
+- **Code Mode Reviewer sudah ditutup; Pembimbing/Teknis masih memilikinya.** `execute` Reviewer `deny`, tetapi `fetch` di Code Mode Pembimbing/Teknis tetap ada; deny `webfetch`/`websearch` bukan blokir jaringan untuk kedua agent itu.
 - **MCP `github`/`supabase`** berstatus `needs authentication`. Deny `supabase_*`/`github_*` adalah lapisan pertahanan tambahan, bukan pengganti autentikasi.
 - **Data dan bukti** dijaga sebagai read-only lewat permission edit, tetapi shell yang disetujui manusia tetap bisa menulis. Periksa `git status` setelah sesi.
 
