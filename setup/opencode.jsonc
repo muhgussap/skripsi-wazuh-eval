@@ -1,0 +1,109 @@
+{
+  // Letakkan di ROOT proyek skripsi (sejajar dengan PROJECT_CANON.md).
+  // PENTING: skema di bawah ditulis dari pengetahuan saya tentang OpenCode dan belum diuji pada
+  // versi Anda. Cocokkan dengan https://opencode.ai/docs/agents dan /docs/permissions,
+  // lalu jalankan daftar uji di SETUP_OPENCODE.md sebelum mempercayai izin ini.
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "pembimbing",
+
+  // Dimuat untuk SEMUA agent. AGENTS.md di root juga dimuat otomatis oleh OpenCode.
+  "instructions": ["PROJECT_CANON.md"],
+
+  // Nonaktifkan MCP global yang tidak relevan bagi proyek ini.
+  // Ganti nama kunci agar sama dengan config global Anda (cek: `opencode mcp list`).
+  "mcp": {
+    "supabase": { "enabled": false },
+    "github": { "enabled": false }
+  },
+
+  "agent": {
+    // ---------------- PRIMARY ----------------
+    "pembimbing": {
+      "description": "Koordinator metodologi, penulisan, dan persiapan sidang skripsi Wazuh",
+      "mode": "primary",
+      "prompt": "{file:./AGENTS_PEMBIMBING.md}",
+      "permission": {
+        // Aturan terakhir yang cocok menang: yang umum di atas, yang khusus di bawah.
+        "edit": {
+          "*": "deny",
+          "*.md": "allow",
+          "AGENTS*.md": "ask",
+          "PROJECT_CANON.md": "ask",
+          "catatan/**": "deny",
+          "data/**": "deny",
+          "bukti/**": "deny"
+        },
+        "bash": {
+          "*": "ask",
+          "ssh *": "deny",
+          "scp *": "deny",
+          "sftp *": "deny",
+          "rsync *": "deny",
+          "rm *": "deny"
+        },
+        "webfetch": "deny",
+        // Hanya Pembimbing yang boleh mendelegasikan.
+        "task": { "*": "deny", "teknis": "allow", "reviewer": "allow" }
+      }
+    },
+
+    // ---------------- TEKNIS: bisa dipilih langsung ATAU dipanggil ----------------
+    "teknis": {
+      "description": "Menyusun skrip dan rule Wazuh, memverifikasi temuan dengan data mentah (tanpa akses VM)",
+      "mode": "all",
+      "prompt": "{file:./AGENTS_PARTNER.md}",
+      "permission": {
+        "edit": {
+          "*": "deny",
+          "skrip/**": "allow",
+          "rules/**": "allow"
+        },
+        "bash": {
+          "*": "ask",
+          "ssh *": "deny",
+          "scp *": "deny",
+          "sftp *": "deny",
+          "rsync *": "deny",
+          "rm *": "deny"
+        },
+        "webfetch": "ask",
+        "task": { "*": "deny" }
+      }
+    },
+
+    // ---------------- REVIEWER: independen, hampir read-only ----------------
+    "reviewer": {
+      "description": "Menguji validitas metodologi, statistik, dan risiko kebocoran data. Dapat dipanggil langsung dengan @reviewer.",
+      "mode": "subagent",
+      "prompt": "{file:./AGENTS_REVIEWER.md}",
+      // Opsional: pilih model yang BERBEDA dari Pembimbing agar kesalahannya tidak berkorelasi.
+      // "model": "provider/model-id",
+      "temperature": 0.1,
+      "permission": {
+        // Satu-satunya yang boleh ditulis: catatan review.
+        "edit": { "*": "deny", "catatan/review_*.md": "allow" },
+        // Allowlist analisis baca-saja. Catatan: python3 secara teknis bisa menulis berkas;
+        // batasannya juga ditegakkan oleh prompt dan git (lihat SETUP_OPENCODE.md).
+        "bash": {
+          "*": "deny",
+          "python3 *": "allow",
+          "grep *": "allow",
+          "awk *": "allow",
+          "sed -n *": "allow",
+          "jq *": "allow",
+          "wc *": "allow",
+          "head *": "allow",
+          "tail *": "allow",
+          "sort *": "allow",
+          "uniq *": "allow",
+          "cat *": "allow",
+          "ls *": "allow",
+          "date *": "allow",
+          "sha256sum *": "allow"
+        },
+        "webfetch": "deny",
+        "task": { "*": "deny" }
+      }
+    }
+  }
+}

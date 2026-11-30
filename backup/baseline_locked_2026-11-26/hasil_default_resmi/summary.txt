@@ -1,0 +1,20 @@
+HASIL EVALUASI (unit analisis = iterasi, ambang level >= 5)
+================================================================
+TP=10  FN=20  FP=10  TN=0
+Detection Rate / Recall : 33.33%
+False Positive Rate     : 100.00%
+Precision               : 50.00%
+F1-Score                : 40.00%
+
+Per skenario:
+Skenario                    TP    FN    FP    TN
+BENIGN                       0     0    10     0
+TEST-T1046                   0    10     0     0
+TEST-T1059.004               0    10     0     0
+TEST-T1110.001              10     0     0     0
+
+Total alert dibaca           : 384
+Alert pra/post-eksperimen    : 184 (diabaikan via --since/--until)
+Alert di bawah ambang        : 63 (diabaikan)
+Alert tak teratribusi        : 0  <-- HARUS 0; bila >0 berarti
+                               ada alert di luar jendela marker / jam VM tidak sinkron
