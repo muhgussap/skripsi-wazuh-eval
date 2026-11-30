@@ -1,0 +1,115 @@
+{
+  // Konfigurasi proyek Skripsi. Bentuk V2: agents/system/permissions.
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "pembimbing",
+
+  // Canon dimuat untuk semua agent. AGENTS.md di root dimuat otomatis.
+  "instructions": ["PROJECT_CANON.md"],
+
+  // Aturan global: tidak ada agent yang boleh mendelegasikan, kecuali
+  // Pembimbing (allow khusus di bawah). Supabase/GitHub disembunyikan lewat
+  // permission deny; config global tidak diubah.
+  "permissions": [
+    { "action": "subagent", "resource": "*", "effect": "deny" },
+    { "action": "supabase_*", "resource": "*", "effect": "deny" },
+    { "action": "github_*", "resource": "*", "effect": "deny" }
+  ],
+
+  "agents": {
+    // ---------------- PRIMARY ----------------
+    "pembimbing": {
+      "description": "Koordinator metodologi, penulisan, dan persiapan sidang skripsi Wazuh",
+      "mode": "primary",
+      "system": "{file:./AGENTS_PEMBIMBING.md}",
+      "permissions": [
+        // Hanya Pembimbing yang boleh mendelegasikan.
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "teknis", "effect": "allow" },
+        { "action": "subagent", "resource": "reviewer", "effect": "allow" },
+
+        // Tidak boleh keluar dari folder proyek.
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+
+        // Dokumen root boleh ditulis; catatan/data/bukti tidak.
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*.md", "effect": "allow" },
+        { "action": "edit", "resource": "AGENTS*.md", "effect": "ask" },
+        { "action": "edit", "resource": "PROJECT_CANON.md", "effect": "ask" },
+        { "action": "edit", "resource": "catatan/**", "effect": "deny" },
+        { "action": "edit", "resource": "data/**", "effect": "deny" },
+        { "action": "edit", "resource": "bukti/**", "effect": "deny" },
+
+        // Shell boleh, tetapi perintah VM/penghapusan ditolak.
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "ssh *", "effect": "deny" },
+        { "action": "shell", "resource": "scp *", "effect": "deny" },
+        { "action": "shell", "resource": "sftp *", "effect": "deny" },
+        { "action": "shell", "resource": "rsync *", "effect": "deny" },
+        { "action": "shell", "resource": "rm *", "effect": "deny" },
+
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
+      ]
+    },
+
+    // ---------------- TEKNIS: bisa dipilih langsung ATAU dipanggil ----------------
+    "teknis": {
+      "description": "Menyusun skrip dan rule Wazuh, memverifikasi temuan dengan data mentah (tanpa akses VM)",
+      "mode": "all",
+      "system": "{file:./AGENTS_PARTNER.md}",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+
+        // Hanya skrip dan rule yang boleh ditulis.
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "skrip/**", "effect": "allow" },
+        { "action": "edit", "resource": "rules/**", "effect": "allow" },
+
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "ssh *", "effect": "deny" },
+        { "action": "shell", "resource": "scp *", "effect": "deny" },
+        { "action": "shell", "resource": "sftp *", "effect": "deny" },
+        { "action": "shell", "resource": "rsync *", "effect": "deny" },
+        { "action": "shell", "resource": "rm *", "effect": "deny" },
+
+        { "action": "webfetch", "resource": "*", "effect": "ask" }
+      ]
+    },
+
+    // ---------------- REVIEWER: subagent, hampir read-only ----------------
+    "reviewer": {
+      "description": "Menguji validitas metodologi, statistik, dan risiko kebocoran data. Dapat dipanggil langsung dengan @reviewer.",
+      "mode": "subagent",
+      "system": "{file:./AGENTS_REVIEWER.md}",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+
+        // Satu-satunya berkas yang boleh ditulis: catatan review.
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "catatan/review_*.md", "effect": "allow" },
+
+        // Allowlist analisis baca-saja. Catatan: python3 secara teknis bisa
+        // menulis berkas; batasannya juga ditegakkan oleh prompt dan git.
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "python3 *", "effect": "allow" },
+        { "action": "shell", "resource": "grep *", "effect": "allow" },
+        { "action": "shell", "resource": "awk *", "effect": "allow" },
+        { "action": "shell", "resource": "sed -n *", "effect": "allow" },
+        { "action": "shell", "resource": "jq *", "effect": "allow" },
+        { "action": "shell", "resource": "wc *", "effect": "allow" },
+        { "action": "shell", "resource": "head *", "effect": "allow" },
+        { "action": "shell", "resource": "tail *", "effect": "allow" },
+        { "action": "shell", "resource": "sort *", "effect": "allow" },
+        { "action": "shell", "resource": "uniq *", "effect": "allow" },
+        { "action": "shell", "resource": "cat *", "effect": "allow" },
+        { "action": "shell", "resource": "ls *", "effect": "allow" },
+        { "action": "shell", "resource": "date *", "effect": "allow" },
+        { "action": "shell", "resource": "sha256sum *", "effect": "allow" },
+
+        { "action": "webfetch", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}
