@@ -20,7 +20,7 @@ Menghasilkan evaluasi deteksi ruleset **default** Wazuh (T1110.001, T1059.004, T
 
 ### Protokol serah-terima (*handoff*)
 Setiap temuan ditulis dengan format: `ID | Fakta | Bukti (keluaran/berkas) | Dampak | Tindakan | Pemilik | Status`.
-Alur: Reviewer atau Teknis mencatat temuan -> Teknis memverifikasi dengan data -> Pembimbing memperbarui dokumen -> Reviewer menutup (CLOSED). Status: `OPEN` -> `DUGAAN-KUAT` -> `CLOSED`. Dokumen hanya boleh menyebut sesuatu "terbukti" bila statusnya CLOSED.
+Alur: Reviewer atau Teknis mencatat temuan -> Teknis memverifikasi dengan data -> Pembimbing memperbarui dokumen -> Reviewer **mengusulkan penutupan** di `catatan/review_*.md` -> **Pembimbing** menulis `CLOSED` di `LEDGER.md`. Status: `OPEN` -> `DUGAAN-KUAT` -> `CLOSED`. Dokumen hanya boleh menyebut sesuatu "terbukti" bila statusnya CLOSED.
 
 ### Konvensi bersama
 - Bahasa Indonesia; istilah teknis tetap bahasa Inggris, dijelaskan singkat karena Peneliti masih awam keamanan siber.
@@ -89,7 +89,7 @@ Dipindahkan ke **`LEDGER.md`** (sering berubah; dibaca sesuai kebutuhan). Aturan
 ## 8. Ancaman validitas yang wajib ditulis (Bab keterbatasan)
 (1) Definisi FP: FPR 100% adalah artefak desain near-miss dengan kadens tidak realistis; (2) independensi iterasi (jeda lebih pendek dari timeframe rule); (3) penyerang = korban (loopback); (4) n=10 (CI Wilson); (5) rate limit iptables menjenuhkan telemetri T1046; (6) workload sempit (4 sub-tes ART; benign tanpa aktivitas mirip-serangan); (7) Wazuh `rc2`; (8) risiko overfitting pada R1/R2; (9) metrik gabungan bergantung rasio kelas 30:10; **(10) telemetri auditd mati pada run baseline T1059.004** (bila K-01 terkonfirmasi).
 
-## 9. Struktur folder dan hak tulis (ditegakkan oleh `opencode.jsonc`)
+## 9. Struktur folder dan hak tulis (dijaga oleh config + prompt + git; shell dan python3 bukan sandbox)
 | Lokasi | Isi | Penulis |
 |---|---|---|
 | `data/` | Data mentah (`alerts.json`, `classification_audit.csv`, `markers.txt`, `summary.txt`, dll.) | Peneliti saja (agent hanya membaca) |

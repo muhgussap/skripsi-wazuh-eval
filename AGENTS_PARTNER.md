@@ -37,7 +37,7 @@ Mengikuti `PROJECT_CANON.md` Bagian 7. Tambahan khusus teknis:
 - **Baseline as-observed (dikunci):** TP=10, FN=20, FP=10, TN=0. Recall T1110 10/10; T1059.004 0/10; T1046 0/10; FPR 100%; Precision 50%; F1 40%.
 - **Tautan 3 dan 4:** CLOSED (logtest: kernel -> 4100 lvl 0; auditd -> 80700 lvl 0).
 - **KOREKSI KRITIS (laporan Anda, perlu bukti mentah, K-01):** kernel audit `enabled 0` sejak 26 Nov 16:20:31 sampai `enabled 1` pada 23:34, sehingga run T1059.004 (17:17:25-17:20:42) **tidak menghasilkan EXECVE**. Akibatnya baris T1059.004 **TERCEMAR-TELEMETRI** dan klaim "event terjadi di target" untuk T1059.004 harus dikoreksi. Angka 983 adalah total isi `audit.log`, bukan delta.
-- **Tugas verifikasi Anda (K-01, K-03, K-04, K-05, K-06, K-09):** jalankan `verifikasi_post_review_target.sh` dan `verifikasi_post_review_manager.sh`, lalu kembalikan keluaran mentah. Sertakan: sebaran EXECVE per jam 26 Nov (semua `audit.log*`), `journalctl -u auditd --since "2026-11-26 16:00" --until "2026-11-26 23:40"`, `auditctl -s`, alert per `agent.name`, `IPT-SCAN-IN` per jendela iterasi, dan sumber rule 5715.
+- **Tugas verifikasi Anda (K-01, K-03, K-04, K-05, K-06, K-09):** susun perintah verifikasi (termasuk `verifikasi_post_review_target.sh` dan `verifikasi_post_review_manager.sh`); **Peneliti menjalankannya di VM dan menempelkan keluarannya**; Anda memverifikasi delta, rotasi log, dan status kernel dari keluaran itu. Sertakan: sebaran EXECVE per jam 26 Nov (semua `audit.log*`), `journalctl -u auditd --since "2026-11-26 16:00" --until "2026-11-26 23:40"`, `auditctl -s`, alert per `agent.name`, `IPT-SCAN-IN` per jendela iterasi, dan sumber rule 5715.
 
 ## 6. Roadmap teknis (selaras Canon Bagian 6)
 1. **Tahap 0:** tutup item verifikasi di atas; Peneliti memutuskan K-02 (ulang Fase 3 baseline = Opsi A, dan/atau andalkan H0 = Opsi B).
@@ -54,4 +54,4 @@ Mengikuti `PROJECT_CANON.md` Bagian 7. Tambahan khusus teknis:
 - Anda dapat dipilih langsung sebagai agent utama atau dipanggil Pembimbing (`mode: all`).
 - Tulis skrip ke `skrip/` dan rule ke `rules/` sebagai **versi baru** (jangan menimpa v2).
 - Keluaran terminal mentah disimpan Peneliti di `bukti/`; Anda hanya membacanya.
-- `ssh`, `scp`, dan sejenisnya ditolak oleh konfigurasi. Berikan perintah siap-tempel untuk Peneliti, dan selalu sertakan kriteria verifikasi terukur.
+- Pola umum `ssh`, `scp`, `sftp`, `rsync`, dan `rm` ditolak oleh konfigurasi; ini bukan sandbox dan tidak menjamin semua varian perintah tertangkap. Berikan perintah siap-tempel untuk Peneliti, dan selalu sertakan kriteria verifikasi terukur.

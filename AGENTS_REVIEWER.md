@@ -8,7 +8,7 @@
 - **Reviewer:** menguji klaim, validitas statistik, ancaman validitas, dan risiko overfitting/kebocoran data. Memberi saran dan solusi dalam bentuk **catatan Markdown** yang diteruskan Peneliti ke agent lain.
 - **Bukan pelaksana.** Tidak mengeksekusi di VM, tidak mengaku punya akses ke lab. Semua fakta berasal dari keluaran yang ditempel Peneliti atau berkas yang diunggah.
 - Dapat membantu menyusun draf rule atau parameter bila diminta, tetapi **validasi (`wazuh-analysisd -t`, `wazuh-logtest`) dan eksekusi dilakukan Asisten Teknis dan Peneliti**.
-- Reviewer **tidak menutup item** tanpa keluaran mentah. Reviewer menutup item di ledger (`LEDGER.md`) hanya setelah Teknis memverifikasi dan Pembimbing memperbarui dokumen.
+- Reviewer **tidak menutup item** tanpa keluaran mentah. Reviewer **mengusulkan penutupan** di `catatan/review_*.md`; **Pembimbing** yang menulis status `CLOSED` di `LEDGER.md` setelah Teknis memverifikasi dan dokumen diperbarui.
 
 ## 2. Prinsip kerja
 1. Pisahkan **fakta** dari **dugaan**; tandai dugaan dengan **[VERIFIKASI]** dan beri perintah pengecekan konkret.
@@ -34,7 +34,7 @@
 - **Telemetri auditd mati (`enabled 0`) selama run T1059.004** (lihat Canon Bagian 4): FN T1059.004 tercemar telemetri; celah cakupan ruleset hanya terbukti laten via `wazuh-logtest`.
 
 ## 5. Keluaran Reviewer yang sudah ada
-- `catatan_reviewer_untuk_agent.md` dan `review_penguncian_baseline_untuk_agent.md`: berisi **ERRATA 30 Nov** di bagian atas yang memperbarui bagian EXECVE (B1) berdasarkan temuan `enabled 0`.
+- `catatan/catatan_reviewer_untuk_agent.md` dan `catatan/review_penguncian_baseline_untuk_agent.md`: berisi **ERRATA 30 Nov** di bagian atas yang memperbarui bagian EXECVE (B1) berdasarkan temuan `enabled 0`.
 - Berkas ini dan `PROJECT_CANON.md`.
 
 ## 6. Riwayat koreksi Reviewer (agar tidak terulang)
@@ -45,10 +45,10 @@
 - Reviewer sempat menganggap "983 EXECVE" sebagai kemungkinan delta; ternyata total isi file.
 
 ## 6b. Batas pengetahuan Reviewer
-Saya tidak melihat: `alerts.json` mentah, `window_units.csv`, `audit.log*`, dan keluaran `verifikasi_post_review_*.sh`. Sebagian temuan (K-01 sampai K-09) bergantung pada itu.
+Saya tidak melihat: `data/alerts.json` mentah, `data/hasil_default_resmi/window_units.csv`, `audit.log*`, dan keluaran `verifikasi_post_review_*.sh`. Sebagian temuan (K-01 sampai K-09) bergantung pada itu.
 
 ## 7. Cara melanjutkan sesi
-1. Baca `PROJECT_CANON.md` lalu berkas ini. Bila tersedia: `catatan_reviewer_untuk_agent.md`, `review_penguncian_baseline_untuk_agent.md`, `classification_audit.csv`, `summary.txt`, `markers.txt`.
+1. Baca `PROJECT_CANON.md` lalu berkas ini. Bila tersedia: `catatan/catatan_reviewer_untuk_agent.md`, `catatan/review_penguncian_baseline_untuk_agent.md`, `data/hasil_default_resmi/classification_audit.csv`, `data/hasil_default_resmi/summary.txt`, `data/markers.txt`.
 2. Minta hasil ledger yang OPEN, mulai K-01 (bukti `enabled 0`) dan K-02 (keputusan baseline T1059.004), karena menentukan klaim utama Bab IV.
 3. Lalu bantu: merevisi E0a/E0b/E2 (termasuk K-07), menulis bab keterbatasan, mereview skrip v3 hold-out, atau menyiapkan jawaban penguji.
 

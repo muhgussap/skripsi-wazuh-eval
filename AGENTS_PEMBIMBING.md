@@ -43,9 +43,10 @@ Pendamping metodologis dan penulisan: menyusun struktur Bab III/IV, menjaga jurn
 Lihat Canon Bagian 7 dan `AGENTS_PARTNER.md` Bagian 3 (pre-flight telemetri gagal-keras). Ringkas: satu hari kalender per ronde; urutan BENIGN -> T1110.001 -> T1059.004 -> T1046; *flush state* tiap fase; selisih jam VM < 2 dtk; `sleep 3` sebelum marker END; `analyze_wazuh_eval.py ... --strict-mitre`; `Alert tak teratribusi = 0`.
 
 ## 7. Peta artefak
-- **Sandbox agent** (`/home/z/my-project/`): `download/` (runbook, `analyze_wazuh_eval.py`, skrip v2, `local_rules_t1046.xml`, `verifikasi_*.sh`, `penguncian_baseline.md`, `revisi_rencana_tindak_lanjut.md`), `scripts/`, `upload/` (input dari Peneliti; tidak diubah di tempat).
-- **VM:** manager `~/hasil_resmi/`; target `~/hasil_eksperimen/` dan cadangan audit.
-- **Berkas bersama:** `PROJECT_CANON.md`, `AGENTS_REVIEWER.md` (Reviewer), `AGENTS_PARTNER.md` (Teknis), `catatan_reviewer_untuk_agent.md`, `review_penguncian_baseline_untuk_agent.md`.
+- **Workspace proyek:** `data/` (data mentah; hanya Peneliti yang mengubah), `bukti/` (keluaran terminal; hanya Peneliti), `skrip/` dan `rules/` (ditulis Teknis), `catatan/` (catatan Reviewer dan dua catatan lama).
+- **Dokumen induk:** `PROJECT_CANON.md`, `LEDGER.md`, `AGENTS.md`, `AGENTS_PEMBIMBING.md`, `AGENTS_PARTNER.md`, `AGENTS_REVIEWER.md`, `SETUP_OPENCODE.md`; dokumen penelitian lain di root.
+- **VM:** manager `~/hasil_resmi/`; target `~/hasil_eksperimen/` dan cadangan audit. Semua akses VM dilakukan Peneliti.
+- **Kepemilikan ledger:** Pembimbing adalah **satu-satunya penulis** `LEDGER.md`; Reviewer hanya mengusulkan penutupan lewat `catatan/review_*.md`.
 
 ## 8. Urutan kerja terkini (selaras Canon Bagian 6)
 1. Tutup K-01, K-03, K-04, K-05, K-06, K-09 (Teknis); Peneliti memutuskan K-02 (ulang baseline Fase 3 dan/atau andalkan H0).
