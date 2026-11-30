@@ -1,0 +1,385 @@
+timestamp;rule_id;level;mitre;description;skenario;iterasi;peran
+2026-11-26T01:31:21.273+0800;554;5;;File added to the system.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.239+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.239+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.239+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.310+0800;554;5;;File added to the system.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.325+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.337+0800;554;5;;File added to the system.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.326+0800;554;5;;File added to the system.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.339+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.339+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.349+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.351+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.354+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.357+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.360+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.383+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.384+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.395+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.405+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.427+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.447+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.452+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.463+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.469+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.469+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.471+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.485+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.498+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.498+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.499+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.540+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.540+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.537+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.626+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.633+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.634+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.540+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.630+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.636+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.637+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.639+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.649+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.652+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.655+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.670+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.697+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.698+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.695+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.699+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.704+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.704+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.704+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.705+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.705+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.706+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.693+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.701+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.701+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.706+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.707+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.708+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.708+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.709+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.711+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.713+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.718+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.721+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.718+0800;550;7;T1565.001;Integrity checksum changed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.722+0800;553;7;T1070.004,T1485;File deleted.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.741+0800;553;7;T1070.004,T1485;File deleted.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.740+0800;553;7;T1070.004,T1485;File deleted.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:31:21.743+0800;553;7;T1070.004,T1485;File deleted.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:52:28.115+0800;5503;5;T1110.001;PAM: User login failed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:52:30.117+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:52:36.124+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:52:36.124+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:52:49.445+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T01:52:49.448+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:25:27.446+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:25:27.574+0800;80730;3;;Auditd: SELinux permission check.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:29:49.286+0800;5503;5;T1110.001;PAM: User login failed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:29:51.455+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:30:04.465+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:30:04.695+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:34:05.575+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:34:05.575+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:38:39.850+0800;5503;5;T1110.001;PAM: User login failed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:38:51.867+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:38:51.867+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T05:38:51.867+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:34:14.563+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:34:14.563+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:34:14.563+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:34:14.563+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:34:14.563+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:34:14.563+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:38.305+0800;2903;7;;Dpkg (Debian Package) removed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:38.306+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:38.304+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:52.303+0800;2903;7;;Dpkg (Debian Package) removed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:52.303+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:52.303+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:54.303+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:54.303+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:35:54.303+0800;2903;7;;Dpkg (Debian Package) removed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:09.190+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:09.191+0800;2903;7;;Dpkg (Debian Package) removed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:09.191+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:09.191+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:09.191+0800;2903;7;;Dpkg (Debian Package) removed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:09.190+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:14.338+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:14.380+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:14.380+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:24.709+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:24.711+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:24.710+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.708+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.709+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.709+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.709+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.709+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.709+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.709+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.710+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.710+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.710+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:26.710+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.761+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.762+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.762+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.762+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.762+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.762+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.762+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:36.762+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:46.920+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:46.922+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:46.922+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:46.922+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:46.922+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:56.924+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:56.925+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:56.925+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:56.925+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:56.925+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:56.925+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:36:56.925+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:05.298+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:05.300+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:05.300+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:05.300+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:07.299+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:07.299+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:07.299+0800;2904;7;;Dpkg (Debian Package) half configured.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:37:07.299+0800;2902;7;;New dpkg (Debian Package) installed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:39:19.342+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:39:19.342+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:39:19.342+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:39:34.428+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:39:34.471+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:39:36.429+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:46:58.545+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:46:58.587+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:46:58.587+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:47:29.522+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:47:29.522+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:47:29.522+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:52:14.131+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:52:20.702+0800;502;3;;Wazuh server started.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T16:53:34.670+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter1;FP-EVIDENCE
+2026-11-26T16:53:36.671+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter1;FP-EVIDENCE
+2026-11-26T16:53:38.672+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter1;FP-EVIDENCE
+2026-11-26T16:53:40.671+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter1;FP-EVIDENCE
+2026-11-26T16:53:42.675+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:53:42.675+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:53:42.681+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:54:22.683+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter2;FP-EVIDENCE
+2026-11-26T16:54:24.684+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter2;FP-EVIDENCE
+2026-11-26T16:54:26.686+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter2;FP-EVIDENCE
+2026-11-26T16:54:28.685+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter2;FP-EVIDENCE
+2026-11-26T16:54:30.688+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:54:30.691+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:54:30.698+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:55:10.717+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter3;FP-EVIDENCE
+2026-11-26T16:55:12.717+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter3;FP-EVIDENCE
+2026-11-26T16:55:14.719+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter3;FP-EVIDENCE
+2026-11-26T16:55:16.767+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter3;FP-EVIDENCE
+2026-11-26T16:55:16.814+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:55:16.814+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:55:18.770+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:55:58.782+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter4;FP-EVIDENCE
+2026-11-26T16:56:00.783+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter4;FP-EVIDENCE
+2026-11-26T16:56:02.785+0800;5551;10;T1110;PAM: Multiple failed logins in a small period of time.;BENIGN;iter4;FP-EVIDENCE
+2026-11-26T16:56:04.785+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter4;FP-EVIDENCE
+2026-11-26T16:56:04.787+0800;40112;12;T1078,T1110;Multiple authentication failures followed by a success.;BENIGN;iter4;FP-EVIDENCE
+2026-11-26T16:56:04.788+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:56:06.787+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:56:46.796+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter5;FP-EVIDENCE
+2026-11-26T16:56:48.801+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter5;FP-EVIDENCE
+2026-11-26T16:56:48.801+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter5;FP-EVIDENCE
+2026-11-26T16:56:50.798+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter5;FP-EVIDENCE
+2026-11-26T16:56:52.800+0800;40112;12;T1078,T1110;Multiple authentication failures followed by a success.;BENIGN;iter5;FP-EVIDENCE
+2026-11-26T16:56:52.801+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:56:54.802+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:57:34.816+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter6;FP-EVIDENCE
+2026-11-26T16:57:36.817+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter6;FP-EVIDENCE
+2026-11-26T16:57:36.860+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter6;FP-EVIDENCE
+2026-11-26T16:57:38.837+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter6;FP-EVIDENCE
+2026-11-26T16:57:40.839+0800;40112;12;T1078,T1110;Multiple authentication failures followed by a success.;BENIGN;iter6;FP-EVIDENCE
+2026-11-26T16:57:40.840+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:57:40.850+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:58:20.848+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter7;FP-EVIDENCE
+2026-11-26T16:58:22.850+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter7;FP-EVIDENCE
+2026-11-26T16:58:24.850+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter7;FP-EVIDENCE
+2026-11-26T16:58:26.849+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter7;FP-EVIDENCE
+2026-11-26T16:58:26.852+0800;40112;12;T1078,T1110;Multiple authentication failures followed by a success.;BENIGN;iter7;FP-EVIDENCE
+2026-11-26T16:58:26.854+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:58:28.852+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:59:08.860+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter8;FP-EVIDENCE
+2026-11-26T16:59:10.863+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter8;FP-EVIDENCE
+2026-11-26T16:59:10.863+0800;5551;10;T1110;PAM: Multiple failed logins in a small period of time.;BENIGN;iter8;FP-EVIDENCE
+2026-11-26T16:59:12.861+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter8;FP-EVIDENCE
+2026-11-26T16:59:12.862+0800;40112;12;T1078,T1110;Multiple authentication failures followed by a success.;BENIGN;iter8;FP-EVIDENCE
+2026-11-26T16:59:12.865+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:59:12.874+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T16:59:54.873+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter9;FP-EVIDENCE
+2026-11-26T16:59:56.874+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter9;FP-EVIDENCE
+2026-11-26T16:59:56.916+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter9;FP-EVIDENCE
+2026-11-26T16:59:58.874+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter9;FP-EVIDENCE
+2026-11-26T17:00:00.880+0800;40112;12;T1078,T1110;Multiple authentication failures followed by a success.;BENIGN;iter9;FP-EVIDENCE
+2026-11-26T17:00:00.880+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:00:02.880+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:00:42.887+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter10;FP-EVIDENCE
+2026-11-26T17:00:42.890+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter10;FP-EVIDENCE
+2026-11-26T17:00:44.888+0800;5503;5;T1110.001;PAM: User login failed.;BENIGN;iter10;FP-EVIDENCE
+2026-11-26T17:00:44.888+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;BENIGN;iter10;FP-EVIDENCE
+2026-11-26T17:00:46.890+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:00:46.889+0800;40112;12;T1078,T1110;Multiple authentication failures followed by a success.;BENIGN;iter10;FP-EVIDENCE
+2026-11-26T17:00:46.899+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:02:39.690+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:02:44.704+0800;502;3;;Wazuh server started.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:02:52.921+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:02:52.922+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:06:00.989+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:00.989+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:00.989+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:06:00.989+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:01.031+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:02.978+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:02.978+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:02.979+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:02.982+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:04.979+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter1;TP-EVIDENCE
+2026-11-26T17:06:15.032+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:15.032+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:15.032+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:15.032+0800;5551;10;T1110;PAM: Multiple failed logins in a small period of time.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:16.985+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:16.986+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:16.986+0800;5763;10;T1110;sshd: brute force trying to get access to the system. Authentication failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:16.988+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:18.988+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter2;TP-EVIDENCE
+2026-11-26T17:06:28.990+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:28.993+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:28.995+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:28.996+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:30.988+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:30.990+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:30.991+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:30.993+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:34.995+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter3;TP-EVIDENCE
+2026-11-26T17:06:44.998+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:45.000+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:45.003+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:45.004+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:46.996+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:46.995+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:46.997+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:46.999+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:48.995+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter4;TP-EVIDENCE
+2026-11-26T17:06:57.041+0800;5551;10;T1110;PAM: Multiple failed logins in a small period of time.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:06:57.041+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:06:57.040+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:06:57.040+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:06:58.999+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:06:59.000+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:06:59.001+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:06:59.002+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:07:02.999+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter5;TP-EVIDENCE
+2026-11-26T17:07:13.009+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:13.009+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:13.010+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:13.011+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:15.006+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:15.047+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:15.048+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:15.049+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:17.005+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter6;TP-EVIDENCE
+2026-11-26T17:07:27.014+0800;5551;10;T1110;PAM: Multiple failed logins in a small period of time.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:27.016+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:27.015+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:27.018+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:29.009+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:29.010+0800;5763;10;T1110;sshd: brute force trying to get access to the system. Authentication failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:29.012+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:29.014+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:33.010+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter7;TP-EVIDENCE
+2026-11-26T17:07:43.020+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:43.021+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:43.019+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:43.022+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:45.014+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:45.015+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:45.018+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:45.019+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:47.015+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter8;TP-EVIDENCE
+2026-11-26T17:07:57.068+0800;5551;10;T1110;PAM: Multiple failed logins in a small period of time.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:07:57.068+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:07:57.068+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:07:57.068+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:07:59.019+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:07:59.020+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:07:59.021+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:07:59.022+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:08:03.021+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter9;TP-EVIDENCE
+2026-11-26T17:08:13.026+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:13.026+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:13.026+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:13.029+0800;5503;5;T1110.001;PAM: User login failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:15.025+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:15.027+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:15.031+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:15.076+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:17.025+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;TEST-T1110.001;iter10;TP-EVIDENCE
+2026-11-26T17:08:27.031+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:09:19.035+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:09:23.037+0800;502;3;;Wazuh server started.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:10:43.066+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:10:43.108+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:10:43.108+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:17:25.180+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:17:25.190+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:17:25.190+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:17:27.228+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:17:27.231+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:17:27.232+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:20:46.881+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:20:46.881+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:20:46.883+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:39:21.238+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:39:21.283+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:39:21.283+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:39:25.241+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:39:25.243+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:39:25.243+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:42:54.436+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:42:59.168+0800;502;3;;Wazuh server started.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:48:53.396+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:48:53.439+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:48:53.440+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:54:17.475+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:54:17.487+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:54:17.487+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:54:19.494+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:54:19.507+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:54:19.507+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:56:26.431+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:56:26.434+0800;5501;3;T1078;PAM: Login session opened.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:56:26.435+0800;5502;3;;PAM: Login session closed.;-;-;DIABAIKAN (level<5)
+2026-11-26T17:59:44.483+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T17:59:44.529+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T17:59:44.529+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:00:56.519+0800;5402;3;T1548.003;Successful sudo to ROOT executed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:00:56.563+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:00:56.564+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:01:13.566+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:01:13.565+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:01:13.565+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:03:15.610+0800;5503;5;T1110.001;PAM: User login failed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:03:19.611+0800;5760;5;T1110.001,T1021.004;sshd: authentication failed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:03:23.613+0800;5715;3;T1078,T1021;sshd: authentication success.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:03:23.613+0800;5501;3;T1078;PAM: Login session opened.;-;-;PRA/POST-EKSPERIMEN (diabaikan)
+2026-11-26T18:03:23.614+0800;5502;3;;PAM: Login session closed.;-;-;PRA/POST-EKSPERIMEN (diabaikan)

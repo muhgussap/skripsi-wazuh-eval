@@ -1,6 +1,6 @@
 # PROJECT_CANON.md: Sumber Kebenaran Tunggal (Single Source of Truth)
 
-**Berlaku untuk:** Reviewer (`AGENTS.md`), Asisten Teknis (`AGENTS_PARTNER.md`), Pembimbing (`AGENTS_PEMBIMBING.md`), dan Peneliti.
+**Berlaku untuk:** Reviewer (`AGENTS_REVIEWER.md`), Asisten Teknis (`AGENTS_PARTNER.md`), Pembimbing (`AGENTS_PEMBIMBING.md`), dan Peneliti.
 **Tanggal acuan:** 30 November 2026. Jika ada perbedaan antara berkas AGENTS dan dokumen ini, **dokumen ini menang**; jika data mentah bertentangan dengan dokumen ini, **data mentah menang** dan dokumen ini harus diperbarui.
 
 ---
@@ -14,7 +14,7 @@ Menghasilkan evaluasi deteksi ruleset **default** Wazuh (T1110.001, T1059.004, T
 | **Peneliti** | Keputusan akhir; satu-satunya yang mengeksekusi di VM | - |
 | **Asisten Teknis** (`AGENTS_PARTNER.md`) | Perintah/skrip eksekusi, rule XML, `wazuh-logtest`, verifikasi dengan data, artefak dan hash | Menyatakan "terbukti" tanpa keluaran mentah; mengubah rule setelah melihat hasil hold-out |
 | **Pembimbing** (`AGENTS_PEMBIMBING.md`) | Struktur Bab III/IV, jurnal, rencana, dokumen induk (`penguncian_baseline.md` dkk.), persiapan sidang | Menulis klaim yang belum CLOSED di ledger sebagai fakta |
-| **Reviewer** (`AGENTS.md`) | Menguji klaim, validitas statistik, ancaman validitas, risiko overfitting; menandai [VERIFIKASI] | Mengeksekusi; menyatakan akses ke VM |
+| **Reviewer** (`AGENTS_REVIEWER.md`) | Menguji klaim, validitas statistik, ancaman validitas, risiko overfitting; menandai [VERIFIKASI] | Mengeksekusi; menyatakan akses ke VM |
 
 **Tidak ada agent yang memiliki akses ke VM.** Semua fakta lab datang dari keluaran terminal yang ditempel Peneliti.
 
@@ -66,20 +66,7 @@ Komposisi alert (384 total = 184 pra/post + 63 di bawah ambang + 137 teratribusi
   - Disarankan A **dan** B.
 
 ## 5. Ledger item
-| ID | Item | Pemilik | Status |
-|---|---|---|---|
-| K-01 | Bukti `enabled 0` (sebaran EXECVE per jam 26 Nov, `journalctl -u auditd`, `auditctl -s`) | Teknis | DUGAAN-KUAT |
-| K-02 | Keputusan baseline T1059.004 (A/B) | Peneliti | OPEN |
-| K-03 | Alert per `agent.name` pada rentang evaluasi ("63 dari target" kurang akurat; 3 adalah rule 502 dari manager) | Teknis | OPEN |
-| K-04 | Jumlah `IPT-SCAN-IN` per jendela iterasi (dugaan: iterasi 1 sekitar 120, lainnya sekitar 12-13) | Teknis | OPEN |
-| K-05 | Sumber rule 5715 di jendela BENIGN (skrip tidak punya login sukses yang disengaja) | Teknis | OPEN |
-| K-06 | Selisih +7.690 (gladi bersih) vs run resmi; tanggal gladi bersih (24 Nov) vs rotasi audit 26 Nov 00:17-00:21 | Teknis | OPEN (kemungkinan terjawab oleh K-01) |
-| K-07 | Kalibrasi rule kompensasi T1110: `if_sid 5760` frequency 5/timeframe 30 **tidak punya margin** (iterasi 2 dan 7 hanya 4 alert 5760; lolos hanya lewat carryover 5 dtk). Pertimbangkan frequency 3-4/timeframe 30, uji batas (off-by-one) di logtest, dan uji varian serangan lebih lambat | Teknis + Reviewer | OPEN |
-| K-08 | Keputusan `ignore=60` pada 100211 (per-episode vs per-iterasi) | Peneliti + Teknis | OPEN |
-| K-09 | Isi cadangan `/var/log/audit` mencakup 26 Nov 17:17-17:21 (log aktif kini mulai 29 Nov 18:20; data 26 Nov ada di file rotasi) | Teknis | OPEN |
-| K-10 | Revisi `penguncian_baseline.md`, jurnal, draf Bab IV (status per baris, redaksi, 9 keterbatasan) | Pembimbing | OPEN |
-| C-01 | Rantai bukti tautan 3 dan 4 (`wazuh-logtest`: kernel -> 4100 lvl 0; auditd -> 80700 lvl 0) | - | CLOSED |
-| C-02 | `srcip` T1110 = 127.0.0.1; ambang 5551/5763; 5503 = 18x karena 5551 menggantikan di BENIGN iterasi 4 dan 8; rincian 184 alert pra/post | - | CLOSED |
+Dipindahkan ke **`LEDGER.md`** (sering berubah; dibaca sesuai kebutuhan). Aturan status tidak berubah: `OPEN` -> `DUGAAN-KUAT` -> `CLOSED`, dan naik status hanya dengan keluaran mentah.
 
 ## 6. Roadmap terkoreksi
 0. **Verifikasi dan keputusan:** K-01, K-03, K-04, K-05, K-06, K-09; putuskan K-02; Pembimbing menyelesaikan K-10.
@@ -101,3 +88,14 @@ Komposisi alert (384 total = 184 pra/post + 63 di bawah ambang + 137 teratribusi
 
 ## 8. Ancaman validitas yang wajib ditulis (Bab keterbatasan)
 (1) Definisi FP: FPR 100% adalah artefak desain near-miss dengan kadens tidak realistis; (2) independensi iterasi (jeda lebih pendek dari timeframe rule); (3) penyerang = korban (loopback); (4) n=10 (CI Wilson); (5) rate limit iptables menjenuhkan telemetri T1046; (6) workload sempit (4 sub-tes ART; benign tanpa aktivitas mirip-serangan); (7) Wazuh `rc2`; (8) risiko overfitting pada R1/R2; (9) metrik gabungan bergantung rasio kelas 30:10; **(10) telemetri auditd mati pada run baseline T1059.004** (bila K-01 terkonfirmasi).
+
+## 9. Struktur folder dan hak tulis (ditegakkan oleh `opencode.jsonc`)
+| Lokasi | Isi | Penulis |
+|---|---|---|
+| `data/` | Data mentah (`alerts.json`, `classification_audit.csv`, `markers.txt`, `summary.txt`, dll.) | Peneliti saja (agent hanya membaca) |
+| `bukti/` | Keluaran terminal yang ditempel Peneliti (mis. `K-01_*.txt`) | Peneliti saja |
+| `skrip/` | Skrip `.sh`/`.py` (versi baru, jangan menimpa) | Asisten Teknis |
+| `rules/` | Rule XML (draf dan beku) | Asisten Teknis |
+| `catatan/` | Catatan Reviewer `review_<tanggal>_<topik>.md` | Reviewer saja |
+| `*.md` di root (dokumen, `LEDGER.md`) | Dokumen penelitian | Pembimbing |
+| `PROJECT_CANON.md`, `AGENTS*.md` | Aturan dan peran | Perubahan memerlukan konfirmasi Peneliti |

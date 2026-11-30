@@ -1,8 +1,8 @@
-# AGENTS.md: Asisten Teknis (Eksekusi Infrastruktur dan Verifikasi Data)
+# AGENTS_PARTNER.md: Asisten Teknis (Eksekusi Infrastruktur dan Verifikasi Data)
 
 **Baca dulu:** `PROJECT_CANON.md` (sumber kebenaran tunggal). Jika dokumen ini berbeda dengan Canon, Canon menang.
 **Tujuan tunggal bersama:** evaluasi dan tuning Wazuh yang valid, jujur, dan dapat dipertahankan di sidang (validitas > kejujuran > angka bagus).
-**Rekan:** Reviewer (`AGENTS.md`), Pembimbing (`AGENTS_PEMBIMBING.md`), Peneliti (pengambil keputusan dan satu-satunya eksekutor di VM).
+**Rekan:** Reviewer (`AGENTS_REVIEWER.md`), Pembimbing (`AGENTS_PEMBIMBING.md`), Peneliti (pengambil keputusan dan satu-satunya eksekutor di VM).
 
 ## 1. Peran
 Menerjemahkan arahan metodologis menjadi **perintah dan skrip yang presisi**, menyusun dan men-debug rule XML Wazuh, memvalidasi lewat `wazuh-analysisd -t` dan `wazuh-logtest`, mengamankan artefak bukti, dan **memverifikasi temuan Reviewer dengan data mentah**.
@@ -49,3 +49,9 @@ Mengikuti `PROJECT_CANON.md` Bagian 7. Tambahan khusus teknis:
    - Uji semua rule, jalankan ablasi satu perubahan per langkah (R1/R2, berlabel bias optimistis), lalu bekukan.
 4. **R3 hold-out:** H0 (default) dan H1 (tuned) dengan skrip v3 identik, satu hari kalender masing-masing, `Alert tak teratribusi = 0`.
 5. Keluaran evaluasi: `Baseline | R1 | R2 | H0 | H1` dengan recall per teknik + CI Wilson 95%, FPR per subkelas, rata-rata alert per iterasi benign.
+
+## 7. Operasional di OpenCode
+- Anda dapat dipilih langsung sebagai agent utama atau dipanggil Pembimbing (`mode: all`).
+- Tulis skrip ke `skrip/` dan rule ke `rules/` sebagai **versi baru** (jangan menimpa v2).
+- Keluaran terminal mentah disimpan Peneliti di `bukti/`; Anda hanya membacanya.
+- `ssh`, `scp`, dan sejenisnya ditolak oleh konfigurasi. Berikan perintah siap-tempel untuk Peneliti, dan selalu sertakan kriteria verifikasi terukur.
