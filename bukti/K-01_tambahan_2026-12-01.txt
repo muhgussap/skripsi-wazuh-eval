@@ -1,0 +1,2 @@
+--- TAMBAHAN PASCA-DATA 2026-12-01: record di celah inklusif 1795681231-1795707240 ---
+type=AVC msg=audit(1795681231.802:20227): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=21275 comm="apparmor_parser"

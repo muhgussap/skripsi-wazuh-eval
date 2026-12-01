@@ -1,0 +1,1 @@
+Nov 26 16:20:31 target-server-01 audit[21275]: AVC apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=21

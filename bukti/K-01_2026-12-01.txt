@@ -1,0 +1,209 @@
+bash: /home/targetuser/k01/tambalan_k01_audit.sh: No such file or directory
+==================================================================
+ TAMBALAN K-01 — v1 (2026-12-01)
+ Read-only: tidak mengubah /var/log/audit, /etc/audit, state audit.
+ Tidak memanggil auditctl. .gz hanya dibaca (zcat).
+------------------------------------------------------------------
+ PRA-REGISTRASI AMBANG 4b (ditetapkan SEBELUM data dilihat):
+   EXECVE pertama setelah 2026-11-26 23:34:00 harus muncul
+   paling lambat 2026-11-26 23:44:00 (delta <= 600 detik).
+   Ambang dicetak pada: 2026-12-01T15:28:50+08:00  (epoch 1796110130)
+------------------------------------------------------------------
+ KETERBATASAN BATAS JENDELA — WAJIB masuk daftar keterbatasan skripsi (K-10),
+ bukan sekadar catatan skrip:
+   "Batas jendela inklusif di kedua sisi membuat record pada detik
+    batas (16:20:31 dan 23:34:00) dapat terhitung dua kali di jendela
+    yang bersambung; besaran galat maksimal beberapa record dan tidak
+    mengubah kesimpulan nol."
+   Penerapan di skrip ini (dinyatakan eksplisit agar dapat diaudit):
+     PRE  = [26Nov 00:00:00, 16:20:31)   -> awal inklusif, akhir EKSKLUSIF
+     GAP  = [16:20:31, 23:34:00]         -> KEDUA ujung inklusif
+     POST = (23:34:00, 27Nov 00:00:00]   -> awal EKSKLUSIF, akhir inklusif
+   Konsekuensi jujur: DENGAN konvensi di atas, tidak ada record yang
+   dihitung dua kali di dalam skrip ini. Galat batas muncul saat angka
+   ini dibandingkan dengan skrip v1 yang memakai rentang TERTUTUP di
+   kedua sisi (v1: t >= awal && t <= akhir). Selisihnya diukur pada
+   fixture "audit.log.3" di uji sintetis.
+==================================================================
+
+===== 1. IDENTITAS & LINGKUP =====
+waktu           : 2026-12-01T15:28:50+08:00  (epoch 1796110130)
+zona            : +08 +0800
+host / user     : target-server-01 / root
+LOG_DIR         : /var/log/audit
+BACKUP_DIR      : /home/targetuser/hasil_eksperimen
+
+===== 2. EKSTRAKSI SATU LINTASAN (berkas<TAB>tipe<TAB>epoch) =====
+baris terparse : 164965
+berkas dibaca  : 5
+CATATAN: angka 'total' = ISI BERKAS saat verifikasi, bukan delta run.
+epoch batas    : 26Nov00:00=1795622400  16:20:31=1795681231  23:34:00=1795707240  27Nov00:00=1795708800
+
+===== 3. (a) CAKUPAN BERKAS TERHADAP CELAH =====
+-- audit.log
+   record total=11148 | record 26Nov=0 | pre=0 | gap=0 | post=0
+   record pertama : 1796088324  2026-12-01 09:25:24 +08
+   record terakhir: 1796110130  2026-12-01 15:28:50 +08
+   FLAG: tidak menyentuh 26 Nov   (kombinasi pre=0 gap=0 post=0)
+[RINGKAS] file=audit.log pre=0 gap=0 post=0 d26=0 first_epoch=1796088324 last_epoch=1796110130 flag=tidak_menyentuh_26_Nov
+-- audit.log.1
+   record total=39174 | record 26Nov=0 | pre=0 | gap=0 | post=0
+   record pertama : 1795947603  2026-11-29 18:20:03 +08
+   record terakhir: 1796088324  2026-12-01 09:25:24 +08
+   FLAG: tidak menyentuh 26 Nov   (kombinasi pre=0 gap=0 post=0)
+[RINGKAS] file=audit.log.1 pre=0 gap=0 post=0 d26=0 first_epoch=1795947603 last_epoch=1796088324 flag=tidak_menyentuh_26_Nov
+-- audit.log.2
+   record total=39631 | record 26Nov=10607 | pre=6255 | gap=1 | post=4351
+   record pertama : 1795623687  2026-11-26 00:21:27 +08
+   record terakhir: 1795947603  2026-11-29 18:20:03 +08
+   FLAG: MEMUAT KEDUA SISI CELAH   (kombinasi pre=6255 gap=1 post=4351)
+[RINGKAS] file=audit.log.2 pre=6255 gap=1 post=4351 d26=10607 first_epoch=1795623687 last_epoch=1795947603 flag=MEMUAT_KEDUA_SISI_CELAH
+-- audit.log.3
+   record total=38995 | record 26Nov=38995 | pre=38995 | gap=0 | post=0
+   record pertama : 1795623489  2026-11-26 00:18:09 +08
+   record terakhir: 1795623687  2026-11-26 00:21:27 +08
+   FLAG: hanya sebelum   (kombinasi pre=38995 gap=0 post=0)
+[RINGKAS] file=audit.log.3 pre=38995 gap=0 post=0 d26=38995 first_epoch=1795623489 last_epoch=1795623687 flag=hanya_sebelum
+-- audit.log.4
+   record total=36017 | record 26Nov=36017 | pre=36017 | gap=0 | post=0
+   record pertama : 1795623422  2026-11-26 00:17:02 +08
+   record terakhir: 1795623489  2026-11-26 00:18:09 +08
+   FLAG: hanya sebelum   (kombinasi pre=36017 gap=0 post=0)
+[RINGKAS] file=audit.log.4 pre=36017 gap=0 post=0 d26=36017 first_epoch=1795623422 last_epoch=1795623489 flag=hanya_sebelum
+-- ringkasan kontinuitas cakupan
+[SPANS] jumlah_berkas_melewati_kedua_batas=1 daftar=audit.log.2
+  Arti: minimal satu berkas rentangnya melewati 16:20:31 DAN 23:34:00,
+  sehingga A(gap)=0 tidak dapat dijelaskan oleh 'berkasnya tidak meng-cover jam itu'.
+  CATATAN: berkas yang mengapit celah TETAPI 'record 26Nov=0' adalah tanda
+  paling kuat audit mati (aliran log ada di kedua sisi, kosong di tengah).
+[TOTAL] pre=81267 gap=1 post=4351
+
+===== 4. (b) INVENTARIS CADANGAN + BANDING HASH =====
+df pada BACKUP_DIR:
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  7.9G  2.8G  75% /
+-- entri bernama *audit* (maks 3 level)
+total 33892
+drwxr-x--- 2 root       adm           4096 2026-11-29 18:20:03.253986875 +0800 .
+drwxrwxr-x 8 targetuser targetuser    4096 2026-12-01 15:24:04.702010106 +0800 ..
+-rw-r----- 1 root       adm        1125437 2026-11-30 01:46:22.710370058 +0800 audit.log
+-r--r----- 1 root       adm        8388729 2026-11-29 18:20:03.249987326 +0800 audit.log.1
+-r--r----- 1 root       adm        8388670 2026-11-26 00:21:27.235300756 +0800 audit.log.2
+-r--r----- 1 root       adm        8388662 2026-11-26 00:18:09.217571669 +0800 audit.log.3
+-r--r----- 1 root       adm        8388940 2026-11-26 00:17:02.290422984 +0800 audit.log.4
+-rw-r----- 1 root adm 1125437 2026-11-30 01:46:22.710370058 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log
+-r--r----- 1 root adm 8388729 2026-11-29 18:20:03.249987326 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.1
+-r--r----- 1 root adm 8388670 2026-11-26 00:21:27.235300756 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.2
+-r--r----- 1 root adm 8388662 2026-11-26 00:18:09.217571669 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.3
+-r--r----- 1 root adm 8388940 2026-11-26 00:17:02.290422984 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.4
+total 36776
+drwxr-x--- 3 targetuser targetuser    4096 2026-11-30 14:42:39.629367075 +0800 .
+drwxrwxr-x 8 targetuser targetuser    4096 2026-12-01 15:24:04.702010106 +0800 ..
+-rw-r--r-- 1 targetuser targetuser     703 2026-11-30 15:05:35.300104927 +0800 SHA256SUMS.txt
+-rw-r----- 1 targetuser targetuser 3999373 2026-11-30 13:46:07.896842237 +0800 audit.log
+-r--r----- 1 targetuser targetuser 8388729 2026-11-29 18:20:03.249987326 +0800 audit.log.1
+-r--r----- 1 targetuser targetuser 8388670 2026-11-26 00:21:27.235300756 +0800 audit.log.2
+-r--r----- 1 targetuser targetuser 8388662 2026-11-26 00:18:09.217571669 +0800 audit.log.3
+-r--r----- 1 targetuser targetuser 8388940 2026-11-26 00:17:02.290422984 +0800 audit.log.4
+-rw-r--r-- 1 targetuser targetuser     717 2026-11-30 14:42:37.893377619 +0800 auditctl_l.txt
+-rw-r--r-- 1 targetuser targetuser     360 2026-11-30 14:42:37.937377352 +0800 iptables-save.txt
+-rw-rw-r-- 1 targetuser targetuser   60655 2026-11-30 14:42:39.629367075 +0800 journal_T1046_window.txt
+drwxr-x--- 2 targetuser targetuser    4096 2026-11-26 23:35:07.216907963 +0800 rules.d
+-rw-r----- 1 targetuser targetuser 3999373 2026-11-30 13:46:07.896842237 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log
+-r--r----- 1 targetuser targetuser 8388729 2026-11-29 18:20:03.249987326 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.1
+-r--r----- 1 targetuser targetuser 8388670 2026-11-26 00:21:27.235300756 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.2
+-r--r----- 1 targetuser targetuser 8388662 2026-11-26 00:18:09.217571669 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.3
+-r--r----- 1 targetuser targetuser 8388940 2026-11-26 00:17:02.290422984 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.4
+-rw-r--r-- 1 targetuser targetuser 717 2026-11-30 14:42:37.893377619 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/auditctl_l.txt
+-rw-r----- 1 targetuser targetuser 1013 2026-10-24 01:51:11.626117267 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/rules.d/audit.rules
+total 34524
+drwxr-x--- 2 root       adm           4096 2026-12-01 09:25:24.524022123 +0800 .
+drwxrwxr-x 8 targetuser targetuser    4096 2026-12-01 15:24:04.702010106 +0800 ..
+-rw-r----- 1 root       adm        1770629 2026-12-01 15:24:04.698010173 +0800 audit.log
+-r--r----- 1 root       adm        8388613 2026-12-01 09:25:24.520022450 +0800 audit.log.1
+-r--r----- 1 root       adm        8388729 2026-11-29 18:20:03.249987326 +0800 audit.log.2
+-r--r----- 1 root       adm        8388670 2026-11-26 00:21:27.235300756 +0800 audit.log.3
+-r--r----- 1 root       adm        8388662 2026-11-26 00:18:09.217571669 +0800 audit.log.4
+-rw-r----- 1 root adm 1770629 2026-12-01 15:24:04.698010173 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log
+-r--r----- 1 root adm 8388613 2026-12-01 09:25:24.520022450 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.1
+-r--r----- 1 root adm 8388729 2026-11-29 18:20:03.249987326 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.2
+-r--r----- 1 root adm 8388670 2026-11-26 00:21:27.235300756 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.3
+-r--r----- 1 root adm 8388662 2026-11-26 00:18:09.217571669 +0800 /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.4
+-- sha256 berkas cadangan (termasuk tarball)
+08e8bfa95ac2e1473619b2f45dee381017e9704957779f83a2f59e35cec78112  /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log
+858272eea69efd5ee3a12fb80b908106a2ee027123c209e25bd919080627bdfa  /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.1
+8aa1f1196fd8429470133283941cdcac18c1854beb4bcee89424a26a4f97a00b  /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.2
+0ab985d548d5a4a538182f2a7d6461fd1ad2ea76dca1cc3394a749cf71476079  /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.3
+29af7400b216ed9b8317dcff19ecf5ab92ec824d1af11e165c0360517250be14  /home/targetuser/hasil_eksperimen/audit_backup_20261129/audit.log.4
+da41ad4defc28235633ccd8c7ba17260fa586359a565795708d86bc4001bf86e  /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log
+858272eea69efd5ee3a12fb80b908106a2ee027123c209e25bd919080627bdfa  /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.1
+8aa1f1196fd8429470133283941cdcac18c1854beb4bcee89424a26a4f97a00b  /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.2
+0ab985d548d5a4a538182f2a7d6461fd1ad2ea76dca1cc3394a749cf71476079  /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.3
+29af7400b216ed9b8317dcff19ecf5ab92ec824d1af11e165c0360517250be14  /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/audit.log.4
+b21b7a1b95e2d316c666967a934d498b95684f845330ed438384b82208190af1  /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/auditctl_l.txt
+c3f0fa81aa0dfa69dfb77570065a222e2757dc65c59845ff374eeb04888043c6  /home/targetuser/hasil_eksperimen/audit_backup_20261130_144213/rules.d/audit.rules
+e7386497ebcb2ce3d97c8972c66d1da2b2baac6f13235d13a915de6e7e37390d  /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log
+7ade8c0a1c07c7ed7f4a4269cd65f3ede5aac81217b8d2ae7cd4d8fd1d031f2f  /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.1
+858272eea69efd5ee3a12fb80b908106a2ee027123c209e25bd919080627bdfa  /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.2
+8aa1f1196fd8429470133283941cdcac18c1854beb4bcee89424a26a4f97a00b  /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.3
+0ab985d548d5a4a538182f2a7d6461fd1ad2ea76dca1cc3394a749cf71476079  /home/targetuser/hasil_eksperimen/audit_backup_20261201/audit.log.4
+-- banding berkas ROTASI LIVE vs cadangan
+   (audit.log AKTIF sengaja DIKECUALIKAN: selalu berubah karena efek pengamat)
+[HASH] audit.log.1              SAMA   live=7ade8c0a1c07c7ed7f4a4269cd65f3ede5aac81217b8d2ae7cd4d8fd1d031f2f
+[HASH] audit.log.2              SAMA   live=858272eea69efd5ee3a12fb80b908106a2ee027123c209e25bd919080627bdfa
+[HASH] audit.log.3              SAMA   live=8aa1f1196fd8429470133283941cdcac18c1854beb4bcee89424a26a4f97a00b
+[HASH] audit.log.4              SAMA   live=0ab985d548d5a4a538182f2a7d6461fd1ad2ea76dca1cc3394a749cf71476079
+[HASH-TOTAL] sama=4 beda=0 hilang=0 (audit.log aktif dikecualikan)
+
+===== 5. (c) RIWAYAT BOOT — HIPOTESIS SAJA =====
+PERINGATAN: data ini hanya untuk menguji hipotesis penyebab (mis. reboot
+yang mematikan audit), TIDAK membuktikan status audit.
+-- uptime -s
+2026-11-30 21:54:20
+-- last -x reboot shutdown (20 teratas)
+reboot   system boot  5.15.0-204-gener Mon Nov 30 21:54   still running
+reboot   system boot  5.15.0-204-gener Sun Nov 29 15:19   still running
+shutdown system down  5.15.0-203-gener Fri Nov 27 00:21 - 15:19 (2+14:58)
+reboot   system boot  5.15.0-203-gener Wed Nov 25 23:41 - 00:21 (1+00:39)
+reboot   system boot  5.15.0-203-gener Wed Nov 25 11:44 - 00:21 (1+12:36)
+shutdown system down  5.15.0-203-gener Wed Nov 25 01:27 - 11:44  (10:17)
+reboot   system boot  5.15.0-203-gener Mon Nov 23 22:36 - 01:27 (1+02:51)
+shutdown system down  5.15.0-198-gener Tue Nov 10 21:27 - 22:36 (13+01:08)
+reboot   system boot  5.15.0-198-gener Mon Nov  9 16:31 - 21:27 (1+04:56)
+shutdown system down  5.15.0-198-gener Mon Oct 26 03:22 - 16:31 (14+13:09)
+reboot   system boot  5.15.0-198-gener Sat Oct 24 01:08 - 03:22 (2+02:14)
+shutdown system down  5.15.0-198-gener Fri Oct 23 06:27 - 01:08  (18:41)
+reboot   system boot  5.15.0-198-gener Thu Oct 22 22:31 - 06:27  (07:55)
+reboot   system boot  5.15.0-198-gener Tue Oct 20 01:07 - 06:27 (3+05:19)
+shutdown system down  5.15.0-198-gener Tue Oct 20 01:07 - 01:07  (00:00)
+reboot   system boot  5.15.0-198-gener Tue Oct 20 00:58 - 01:07  (00:08)
+shutdown system down  5.15.0-198-gener Tue Oct 20 01:00 - 00:58  (-00:01)
+reboot   system boot  5.15.0-198-gener Mon Oct 19 22:45 - 01:00  (02:14)
+shutdown system down  5.15.0-198-gener Mon Oct 19 22:41 - 22:45  (00:04)
+reboot   system boot  5.15.0-198-gener Mon Oct 19 18:34 - 22:41  (04:07)
+-- journalctl --list-boots (10 terakhir)
+ -9 cfc0168f52fb4ce0946e5704203ed8fb Tue 2026-10-20 01:00:38 +08—Tue 2026-10-20 01:07:28 +08
+ -8 7f726641caed4bba8cd881c36ac50e2a Tue 2026-10-20 01:07:50 +08—Tue 2026-10-20 01:17:01 +08
+ -7 44fc1ce401dd4a75a736fab6d42a0125 Thu 2026-10-22 22:31:15 +08—Fri 2026-10-23 06:27:02 +08
+ -6 03f80b2ad4134d798a95a5c8c810fe44 Sat 2026-10-24 01:08:02 +08—Mon 2026-10-26 03:22:08 +08
+ -5 f6a1a6d1c8b44ca29e31ad8cb8bdde08 Mon 2026-11-09 16:31:11 +08—Tue 2026-11-10 21:27:34 +08
+ -4 87b9e49c48ac4eb582c4f390b63cd817 Mon 2026-11-23 22:36:37 +08—Wed 2026-11-25 01:27:53 +08
+ -3 e5ecc101694f4434a297fa611a0b54e3 Wed 2026-11-25 11:44:56 +08—Wed 2026-11-25 11:57:24 +08
+ -2 9e3078c121de41e883a26167d58bb849 Wed 2026-11-25 23:41:51 +08—Fri 2026-11-27 00:21:02 +08
+ -1 b28d958176a0482a92cc4eb0829bef78 Sun 2026-11-29 15:19:10 +08—Mon 2026-11-30 15:53:01 +08
+  0 9e916c17bc3147af87a0d7b5ace1d76b Mon 2026-11-30 21:54:33 +08—Tue 2026-12-01 15:29:01 +08
+
+===== 6. (d) EVALUASI PRA-REGISTRASI AMBANG 4b =====
+Ambang: EXECVE pertama setelah 2026-11-26 23:34:00 harus <= 2026-11-26 23:44:00 (delta <= 600 detik)
+[AMBANG4B] fe2=1795707307 fe2_waktu=2026-11-26 23:35:07 +08 delta_detik=67 ambang=600 hasil=LULUS
+  fe2 - 23:34:00 = 1795707307 - 1795707240 = 67 detik
+
+===== 7. RINGKASAN TAMBALAN =====
+execve_di_gap (semua berkas)      = 1
+berkas_melewati_kedua_batas       = 1
+banding_hash sama/beda/hilang     = 4/0/0
+
+CATATAN STATUS: keluaran ini BUKAN penutupan K-01. Syarat tetap: (i) bukti
+mentah di bukti/, (ii) catatan/review_*.md mengusulkan penutupan, (iii) baru
+kemudian Pembimbing menulis CLOSED di LEDGER.md.
+SELESAI (tambalan).
