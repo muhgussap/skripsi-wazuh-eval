@@ -1,0 +1,296 @@
+# PRAREGISTRASI_K01.md — Pra-registrasi Verifikasi K-01
+
+**Versi:** 2 (1 Desember 2026) — **belum di-*commit*; belum ada data K-01 yang dilihat.**
+**Pemilik dokumen:** Pembimbing. **Pengambil keputusan:** Peneliti. **Masukan:** Reviewer (via Peneliti).
+**Rujukan:** `LEDGER.md` (K-01), `PROJECT_CANON.md` Bagian 4 dan 6, `skrip/verifikasi_k01_audit.sh` (beku, `B91A5175…D415B1`), `skrip/tambalan_k01_audit.sh` (`5E33FCE4…10909B`).
+
+> **Dokumen ini bukan bukti.** Bukti hanya keluaran mentah di `bukti/`. Dokumen ini mencatat **apa yang ditetapkan lebih dulu**, supaya tidak ada ambang atau batas yang ditentukan setelah melihat hasil.
+
+---
+
+## 0. Aturan dokumen
+
+1. Ditulis dan di-*commit* **sebelum** eksekusi verifikasi. Waktu commit adalah bukti bahwa isi ini mendahului data.
+2. Setelah keluaran K-01 terlihat, Bagian 1–9 **tidak boleh diubah**. Perubahan hanya lewat **Amendemen** bernomor di Bagian 10, dengan alasan dan tanggal; ketentuan lama dicatat sebagai "digantikan", bukan dihapus.
+3. Setiap pernyataan wajib berstatus: `KETERANGAN PENELITI`, `BUKTI-KONTEMPORER` (screenshot/artefak manusia), `VERIFIED-BUKTI` (keluaran mentah berjalur `bukti/...`), atau `[VERIFIKASI]` (dugaan + cara mengecek).
+4. Tidak ada hipotesis yang boleh ditulis sebagai fakta di dokumen mana pun — termasuk draf Bab III/IV — sampai itemnya `CLOSED` di `LEDGER.md`.
+
+---
+
+## 1. Asal angka batas celah — **titik pengamatan, bukan saat transisi**
+
+| Batas | Nilai | Asal angka | Status bukti |
+|---|---|---|---|
+| Awal celah (`b`) | **2026-11-26 16:20:31** (epoch `1795681231`) | record **terakhir semua tipe** yang teramati Peneliti pada malam 26 Nov; `type=AVC`, `serial=20227` | `KETERANGAN PENELITI` + didukung `BUKTI-KONTEMPORER` Bagian 2 |
+| Akhir celah (`c`) | **2026-11-26 23:34** | waktu **prompt** saat `augenrules --load` dijalankan (terlihat pada screenshot, Bagian 2) | `BUKTI-KONTEMPORER` |
+
+### 1.1 Yang harus dibaca dari tabel ini
+
+- Kedua angka adalah **titik pengamatan** (*observation points*), **bukan** saat transisi. Transisi sebenarnya bisa terjadi **sebelum** 16:20:31 atau **sesudah** 23:34.
+- Karena itu kalimat yang sah adalah: *"tidak ada record pada **rentang pengamatan** 16:20:31–23:34"*. Kalimat *"audit mati tepat pukul 16:20:31"* **tidak** didukung data.
+- Arah galatnya **konservatif**: bila transisi sebenarnya lebih awal, celah sebenarnya lebih panjang daripada yang diklaim — klaim "nol record" makin kuat, bukan makin lemah.
+- Bila verifikasi menemukan record **di antara** 16:20:31 dan 23:34, yang salah adalah **batas pengamatan ini**, bukan hanya kesimpulannya. Koreksi batas wajib dicatat sebagai amendemen, bukan disesuaikan diam-diam.
+
+### 1.2 Verifikasi aritmetika (Pembimbing, 1 Des 2026)
+
+- `1795681231` sebagai UTC = **2026-11-26 08:20:31 UTC** → `+08:00` = **2026-11-26 16:20:31** ✔
+- Selisih terhadap `date -d '2026-11-26 16:20:31' +%s` (ditafsirkan UTC) = **28.800 detik = tepat 8 jam** ✔
+
+Membuktikan **konsistensi aritmetika**, bukan keberadaan record. `type=AVC` dan `serial=20227` naik ke `VERIFIED-BUKTI` hanya bila `bukti/K-01_2026-12-01.txt` memuat record tersebut (atau ketidakadaannya dijelaskan, mis. berkas sudah terotasi).
+
+---
+
+## 2. Bukti kontemporer — screenshot 26 Nov 23:34–23:35
+
+| Atribut | Nilai |
+|---|---|
+| Berkas | `bukti/K-01_kontemporer_26nov_2334.png` (126.234 byte) |
+| sha256 | `a47e610e187d181fae0dd2b52558a9a3746fd0f574dd892f38118b2120dd47fb` |
+| Sidecar | `bukti/K-01_kontemporer_26nov_2334.png.sha256` — **cocok**, diverifikasi Pembimbing 1 Des 2026 dengan `Get-FileHash` |
+| Sifat | tangkapan layar terminal (**artefak manusia**), bukan keluaran mesin |
+| Status | `BUKTI-KONTEMPORER` (korroborasi) — **bukan** pengganti keluaran mentah |
+
+**Gambar asli tidak boleh diubah, dipotong, atau di-*resize*.** Transkripsi di bawah adalah pembacaan manusia atas gambar; bila berbeda dengan gambar, **gambar yang menang**.
+
+### 2.1 Transkripsi (dari screenshot, apa adanya)
+
+```text
+targetuser ~ 23:34  sudo ls -la /etc/audit/rules.d/
+total 16
+drwxr-xr-x 2 root root 4096 Oct 24 22:17 .
+drwxr-xr-x 4 root root 4096 Oct 24 01:51 ..
+-rw-r----- 1 root root 1013 Oct 24 01:51 audit.rules
+-rw-r----- 1 root root  460 Oct 24 17:33 mitre-attack.rules
+
+targetuser ~ 23:34  sudo tail -n 10 /etc/audit/rules.d/*.rules
+tail: cannot open '/etc/audit/rules.d/*.rules' for reading: No such file or directory
+
+targetuser ~ 23:34  echo "-e 1" | sudo tee /etc/audit/rules.d/99-enable.rules
+sudo augenrules --load
+sudo auditctl -s | head -n 5
+-e 1
+No rules
+enabled 0
+failure 1
+pid 631
+rate_limit 0
+backlog_limit 8192
+… (blok auditctl -s berulang; lihat gambar untuk urutan lengkap) …
+enabled 1
+…
+
+targetuser ~ 23:35  /bin/bash -c "echo test_audit_live"
+sudo grep -B1 -A2 "key=\"T1059_bash\"" /var/log/audit/audit.log | tail -n 10
+test_audit_live
+
+targetuser ~ 23:35  sudo cat /etc/audit/rules.d/mitre-attack.rules
+# Hapus aturan sebelumnya
+-D
+# Atur ukuran buffer
+… (terpotong di tepi bawah gambar) …
+```
+
+### 2.2 Pengamatan dari gambar (status: `BUKTI-KONTEMPORER`, bukan kesimpulan)
+
+- **O-1** `auditctl -s` sebelum aktivasi: **`enabled 0`**, **`pid 631`** — sesuai keterangan Peneliti.
+- **O-2** Setelah `augenrules --load`: muncul **`enabled 1`**. Jadi aktivasi pada 23:34 **berhasil menyalakan** flag kernel.
+- **O-3** `"No rules"` tercetak oleh `augenrules --load`, tetapi **dari gambar tidak dapat ditentukan berkas mana** yang memicunya. Baris pertama justru menunjukkan **dua berkas rules sudah ada sejak 24 Okt** (`audit.rules` 1013 B, `mitre-attack.rules` 460 B). Maka tafsir **"seluruh ruleset kosong" tidak didukung gambar**; tafsir yang lebih hati-hati: minimal satu berkas (paling mungkin `99-enable.rules` yang hanya berisi `-e 1`) dilaporkan "No rules".
+- **O-4** `grep key="T1059_bash"` pada 23:35 **tidak menghasilkan baris**. Ini **belum** membuktikan EXECVE tidak terekam: kemungkinan yang sama kuat adalah **key yang dicari salah** (lihat Bagian 8: catatan Teknis menyebut `exec_detection`), atau record belum ter-*flush*. Status: `[VERIFIKASI]`.
+- **O-5** Wildcard `*.rules` **tidak mengembang** (`tail: cannot open '…/*.rules'`) padahal berkasnya ada → pada sesi itu glob tidak aktif. Ini **membenarkan** aturan Canon Bagian 7 (`sudo bash -c '...'`) dan menjadi alasan diagnostik Bagian 6 wajib memakai `sudo bash -c`.
+- **O-6** Tiga baris pertama `mitre-attack.rules` yang terlihat adalah `# Hapus aturan sebelumnya`, **`-D`**, dan `# Atur ukuran buffer`. Perintah **`-D` menghapus seluruh rule yang sudah termuat**. Karena `augenrules` menggabungkan `rules.d/*.rules` **berurutan menurut nama berkas**, `audit.rules` (a) dimuat **sebelum** `mitre-attack.rules` (m) — sehingga `-D` berpotensi **menghapus rule dari `audit.rules`** dan menyisakan hanya isi `mitre-attack.rules`. Status: `[VERIFIKASI]` — isi lengkap kedua berkas belum terlihat (gambar terpotong), dan urutan muat `augenrules` harus dibuktikan dari `augenrules --check`. **Bila benar**, ini kandidat mekanisme P-b yang paling konkret.
+
+### 2.3 Keterbatasan bukti kontemporer (wajib dikutip bila dipakai di sidang)
+
+1. Gambar menampilkan **jam 23:34/23:35 tanpa tanggal**; tanggal 26 Nov berasal dari **konteks**, bukan dari gambar.
+2. **mtime berkas di repo (1 Des 2026 11.19) = waktu ditambahkan ke repo**, bukan waktu pengambilan. Jangan dipakai sebagai bukti kontemporer.
+3. Screenshot **tidak dapat di-*parse* ulang** oleh mesin; nilainya adalah **kedekatan waktu**, bukan ketertelusuran. Kekuatan utamanya: dibuat **pada malam itu**, bukan direkonstruksi belakangan.
+4. Nilai `pid 631` hanya konsisten dengan `auditctl -s`, **bukan** bukti identitas proses auditd (PID bisa didaur ulang setelah reboot).
+
+---
+
+## 3. Rumusan klaim — **diperlebar** (koreksi penting)
+
+### 3.1 Klaim sempit (lama, tidak lagi dipakai sebagai klaim utama)
+
+> "Kernel audit berstatus `enabled 0` pada 26 Nov 16:20:31–23:34."
+
+Status: **didukung kuat** oleh Bagian 2 (O-1, O-2), tetapi **bukan** satu-satunya penjelasan atas hasil yang terukur.
+
+### 3.2 Klaim yang dipertahankan (yang benar-benar diukur)
+
+> **"Tidak ada record `type=EXECVE` selama jendela run T1059.004 (17:17:25–17:20:42), sehingga FN 10/10 pada teknik itu tidak dapat dibaca sebagai celah cakupan ruleset."**
+
+Ini klaim **pengukuran**, bukan klaim sebab. Yang diukur adalah ketiadaan record; penyebabnya terpisah.
+
+### 3.3 Penyebab — semuanya `OPEN`, **bukan fakta**
+
+| ID | Kandidat penyebab | Bukti yang mendukung | Bukti yang melemahkan |
+|---|---|---|---|
+| P-a | **`enabled 0`** (kernel audit mati) | `auditctl -s` = `enabled 0` sebelum aktivasi (O-1); `enabled 1` sesudahnya (O-2) | `enabled 0` **tidak otomatis** berarti tidak ada rule; lihat P-b |
+| P-b | **Tidak ada rule `execve` termuat** (`"No rules"`, O-3) | `"No rules"` pada `augenrules --load`; `grep key="T1059_bash"` kosong (O-4) | Dua berkas rules ada sejak 24 Okt; berkas mana yang "No rules" **belum diketahui** |
+| P-c | **Keduanya** (audit mati **dan** ruleset tanpa `execve`) | Gabungan O-1 s.d. O-4 | Belum ada bukti langsung isi ruleset saat 26 Nov |
+| P-d | Lain (mis. rule `execve` ada tetapi key/decoder berbeda; buffer penuh; `rate_limit`) | `[VERIFIKASI]` | — |
+
+**Aturan mutlak:** jangan menulis "penyebabnya `enabled 0`" (atau P-b/P-c/P-d) sebagai fakta di dokumen mana pun sampai ada item `CLOSED` di `LEDGER.md`. Kalimat yang sah sekarang: *"tidak ada EXECVE; penyebab masih terbuka (P-a/P-b/P-c/P-d)"*.
+
+### 3.4 Dampak P-b bila terbukti
+
+Bila P-b benar, maka **`enabled 1` saja tidak memulihkan telemetri** — tanpa rule `execve`, EXECVE tetap tidak akan pernah tercatat. Konsekuensinya:
+- FN 10/10 tetap `TERCEMAR-TELEMETRI` (tidak ada data untuk dinilai), **apa pun** penyebabnya.
+- Pemulihan telemetri untuk ronde berikutnya **wajib** memverifikasi rule `execve` termuat, bukan hanya flag `enabled` (lihat Bagian 7.3).
+- Klaim "celah cakupan ruleset Wazuh" (Tautan 3/4) tetap **laten** (dibuktikan `wazuh-logtest`), tidak berubah statusnya.
+
+---
+
+## 4. Prediksi P1–P4 (ditetapkan sebelum eksekusi)
+
+| ID | Predikat | Ambang / ukuran | Sumber pengukuran |
+|---|---|---|---|
+| **P1** | Record **terakhir** sebelum celah adalah `type=AVC`, pada `epoch 1795681231` (16:20:31), `serial 20227` | cocok **persis** (tipe + epoch + serial); tidak ada record lain dengan epoch > `1795681231` dan < `1795681232` | semua `audit.log*` (`.gz` via `zcat`) |
+| **P2** | **Tidak ada record** pada `16:20:32–23:33:59` (epoch `1795681232`–`1795736039`), kecuali **record transisi** | jumlah record aktivitas (SYSCALL/PATH/EXECVE/CWD/PROCTITLE/AVC) pada jendela = **0** | sama |
+| **P3** | **Record pertama sesudah celah** (EXECVE) muncul dalam ≤ 10 menit dari 23:34 | **≤ 600 detik** → paling lambat **2026-11-26 23:44:00** | sama |
+| **P4** | **Kontrol aktivitas:** host hidup dan menerima aktivitas autentikasi selama celah | **≥ 40 baris** `"Failed password"` pada **17:05:59–17:08:25** | `auth.log` (+ `.1`, `.gz`) |
+
+### 4.1 Definisi operasional "record transisi" (P2)
+
+Record yang **boleh** ada di dalam celah tanpa membatalkan P2, **asalkan dilaporkan satu per satu** (tipe, epoch, isi): `CONFIG_CHANGE`, `DAEMON_START`, `DAEMON_END`, `DAEMON_CONFIG`, `USER_CMD`, `USER_START`, `USER_END`, `LOGIN`, `SERVICE_START`, `SERVICE_STOP`. Semua tipe lain (khususnya `SYSCALL`, `PATH`, `EXECVE`, `CWD`, `PROCTITLE`, `AVC`) **membatalkan** P2 dan wajib dilaporkan.
+
+### 4.2 Aturan evaluasi P3
+
+- `LULUS` bila delta `(EXECVE pertama > 23:34:00) − 23:34:00` **≤ 600 detik**.
+- `GAGAL` bila delta **> 600 detik**.
+- **`TIDAK DAPAT DINILAI`** bila tidak ada EXECVE setelah 23:34:00 sama sekali. Ini **bukan** LULUS dan **bukan** GAGAL.
+- **Syarat evaluabilitas (Amendemen A-2):** P3 hanya bermakna bila ruleset yang aktif **memuat rule `-S execve`**. Bila `auditctl -l` (saat verifikasi) dan isi `/etc/audit/rules.d/*` menunjukkan **tidak ada** rule `execve`, maka absennya EXECVE dijelaskan oleh P-b, bukan oleh kegagalan pemulihan → hasilnya **`TIDAK DAPAT DINILAI`**, bukan `GAGAL`.
+- P3 menguji **pemulihan telemetri**, bukan kinerja deteksi. P3 `LULUS` **tidak** berarti T1059.004 terdeteksi pada run 26 Nov.
+
+### 4.3 Aturan evaluasi P4
+
+- P4 adalah **kontrol positif liveness**: bila ≥ 40 baris `"Failed password"` ada di jendela itu, host **jelas hidup dan aktif** saat audit tidak mencatat apa pun. Ini memperkuat tafsir "audit mati", bukan "host mati".
+- P4 **tidak** membuktikan status audit. `auth.log` ditulis PAM/sshd, tidak bergantung pada kernel audit.
+- Bila `auth.log` sudah terotasi, hitung dari `.1`/`.gz`; bila tetap < 40, hasilnya **`TIDAK DAPAT DINILAI`** (bukan GAGAL), dan sebutkan berkas mana yang diperiksa.
+
+### 4.4 Larangan
+
+P1–P4 **tidak boleh** diubah setelah data dilihat. Bila saat eksekusi ternyata ada predikat yang tidak dapat diukur, tulis "tidak dapat dinilai" beserta alasannya — jangan diganti predikat lain.
+
+---
+
+## 5. Hipotesis penyebab — semua `OPEN`
+
+| ID | Hipotesis | Status | Bukti pembeda |
+|---|---|---|---|
+| H-A | VM **reboot**; auditd tidak start ulang atau rules tidak dimuat | `OPEN` | `journalctl --list-boots`, `uptime -s`, `last -x reboot shutdown`, `DAEMON_START`/`DAEMON_END` |
+| H-B | auditd **di-restart/dihentikan** | `OPEN` | jejak `systemctl` di `auth.log`, `DAEMON_*` |
+| H-C | **`auditctl -e 0`** dijalankan | `OPEN` | `CONFIG_CHANGE` dengan `audit_enabled=0`, jejak `COMMAND=…auditctl -e` di `auth.log` |
+| H-D | ruleset **tidak pernah memuat rule `execve`** (bukan soal `enabled`) | `OPEN` | isi `/etc/audit/rules.d/*` + `/etc/audit/audit.rules`, `auditctl -l`, `augenrules --check` |
+| H-E | `audit=0` pada kernel command line | `OPEN` | `cat /proc/cmdline` |
+| H-F | **`-D` di `mitre-attack.rules` menghapus rule `execve`** yang dimuat lebih dulu dari `audit.rules` (lihat O-6) | `OPEN` | isi lengkap kedua berkas + `augenrules --check` + `auditctl -l` |
+
+**Aturan mutlak:** kelima hipotesis **tidak boleh** ditulis sebagai penyebab sampai ada item `CLOSED` di `LEDGER.md`. Kemungkinan bahwa hipotesis **tidak dapat dibedakan** dengan bukti yang tersisa juga sah dan harus dilaporkan apa adanya.
+
+---
+
+## 6. Diagnostik penyebab — dijalankan **setelah** commit dokumen ini
+
+Tujuan: memisahkan P-a/P-b/P-c/P-d dan H-A…H-E. Semua perintah **read-only** terhadap audit; tidak ada `auditctl -e`, `augenrules --load`, atau restart layanan.
+
+```bash
+# 1) apakah audit dimatikan lewat kernel command line
+cat /proc/cmdline
+
+# 2) status layanan (proses) — BUKAN status kernel audit
+systemctl status auditd --no-pager -l
+
+# 3) riwayat boot + log auditd
+journalctl --list-boots
+journalctl -u auditd -b --no-pager | tail -n 80      # boot SEKARANG (lihat catatan)
+
+# 4) konsistensi ruleset
+sudo augenrules --check
+
+# 5) isi SELURUH rules (wildcard WAJIB di dalam bash -c; lihat O-5)
+sudo bash -c 'ls -la /etc/audit/rules.d/ /etc/audit/audit.rules;
+for f in /etc/audit/rules.d/*.rules /etc/audit/audit.rules; do
+  [ -f "$f" ] || continue; echo "===== $f"; cat "$f";
+done'
+
+# 6) rule yang benar-benar termuat + status kernel
+sudo auditctl -l
+sudo auditctl -s
+```
+
+Catatan penting (temuan Pembimbing, sebelum eksekusi):
+
+- **`journalctl -b` hanya mencakup boot sekarang.** Untuk 26 Nov, cari indeks boot-nya lewat `--list-boots` lalu pakai `-b <indeks>`. Bila journald tidak persisten, entri 26 Nov memang tidak ada — itu **netral**, bukan bantahan.
+- **`systemctl status auditd` hanya membuktikan proses hidup**, bukan bahwa kernel audit `enabled 1` dan bukan bahwa rule `execve` termuat. Tiga hal berbeda; jangan disatukan.
+- **`cat /proc/cmdline`** hanya berlaku untuk boot sekarang; bila VM sudah reboot sejak 26 Nov, hasil ini **tidak** menggambarkan cmdline saat itu → status `[VERIFIKASI]`.
+- Perintah di atas menghasilkan EXECVE bertanggal **hari ini**, tidak memengaruhi jendela 26 Nov.
+
+Berkas perintah final disusun Teknis sebagai `skrip/diagnostik_k01_penyebab.sh` (v1) — **belum ada**; jalankan hanya setelah direview dan di-*hash*.
+
+---
+
+## 7. Jam VM melenceng dan audit mati: keduanya pasca VM dinyalakan kembali
+
+### 7.1 Yang tercatat
+
+- **Jam melenceng:** `PROJECT_CANON.md` Bagian 3 — 90 dari 184 alert pra/post karena **jam manager belum sinkron**. Status: fakta terkunci.
+- **Keterangan Peneliti:** jam VM melenceng **dan** audit mati **sama-sama** terjadi setelah VM dinyalakan kembali. Status: `KETERANGAN PENELITI` — **bukan** bukti kausal.
+
+### 7.2 Peringatan interpretasi
+
+Dua peristiwa yang muncul bersamaan **bukan** bukti sebab-akibat. Kesamaan waktu menaikkan prioritas pemeriksaan H-A, bukan menetapkan penyebab. Jangan menulis "reboot menyebabkan audit mati" sebelum H-A `CLOSED`.
+
+### 7.3 Pre-flight skrip v3 — **gagal keras**, tiga syarat (bukan satu)
+
+Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan **berhenti** (bukan memberi peringatan lalu lanjut) bila ada yang gagal:
+
+| # | Syarat | Perintah | Gagal bila |
+|---|---|---|---|
+| 1 | **Jam sinkron** | bandingkan waktu manager ↔ target | selisih **≥ 2 detik** |
+| 2 | **Kernel audit AKTIF** | `auditctl -s` | `enabled` **≠ 1** (`0` mati; `2` immutable — perlakukan khusus) |
+| 3 | **Rule `execve` TERMUAT** | `auditctl -l` | **tidak ada** baris yang memuat `-S execve` (atau `-a always,exit … -S execve`) |
+| 4 | **Uji asap EXECVE** | jalankan penanda (`sh -c 'id'` / `sh -c 'echo smoke_…'`), tunggu beberapa detik, cari record `type=EXECVE` baru | **tidak ada** record EXECVE baru dalam batas waktu |
+
+**`enabled 1` saja tidak cukup** — inilah koreksi utama terhadap desain sebelumnya, dan alasan syarat 3 & 4 ditambahkan. Uji asap harus mencari **record EXECVE**, bukan sekadar "ada baris baru di audit.log".
+
+**Akar masalah:** guard lama hanya memeriksa `systemctl is-active auditd` (proses hidup), bukan flag kernel, bukan isi ruleset, dan tidak menjadikan selisih EXECVE sebagai syarat gagal. Perbaikan ini masuk roadmap v3 (`PROJECT_CANON.md` Bagian 6 langkah 1); karena menyentuh Canon, **butuh konfirmasi Peneliti**.
+
+---
+
+## 8. Key rule: `exec_detection` vs `T1059_bash` — `OPEN`
+
+| Sumber | Key yang disebut |
+|---|---|
+| Catatan Teknis (desain rule kustom) | `exec_detection` |
+| Uji Peneliti (screenshot 23:35) | `T1059_bash` (grep `key="T1059_bash"`) |
+
+**Status:** `OPEN` — belum ada bukti key sebenarnya. **Resolusi:** `sudo auditctl -l` dan isi seluruh `rules.d/*` (Bagian 6, langkah 5–6). Jangan menebak.
+
+**Mengapa ini penting:**
+1. Key adalah **field yang dipakai decoder/rule Wazuh** (`match`/`field`); key yang berbeda menghasilkan pencocokan berbeda.
+2. Bila key sebenarnya `exec_detection`, maka **O-4** (grep `T1059_bash` kosong) **tidak** membuktikan apa pun tentang ada/tidaknya EXECVE — ia hanya membuktikan key-nya tidak cocok. Ini **alternatif penjelasan** yang harus dipertimbangkan sebelum menyimpulkan P-b.
+3. Efek pada P3: bila key salah, uji asap v3 yang memakai key salah akan **selalu gagal** meski telemetri sehat → kriteria 4 Bagian 7.3 harus mencari `type=EXECVE` **tanpa** bergantung pada key, atau memakai key yang sudah diverifikasi.
+
+---
+
+## 9. Kriteria keputusan dan kondisi berhenti
+
+- Kriteria naik/tetap/bantah: paket K-01 (kriteria 1–6) **plus** P1–P4 di Bagian 4.
+- **Kondisi berhenti:** bila `E(00:00–16:20:31) = 0` (tidak ada record 26 Nov sama sekali pada berkas tersisa), **berhenti dan lapor ke Peneliti**. `gap = 0` tanpa record di sisi mana pun **tidak bermakna**.
+- **K-01 tidak naik status** tanpa dua jalur: (i) keluaran mentah di `bukti/`, (ii) usulan penutupan di `catatan/review_*.md`. Baru setelah itu Pembimbing menulis `CLOSED` di `LEDGER.md`.
+- Angka otoritatif untuk klaim celah: `skrip/tambalan_k01_audit.sh` (partisi jendela saling lepas), **bukan** `cnt()` di skrip v1 (batas inklusif di kedua sisi; galat terukur 2 record pada fixture dengan 2 record batas).
+- **Baris matriks T1059.004 tetap `TERCEMAR-TELEMETRI`** terlepas dari hasil K-01; keputusan pemulihan ada di K-02 (opsi A/B).
+
+---
+
+## 10. Riwayat amendemen
+
+| # | Tanggal | Perubahan | Alasan | Oleh |
+|---|---|---|---|---|
+| — | 1 Des 2026 | Versi awal (Bagian 1, 3, 4, 5) | Permintaan Peneliti sebelum commit | Pembimbing |
+| A-1 | 1 Des 2026 | **Menggantikan** placeholder P1/P2/P4: predikat diisi sesuai masukan Reviewer (Bagian 4) | Reviewer via Peneliti memberikan definisi P1–P4 yang sebelumnya tidak ada di repo | Pembimbing |
+| A-2 | 1 Des 2026 | **Ditambahkan** syarat evaluabilitas P3 (Bagian 4.2): `TIDAK DAPAT DINILAI` bila tidak ada rule `-S execve` | Tanpa syarat ini, `GAGAL` akan salah tafsir: absennya EXECVE bisa disebabkan ruleset tanpa rule `execve` (P-b) atau terhapus `-D` (O-6/H-F), bukan kegagalan pemulihan | Pembimbing; **DISETUJUI Peneliti 1 Des 2026, sebelum eksekusi** |
+| A-3 | 1 Des 2026 | **Ditambahkan** Bagian 2 (bukti kontemporer) termasuk O-6 (`-D` di `mitre-attack.rules`), Bagian 8 (key `exec_detection` vs `T1059_bash`), hipotesis H-D/H-E/**H-F**, syarat pre-flight 3 & 4 | Masukan Reviewer + temuan Pembimbing dari pembacaan langsung screenshot | Pembimbing |
+
+**Catatan amendemen:** semua amendemen A-1…A-3 ditulis **sebelum** commit dan **sebelum** keluaran K-01 ada. Bila dokumen ini di-*commit* setelah verifikasi dijalankan, seluruh pra-registrasi kehilangan nilainya dan harus dinyatakan demikian.
