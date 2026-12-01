@@ -6,7 +6,7 @@ Diperbarui **Pembimbing** setelah Teknis memverifikasi dengan keluaran mentah da
 
 | ID | Item | Pemilik | Status | Bukti |
 |---|---|---|---|---|
-| K-01 | Bukti `enabled 0` (sebaran EXECVE per jam 26 Nov, `journalctl -u auditd`, `auditctl -s`) | Teknis | DUGAAN-KUAT | - |
+| K-01 | **Nol record EXECVE** pada `16:20:32–23:33:59` dan pada jendela run T1059.004 `17:17:25–17:20:42` (26 Nov 2026) — turunan dari nol record audit **tipe apa pun** di jendela yang sama; EXECVE pertama sesudah celah `23:35:07` (P3 LULUS). **Batas A-5 (wajib dikutip di Bab IV):** keluaran pra-registrasi hanya sah untuk pertanyaan "ada/tidaknya record", **bukan** untuk menilai P1/P2/P4 dan **bukan** untuk menetapkan penyebab; **P4 = `TIDAK DIUKUR`**. **Tidak** membuktikan `enabled 0` sepanjang celah — itu K-11 | Teknis | CLOSED | `bukti/K-01_2026-12-01.txt`; `bukti/K-01_tambahan_2026-12-01.txt`; `bukti/K-01_diagnostik_2026-12-01.txt`; `bukti/K-01_journal_boot-2_2026-12-01.txt`; `catatan/review_2026-12-01_k01_data.md` |
 | K-02 | Keputusan baseline T1059.004 (A/B) | Peneliti | OPEN | - |
 | K-03 | Alert per `agent.name` pada rentang evaluasi ("63 dari target" kurang akurat; 3 adalah rule 502 dari manager) | Teknis | OPEN | - |
 | K-04 | Jumlah `IPT-SCAN-IN` per jendela iterasi (dugaan: iterasi 1 sekitar 120, lainnya sekitar 12-13) | Teknis | OPEN | - |
@@ -16,5 +16,23 @@ Diperbarui **Pembimbing** setelah Teknis memverifikasi dengan keluaran mentah da
 | K-08 | Keputusan `ignore=60` pada 100211 (per-episode vs per-iterasi) | Peneliti + Teknis | OPEN | - |
 | K-09 | Isi cadangan `/var/log/audit` mencakup 26 Nov 17:17-17:21 (log aktif kini mulai 29 Nov 18:20; data 26 Nov ada di file rotasi) | Teknis | OPEN | - |
 | K-10 | Revisi `penguncian_baseline.md`, jurnal, draf Bab IV (status per baris, redaksi, **10 keterbatasan**) | Pembimbing | OPEN | - |
+| K-11 | **Mekanisme penyebab celah 26 Nov belum teruji:** `enabled 0` sepanjang celah (H-C), ruleset kosong (P-b/H-D), `-D` di `mitre-attack.rules` menghapus rule (H-F), atau *clock step*. H-A (reboot) **tidak didukung** (`last -x` / `journalctl --list-boots`: boot 25 Nov 23:41 → shutdown 27 Nov 00:21). Dilarang ditulis sebagai penyebab di dokumen mana pun sampai `CLOSED` | Teknis | OPEN | Belum ada. Kandidat: `auditctl -s`/`-l` bertanggal 26 Nov, record `CONFIG_CHANGE`, jejak `auditctl -e` di `auth.log`, `journalctl -u auditd -b -2` |
 | C-01 | Rantai bukti tautan 3 dan 4 (`wazuh-logtest`: kernel -> 4100 lvl 0; auditd -> 80700 lvl 0) | - | CLOSED | Historis: `PROJECT_CANON.md` Bagian 3 |
 | C-02 | `srcip` T1110 = 127.0.0.1; ambang 5551/5763; 5503 = 18x karena 5551 menggantikan di BENIGN iterasi 4 dan 8; rincian 184 alert pra/post | - | CLOSED | Historis: `PROJECT_CANON.md` Bagian 3; `data/alerts.json`; `data/hasil_default_resmi/classification_audit.csv` |
+
+---
+
+## Catatan penutupan K-01 (1 Desember 2026)
+
+Ditutup atas **usulan** `catatan/review_2026-12-01_k01_data.md` §6, setelah Reviewer **menolak** penutupan dengan redaksi lama. Dua jalur baris 5 terpenuhi: (i) empat berkas `bukti/K-01_*_2026-12-01.txt` berisi keluaran mentah; (ii) catatan Reviewer yang menyarankan penutupan bersyarat.
+
+**Yang ditutup:** klaim **pengukuran** — tidak ada `type=EXECVE` (dan tidak ada record audit tipe apa pun) pada `1795681232–1795707239` (= 16:20:32–23:33:59), sehingga jendela run T1059.004 17:17:25–17:20:42 juga nol EXECVE.
+
+**Yang TIDAK ditutup dan tidak boleh diklaim:**
+
+1. `enabled 0` sepanjang celah — **tidak ada** `auditctl -s` bertanggal 26 Nov di bukti mana pun. Hanya teramati `enabled 0` pada satu titik (23:34, screenshot `BUKTI-KONTEMPORER`). Status: `[VERIFIKASI]` → **K-11**.
+2. Penyebab (H-A…H-F, *clock step*) → **K-11**.
+3. P1/P2/P4 sebagai predikat pra-registrasi → **`TIDAK DIUKUR` / di luar cakupan A-5**.
+4. Durasi absolut "7 jam" — rentan *clock step*; hanya durasi **ber-epoch** yang didukung.
+
+**Konsekuensi yang sah:** FN 10/10 pada T1059.004 **tidak dapat dibaca** sebagai celah cakupan ruleset yang **teramati**; celah cakupan tetap **laten** (`wazuh-logtest` → 80700 level 0, C-01). Baris matriks T1059.004 tetap `TERCEMAR-TELEMETRI`; pemulihan baseline adalah keputusan **K-02**.
