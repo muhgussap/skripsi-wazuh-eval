@@ -1,6 +1,6 @@
 # PRAREGISTRASI_K01.md — Pra-registrasi Verifikasi K-01
 
-**Versi:** 2 (1 Desember 2026) — **belum di-*commit*; belum ada data K-01 yang dilihat.**
+**Versi:** 3 (1 Desember 2026) — **amendemen pra-data; belum di-*commit*.** v2 = commit `e7f2063` (1 Des 2026 12:17:52 +0800). v3 = **koreksi galat epoch R-K01-01** dan perbaikan header; **bukan** desain baru. Belum ada data K-01 yang dilihat.
 **Pemilik dokumen:** Pembimbing. **Pengambil keputusan:** Peneliti. **Masukan:** Reviewer (via Peneliti).
 **Rujukan:** `LEDGER.md` (K-01), `PROJECT_CANON.md` Bagian 4 dan 6, `skrip/verifikasi_k01_audit.sh` (beku, `B91A5175…D415B1`), `skrip/tambalan_k01_audit.sh` (`5E33FCE4…10909B`).
 
@@ -14,6 +14,7 @@
 2. Setelah keluaran K-01 terlihat, Bagian 1–9 **tidak boleh diubah**. Perubahan hanya lewat **Amendemen** bernomor di Bagian 10, dengan alasan dan tanggal; ketentuan lama dicatat sebagai "digantikan", bukan dihapus.
 3. Setiap pernyataan wajib berstatus: `KETERANGAN PENELITI`, `BUKTI-KONTEMPORER` (screenshot/artefak manusia), `VERIFIED-BUKTI` (keluaran mentah berjalur `bukti/...`), atau `[VERIFIKASI]` (dugaan + cara mengecek).
 4. Tidak ada hipotesis yang boleh ditulis sebagai fakta di dokumen mana pun — termasuk draf Bab III/IV — sampai itemnya `CLOSED` di `LEDGER.md`.
+5. **Cakupan yang diketahui terbatas (keputusan Peneliti, A-5).** Pra-registrasi ini dijalankan dengan cacat yang **sudah diketahui** (R-K01-03/05/06/08: P1 dan P4 belum punya blok ukur, A-2 tidak diimplementasikan di skrip, tabel keputusan belum ada). Karena itu keluaran K-01 **hanya sah** untuk pertanyaan *"apakah ada record di jendela 16:20:31–23:34 dan di jendela run"*, **bukan** untuk menilai P1/P2/P4 sebagaimana dirumuskan. Bila hasilnya dipakai untuk mengusulkan `CLOSED`, kalimat pembatas ini wajib dikutip di Bab IV.
 
 ---
 
@@ -31,10 +32,21 @@
 - Arah galatnya **konservatif**: bila transisi sebenarnya lebih awal, celah sebenarnya lebih panjang daripada yang diklaim — klaim "nol record" makin kuat, bukan makin lemah.
 - Bila verifikasi menemukan record **di antara** 16:20:31 dan 23:34, yang salah adalah **batas pengamatan ini**, bukan hanya kesimpulannya. Koreksi batas wajib dicatat sebagai amendemen, bukan disesuaikan diam-diam.
 
-### 1.2 Verifikasi aritmetika (Pembimbing, 1 Des 2026)
+### 1.2 Verifikasi aritmetika (dikoreksi di v3; menggantikan teks v2)
 
-- `1795681231` sebagai UTC = **2026-11-26 08:20:31 UTC** → `+08:00` = **2026-11-26 16:20:31** ✔
-- Selisih terhadap `date -d '2026-11-26 16:20:31' +%s` (ditafsirkan UTC) = **28.800 detik = tepat 8 jam** ✔
+Basis tunggal: **`1795681231` = 2026-11-26 16:20:31 (+08)**, diberikan Peneliti dan dipakai konsisten.
+
+| Turunan | Perhitungan | Nilai |
+|---|---|---|
+| 16:20:32 (`b+1`) | `1795681231 + 1` | **`1795681232`** |
+| 23:33:59 | `1795681231 + (7 j 13 m 28 s = 26.008 dtk)` | **`1795707239`** |
+| 23:34:00 | `1795707239 + 1` | **`1795707240`** |
+| 23:44:00 (ambang P3) | `1795707240 + 600` | **`1795707840`** |
+
+**Koreksi R-K01-01 (v2 salah):** v2 menulis batas atas P2 = `1795736039` = `1795681231 + 54.808 dtk` = **27 Nov 07:33:59 lokal** → meleset **tepat 28.800 dtk (8 jam)**. Penyebab: batas bawah dan batas atas v2 dihitung dari **dua basis berbeda** (satu invokasi `date -d` berjalan dengan TZ=UTC), dan selisih galat itu keliru dibaca sebagai bukti konsistensi. Nilai yang benar: **`1795707239`**.
+
+**Gerbang pengaman saat eksekusi (tanpa skrip baru; perintah read-only):** sebelum menghitung apa pun, jalankan
+`date +%z` (harus `+0800`) dan `date -d '2026-11-26 16:20:31' +%s` (harus `1795681231`). Bila salah satu tidak terpenuhi → **berhenti**, jangan menghasilkan bukti.
 
 Membuktikan **konsistensi aritmetika**, bukan keberadaan record. `type=AVC` dan `serial=20227` naik ke `VERIFIED-BUKTI` hanya bila `bukti/K-01_2026-12-01.txt` memuat record tersebut (atau ketidakadaannya dijelaskan, mis. berkas sudah terotasi).
 
@@ -147,7 +159,7 @@ Bila P-b benar, maka **`enabled 1` saja tidak memulihkan telemetri** — tanpa r
 | ID | Predikat | Ambang / ukuran | Sumber pengukuran |
 |---|---|---|---|
 | **P1** | Record **terakhir** sebelum celah adalah `type=AVC`, pada `epoch 1795681231` (16:20:31), `serial 20227` | cocok **persis** (tipe + epoch + serial); tidak ada record lain dengan epoch > `1795681231` dan < `1795681232` | semua `audit.log*` (`.gz` via `zcat`) |
-| **P2** | **Tidak ada record** pada `16:20:32–23:33:59` (epoch `1795681232`–`1795736039`), kecuali **record transisi** | jumlah record aktivitas (SYSCALL/PATH/EXECVE/CWD/PROCTITLE/AVC) pada jendela = **0** | sama |
+| **P2** | **Tidak ada record** pada `16:20:32–23:33:59` (epoch **`1795681232`–`1795707239`**), kecuali **record transisi** | jumlah record aktivitas (SYSCALL/PATH/EXECVE/CWD/PROCTITLE/AVC) pada jendela = **0** | sama |
 | **P3** | **Record pertama sesudah celah** (EXECVE) muncul dalam ≤ 10 menit dari 23:34 | **≤ 600 detik** → paling lambat **2026-11-26 23:44:00** | sama |
 | **P4** | **Kontrol aktivitas:** host hidup dan menerima aktivitas autentikasi selama celah | **≥ 40 baris** `"Failed password"` pada **17:05:59–17:08:25** | `auth.log` (+ `.1`, `.gz`) |
 
@@ -226,7 +238,7 @@ Catatan penting (temuan Pembimbing, sebelum eksekusi):
 - **`cat /proc/cmdline`** hanya berlaku untuk boot sekarang; bila VM sudah reboot sejak 26 Nov, hasil ini **tidak** menggambarkan cmdline saat itu → status `[VERIFIKASI]`.
 - Perintah di atas menghasilkan EXECVE bertanggal **hari ini**, tidak memengaruhi jendela 26 Nov.
 
-Berkas perintah final disusun Teknis sebagai `skrip/diagnostik_k01_penyebab.sh` (v1) — **belum ada**; jalankan hanya setelah direview dan di-*hash*.
+**Tidak ada skrip diagnostik terpisah** (keputusan Peneliti, A-5): blok perintah **read-only** di atas dijalankan apa adanya dan keluarannya ditambahkan ke berkas bukti yang sama. Semua perintah hanya **membaca**; tidak ada `auditctl -e`, `augenrules --load`, atau restart layanan.
 
 ---
 
@@ -292,5 +304,7 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 | A-1 | 1 Des 2026 | **Menggantikan** placeholder P1/P2/P4: predikat diisi sesuai masukan Reviewer (Bagian 4) | Reviewer via Peneliti memberikan definisi P1–P4 yang sebelumnya tidak ada di repo | Pembimbing |
 | A-2 | 1 Des 2026 | **Ditambahkan** syarat evaluabilitas P3 (Bagian 4.2): `TIDAK DAPAT DINILAI` bila tidak ada rule `-S execve` | Tanpa syarat ini, `GAGAL` akan salah tafsir: absennya EXECVE bisa disebabkan ruleset tanpa rule `execve` (P-b) atau terhapus `-D` (O-6/H-F), bukan kegagalan pemulihan | Pembimbing; **DISETUJUI Peneliti 1 Des 2026, sebelum eksekusi** |
 | A-3 | 1 Des 2026 | **Ditambahkan** Bagian 2 (bukti kontemporer) termasuk O-6 (`-D` di `mitre-attack.rules`), Bagian 8 (key `exec_detection` vs `T1059_bash`), hipotesis H-D/H-E/**H-F**, syarat pre-flight 3 & 4 | Masukan Reviewer + temuan Pembimbing dari pembacaan langsung screenshot | Pembimbing |
+| **A-4** | 1 Des 2026 | **Koreksi R-K01-01:** batas atas P2 `1795736039` → **`1795707239`**; §1.2 diganti dengan penurunan dari basis tunggal + gerbang TZ; header v3 diperbaiki | Galat pasti 8 jam (`1795736039` = 27 Nov 07:33:59); galat itu sebelumnya salah dibaca sebagai bukti konsistensi | Pembimbing |
+| **A-5** | 1 Des 2026 | **Ditarik:** draf amendemen A-5…A-9 (tabel keputusan, tabel kebenaran A-2, gerbang provenance, H-G clock step, blok ukur P1/P4, dll.) **tidak diterapkan** atas keputusan Peneliti | Peneliti memutuskan: hentikan penambahan desain; tunduk pada data. Draf lengkap tidak disimpan sebagai berkas terpisah; temuannya tetap terbaca di `catatan/review_2026-12-01_preregistrasi_K01.md` | Peneliti |
 
 **Catatan amendemen:** semua amendemen A-1…A-3 ditulis **sebelum** commit dan **sebelum** keluaran K-01 ada. Bila dokumen ini di-*commit* setelah verifikasi dijalankan, seluruh pra-registrasi kehilangan nilainya dan harus dinyatakan demikian.
