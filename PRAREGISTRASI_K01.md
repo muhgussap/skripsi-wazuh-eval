@@ -1,6 +1,6 @@
 # PRAREGISTRASI_K01.md — Pra-registrasi Verifikasi K-01
 
-**Versi:** 3 (1 Desember 2026) — **amendemen pra-data; belum di-*commit*.** v2 = commit `e7f2063` (1 Des 2026 12:17:52 +0800). v3 = **koreksi galat epoch R-K01-01** dan perbaikan header; **bukan** desain baru. Belum ada data K-01 yang dilihat.
+**Versi:** 3 (1 Desember 2026) — amendemen pra-data. v2 = commit `e7f2063` (1 Des 2026 12:17:52 +0800); **v3 = commit `26200a8`** (1 Des 2026 15:15:55 +0800), yaitu koreksi galat epoch R-K01-01 dan perbaikan header; **bukan** desain baru. Keluaran K-01 pertama bertanda waktu `15:28:50`, jadi v3 **mendahului** data. *(Koreksi redaksi 1 Des 2026: versi sebelumnya keliru menulis "belum di-commit"; lihat `catatan/review_2026-12-01_k01_data.md` §2.)*
 **Pemilik dokumen:** Pembimbing. **Pengambil keputusan:** Peneliti. **Masukan:** Reviewer (via Peneliti).
 **Rujukan:** `LEDGER.md` (K-01), `PROJECT_CANON.md` Bagian 4 dan 6, `skrip/verifikasi_k01_audit.sh` (beku, `B91A5175…D415B1`), `skrip/tambalan_k01_audit.sh` (`5E33FCE4…10909B`).
 

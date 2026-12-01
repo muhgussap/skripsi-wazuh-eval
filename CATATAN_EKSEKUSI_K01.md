@@ -3,7 +3,9 @@
 **Tanggal:** 1 Desember 2026.
 **Penulis:** Pembimbing (bukan `catatan/` — folder itu milik Reviewer; catatan metode ini disimpan di root karena menyangkut dokumen induk).
 **Dasar:** `PRAREGISTRASI_K01.md` v3 (commit `26200a8`), `INSTRUKSI_EKSEKUSI_K01.md` (commit `ee51a22`).
-**Status K-01 setelah dokumen ini:** tetap **`DUGAAN-KUAT`**. Dokumen ini **bukan** usulan penutupan dan tidak mengubah `LEDGER.md`.
+**Status K-01 setelah dokumen ini:** pada saat penulisan (1 Des 2026, sebelum review) **`DUGAAN-KUAT`**; dokumen ini **bukan** usulan penutupan dan tidak mengubah `LEDGER.md`.
+
+> **Pembaruan 1 Des 2026 (setelah review).** `catatan/review_2026-12-01_k01_data.md` menolak penutupan dengan redaksi lama dan mengusulkan penutupan bersyarat. K-01 kini **`CLOSED`** dengan **redaksi pengukuran** yang dipersempit ("nol record EXECVE pada 16:20:32–23:33:59 dan pada jendela run"); klaim **penyebab** dipindah ke **K-11 (`OPEN`)**. Lihat "Catatan penutupan K-01" di `LEDGER.md`.
 
 ---
 
@@ -54,7 +56,7 @@ Bukti mentah K-01 lengkap dan **konsisten secara internal**. Predikat **P1, P2, 
 
 Record terakhir sebelum celah: **`type=AVC msg=audit(1795681231.802:20227)`**, apparmor `profile_replace` `snap-confine`, `pid=21275`, `comm="apparmor_parser"` (`bukti/K-01_tambahan_2026-12-01.txt` baris 2). Tipe, epoch, dan serial **cocok persis** dengan prediksi P1.
 
-Korroborasi independen: entri journald `Nov 26 16:20:31 target-server-01 audit[21275]: AVC apparmor="STATUS" …` (`bukti/K-01_journal_boot-2_2026-12-01.txt`). Dua sumber berbeda, isi sama.
+Korroborasi independen: entri journald `Nov 26 16:20:31 target-server-01 audit[21275]: AVC apparmor="STATUS" …` (`bukti/K-01_journal_boot-2_2026-12-01.txt`). **Korroborasi ini sebagian, bukan identik:** baris journal hanya 201 byte dan terpotong di `pid=21`, sehingga **tidak** memuat `serial 20227` maupun `comm="apparmor_parser"`. Yang sepakat: tipe `AVC`, jam `16:20:31`, dan awal PID. Berkas itu juga dibuat **pasca-data** dan **tanpa sidecar `.sha256`**, jadi bobotnya lebih rendah daripada dua berkas utama.
 
 ### 3.2 P2 — `LULUS`
 
@@ -115,6 +117,6 @@ P1–P3 di §3 di atas saya nilai **dari data mentah**, bukan dari keluaran pra-
 ## 6. Yang belum berubah
 
 - **Baris matriks T1059.004 tetap `TERCEMAR-TELEMETRI`.**
-- **K-01 tetap `DUGAAN-KUAT`** sampai (i) Reviewer menilai data mentah dan (ii) Reviewer menulis usulan penutupan di `catatan/review_*.md`.
+- **K-01 `CLOSED`** (1 Des 2026) hanya untuk klaim **pengukuran**; **K-11 `OPEN`** menampung mekanisme penyebab.
 - **Pemulihan baseline tetap keputusan K-02 (opsi A/B)**, bukan konsekuensi otomatis dari K-01.
 - Belum ada ART maupun scan yang dijalankan sejak 1 Des 2026.
