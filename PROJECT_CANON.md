@@ -37,7 +37,7 @@ Alur: Reviewer atau Teknis mencatat temuan -> Teknis memverifikasi dengan data -
 **Protokol:** 10 iterasi x 4 skenario = 40 unit; marker `logger`; ambang `level >= 5` + `--strict-mitre`; *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase; satu hari kalender; selisih jam VM < 2 dtk; `Alert tak teratribusi = 0`.
 
 **Baseline resmi (26 Nov 2026, 16:53:14-17:56:30), angka *as-observed*:** TP=10, FN=20, FP=10, TN=0; Recall 33,33%; FPR 100%; Precision 50%; F1 40%.
-Per teknik (CI Wilson 95%): T1110.001 10/10 (72,2-100%); T1059.004 0/10 (0-27,8%); T1046 0/10 (0-27,8%).
+Per teknik (CI Wilson 95%): T1110.001 10/10 (72,2-100%); T1059.004 0/10 (0-27,8%) — **TERCEMAR-TELEMETRI**, lihat Bagian 4; T1046 0/10 (0-27,8%).
 Komposisi alert (384 total = 184 pra/post + 63 di bawah ambang + 137 teratribusi):
 - BENIGN FP (47): 5760 (lvl 5) x20, 5503 (lvl 5) x18, 40112 (lvl 12) x7, 5551 (lvl 10) x2.
 - T1110 TP (90): 5760 x48, 5503 x36, 5551 x4, 5763 x2.
@@ -52,26 +52,47 @@ Komposisi alert (384 total = 184 pra/post + 63 di bawah ambang + 137 teratribusi
 
 ## 4. KOREKSI KRITIS: telemetri auditd pada run T1059.004
 
-- Dilaporkan Asisten Teknis: kernel audit berstatus **`enabled 0`** sejak **26 Nov 16:20:31** (berhenti mencatat EXECVE) dan baru diaktifkan permanen (`-e 1`, `/etc/audit/rules.d/99-enable.rules`) pada 26 Nov 23:34. Run T1059.004 resmi berlangsung 17:17:25-17:20:42, **di dalam celah itu**.
-- Ini **konsisten dengan** hasil hitung ulang Reviewer: 0 EXECVE di jendela itu (awk atas semua `audit.log*`; `ausearch` tanpa `-if` tidak bermakna). Angka 983 adalah total isi `audit.log` per ujung fase 3 (sebagian besar sebelum 16:20:31), bukan delta run resmi.
-- **Dampak:**
-  1. Klaim "Tautan 1: event EXECVE terjadi di target selama run resmi" **tidak benar untuk T1059.004**. Status: `DUGAAN-KUAT` sampai bukti mentah (K-01) terkumpul.
-  2. FN 10/10 pada T1059.004 **tercemar telemetri**: tidak ada log yang dihasilkan, jadi hasil itu tidak bisa dibaca sebagai "celah cakupan ruleset" secara empiris. Celah cakupan hanya terbukti **laten** lewat `wazuh-logtest` (decoder `auditd` -> rule 80700 level 0).
-  3. Baris T1110.001, BENIGN, dan T1046 **tidak terdampak** (T1046 bergantung pada iptables/kernel; masih perlu K-04).
-  4. Penyebab teknis: guard di skrip T1059 hanya memeriksa `systemctl is-active auditd`, bukan flag kernel (`auditctl -s`), dan selisih EXECVE tidak dijadikan syarat gagal. Perbaiki di skrip v3.
-  5. Status baris baseline: **"angka matriks TERKUNCI *as-observed*; baris T1059.004 TERCEMAR-TELEMETRI sampai diputuskan K-02."**
-- **Opsi pemulihan (keputusan Peneliti, K-02):**
-  - **A (disarankan):** ulang Fase 3 saja pada default ruleset, dengan guard telemetri v3 dan kadens yang sama, ditandai sebagai deviasi protokol (satu fase pada hari berbeda). Menjaga keterbandingan baseline -> R1/R2.
-  - **B:** jadikan H0 (ronde hold-out default) sebagai satu-satunya pengukuran default yang valid untuk T1059.004. Murni, tetapi baseline dan R1/R2 untuk T1059 tidak sebanding.
-  - Disarankan A **dan** B.
+**Status bagian ini:** **K-01 `CLOSED` (1 Des 2026)** — hanya untuk klaim **PENGUKURAN**. Mekanisme penyebab = **K-11 (`OPEN`)**. Jangan menulis keduanya seolah satu item.
+
+### 4.1 Yang terukur (K-01, `CLOSED`)
+
+- **Nol record audit tipe apa pun** pada epoch `1795681232`–`1795707239` (= 26 Nov **16:20:32–23:33:59**). Tepat satu record di jendela inklusif `[16:20:31, 23:34:00]`, yaitu `type=AVC msg=audit(1795681231.802:20227)`.
+- Run T1059.004 resmi **17:17:25–17:20:42** berada di dalam jendela itu → **nol `type=EXECVE`**.
+- EXECVE pertama sesudah celah: **23:35:07** (delta 67 dtk; P3 `LULUS`).
+- Total 26 Nov pada berkas yang tersisa: **85.619 record** (dari **164.965** record di 5 berkas; rotasi bersambung tanpa lubang).
+- Bukti: `bukti/K-01_2026-12-01.txt`, `_tambahan_`, `_diagnostik_`, `_journal_boot-2_`; `catatan/review_2026-12-01_k01_data.md`.
+
+### 4.2 Yang TIDAK terukur dan dilarang diklaim
+
+1. **`enabled 0` sepanjang celah tidak terbukti.** Tidak ada `auditctl -s` bertanggal 26 Nov di bukti mana pun. Yang teramati hanya `enabled 0` pada **satu titik** (23:34, screenshot `BUKTI-KONTEMPORER` = artefak manusia). Status `[VERIFIKASI]` → **K-11**.
+2. **Penyebab** (H-A reboot, H-B restart auditd, H-C `auditctl -e 0`, H-D ruleset tanpa `execve`, H-E `audit=0`, H-F `-D`, *clock step*) **tidak diketahui** → **K-11**. H-A **tidak didukung**: `last -x` dan `journalctl --list-boots` menunjukkan boot 25 Nov 23:41 → shutdown 27 Nov 00:21 tanpa boot di dalam celah.
+3. **P4 `TIDAK DIUKUR`** (konsekuensi keputusan A-5). Jangan tulis LULUS/GAGAL.
+4. **Durasi absolut "7 jam"** rentan *clock step*; hanya durasi **ber-epoch** yang didukung.
+5. Kalimat **"penyebabnya `enabled 0`"** dilarang di dokumen mana pun sampai **K-11** `CLOSED`.
+
+### 4.3 Dampak
+
+1. Klaim "Tautan 1: event EXECVE terjadi di target selama run resmi" **tidak benar untuk T1059.004** — kini **terbukti**, bukan dugaan.
+2. FN 10/10 pada T1059.004 **tercemar telemetri**: tidak ada log yang dihasilkan, jadi hasil itu tidak bisa dibaca sebagai "celah cakupan ruleset" secara **teramati**. Celah cakupan hanya terbukti **laten** lewat `wazuh-logtest` (decoder `auditd` → rule 80700 level 0, C-01).
+3. Baris T1110.001, BENIGN, dan T1046 **tidak terdampak** (T1046 bergantung pada iptables/kernel; masih perlu K-04).
+4. Angka **983 tidak dipakai**: itu bukan delta run resmi; total 26 Nov yang terukur adalah **85.619**.
+5. Status baris baseline: **"angka matriks TERKUNCI *as-observed*; baris T1059.004 TERCEMAR-TELEMETRI."**
+6. Cacat **prosedural** (bukan penyebab celah): guard skrip T1059 lama hanya memeriksa `systemctl is-active auditd`, bukan flag kernel (`auditctl -s`), dan selisih EXECVE tidak dijadikan syarat gagal. Diperbaiki di skrip **v3**.
+
+### 4.4 Keputusan pemulihan K-02 — **DIPUTUSKAN Peneliti 1 Des 2026: A + B**
+
+- **A:** ulang **Fase 3 saja** pada ruleset default dengan **protokol v3**, ditandai **deviasi protokol** (satu fase, hari berbeda). Baris 26 Nov tetap `TIDAK TERUKUR / TERCEMAR-TELEMETRI`.
+- **B:** evaluasi independen pada ronde hold-out **H0 (default) vs H1 (tuned)**.
+- **Syarat mengikat:** tidak ada tuning (E0a/E0b/E2) sebelum A selesai; **skrip v3 dengan pre-flight gagal-keras wajib ada lebih dulu**; K-11 tetap terpisah dan `OPEN`.
+- **Keterbandingan:** pasangan yang dibandingkan adalah default vs tuned yang diukur dengan **skrip dan kadens identik**; yang dikorbankan adalah keseragaman tanggal, dan itu dicatat sebagai keterbatasan.
 
 ## 5. Ledger item
 Dipindahkan ke **`LEDGER.md`** (sering berubah; dibaca sesuai kebutuhan). Aturan status tidak berubah: `OPEN` -> `DUGAAN-KUAT` -> `CLOSED`, dan naik status hanya dengan keluaran mentah.
 
 ## 6. Roadmap terkoreksi
-0. **Verifikasi dan keputusan:** K-01, K-03, K-04, K-05, K-06, K-09; putuskan K-02; Pembimbing menyelesaikan K-10.
+0. **Verifikasi dan keputusan:** K-01, K-03, K-04, K-05, K-06, K-09; Pembimbing menyelesaikan K-10. **K-01 `CLOSED` 1 Des 2026; K-02 diputuskan A+B; K-11 dibuka (`OPEN`).**
 1. **Skrip v3 (hardening telemetri):** guard `auditctl -s` (`enabled` = 1) + uji asap EXECVE; gagal keras bila selisih EXECVE < jumlah iterasi; `iptables` count = 1; agent Active; selisih NTP < 2 dtk; jeda >= 250 dtk atau restart manager per iterasi; wordlist >= 12 entri baru; sub-tes ART berbeda; BENIGN dipecah (B-murni, B-near-miss terisolasi).
-2. **(Opsi A K-02)** ulang baseline Fase 3 pada default ruleset (`local_rules.xml` tidak aktif).
+2. **(Opsi A K-02 — DIPUTUSKAN 1 Des 2026)** ulang baseline Fase 3 pada default ruleset (`local_rules.xml` tidak aktif) dengan protokol v3; dicatat sebagai **deviasi protokol** (satu fase, hari berbeda).
 3. **Desain rule di design-set:** E0a (T1046), E0b (T1059.004, berbasis fitur semantik, bukan EXECVE generik), E2 (turunkan 5760/5503 ke level 4 + rule korelasi kompensasi, K-07). Uji `wazuh-analysisd -t` dan `wazuh-logtest`; ablasi satu perubahan per langkah. **Bekukan** (`sha256sum` + timestamp).
 4. **R1/R2** (design-set, berlabel bias optimistis).
 5. **R3 hold-out:** H0 (default) dan H1 (tuned), skrip v3 identik, satu hari kalender masing-masing.
@@ -87,7 +108,7 @@ Dipindahkan ke **`LEDGER.md`** (sering berubah; dibaca sesuai kebutuhan). Aturan
 7. Perintah dengan wildcard pada direktori terbatas memakai `sudo bash -c '...'`. Perintah diagnostik di target tercatat sebagai EXECVE (efek pengamat): gunakan regex yang dikunci ke awal baris.
 
 ## 8. Ancaman validitas yang wajib ditulis (Bab keterbatasan)
-(1) Definisi FP: FPR 100% adalah artefak desain near-miss dengan kadens tidak realistis; (2) independensi iterasi (jeda lebih pendek dari timeframe rule); (3) penyerang = korban (loopback); (4) n=10 (CI Wilson); (5) rate limit iptables menjenuhkan telemetri T1046; (6) workload sempit (4 sub-tes ART; benign tanpa aktivitas mirip-serangan); (7) Wazuh `rc2`; (8) risiko overfitting pada R1/R2; (9) metrik gabungan bergantung rasio kelas 30:10; **(10) telemetri auditd mati pada run baseline T1059.004** (bila K-01 terkonfirmasi).
+(1) Definisi FP: FPR 100% adalah artefak desain near-miss dengan kadens tidak realistis; (2) independensi iterasi (jeda lebih pendek dari timeframe rule); (3) penyerang = korban (loopback); (4) n=10 (CI Wilson); (5) rate limit iptables menjenuhkan telemetri T1046; (6) workload sempit (4 sub-tes ART; benign tanpa aktivitas mirip-serangan); (7) Wazuh `rc2`; (8) risiko overfitting pada R1/R2; (9) metrik gabungan bergantung rasio kelas 30:10; **(10) tidak ada record audit sama sekali pada jendela run baseline T1059.004** (K-01 `CLOSED`, 1 Des 2026) — FN 10/10 di baris itu tidak dapat dibaca sebagai celah cakupan ruleset yang teramati; mekanisme penyebabnya belum teruji (**K-11 `OPEN`**).
 
 ## 9. Struktur folder dan hak tulis (dijaga oleh config + prompt + git; shell dan python3 bukan sandbox)
 | Lokasi | Isi | Penulis |
