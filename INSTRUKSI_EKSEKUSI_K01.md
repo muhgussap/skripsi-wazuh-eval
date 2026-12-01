@@ -80,10 +80,16 @@ E="$PWD/K-01_2026-12-01.txt"
 
 ```bash
 sudo bash ~/k01/verifikasi_k01_audit.sh 2>&1 | sudo tee -a "$E"
-sudo bash ~/k01/tambalan_k01_audit.sh   2>&1 | sudo tee -a "$E"
+
+sudo K01_LOG_DIR=/var/log/audit \
+     K01_BACKUP_DIR="$HOME/hasil_eksperimen" \
+     bash ~/k01/tambalan_k01_audit.sh 2>&1 | sudo tee -a "$E"
 ```
 
-`verifikasi_k01_audit.sh` dijalankan lebih dulu agar EXECVE hari ini (efek pengamat) tetap terpisah dari jendela 26 Nov.
+Dua catatan penting:
+
+- `verifikasi_k01_audit.sh` dijalankan lebih dulu agar EXECVE hari ini (efek pengamat) tetap terpisah dari jendela 26 Nov.
+- `tambalan_k01_audit.sh` memakai `BACKUP_DIR="${K01_BACKUP_DIR:-$HOME/hasil_eksperimen}"`. Di bawah `sudo`, `$HOME` bisa menjadi `/root` sehingga pembandingan cadangan akan melaporkan "hilang" secara **palsu**. Karena itu `K01_BACKUP_DIR` **wajib** diberikan eksplisit (sesuaikan bila letak cadangan bukan `~/hasil_eksperimen`).
 
 ---
 
