@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================
-#  uji_ronde_v3.sh — v1 (2026-12-01)
+#  uji_ronde_v3.sh — v1.1 (2026-12-03)
 #  Uji FUNGSIONAL skrip/ronde_v3.sh memakai fixture sintetis.
 #  TIDAK menyentuh /var/log/audit, /var/ossec, iptables, atau systemd:
 #  semua alat istimewa diganti binari palsu di direktori sementara.
@@ -11,7 +11,9 @@
 #  Kasus wajib (sesuai instruksi): enabled 0, tanpa rule '-S execve',
 #  dan delta EXECVE < jumlah iterasi. Ditambah kasus lain: TZ/gerbang
 #  epoch, selisih jam, lost>0, iptables salah, agen mati, uji asap
-#  gagal, urutan provenance/preflight/ambang, dan integritas label.
+#  gagal, urutan provenance/preflight/ambang, integritas label,
+#  pengecualian record uji asap dari metrik fase, --art-manifest,
+#  gerbang ruleset manager, dan hash artefak saat abort.
 # =====================================================================
 set -u
 LC_ALL=C
@@ -48,7 +50,11 @@ cat "${FX_STATE:?}/iptables" 2>/dev/null
 SH
 cat > "$BIN/systemctl" <<'SH'
 #!/bin/sh
-cat "${FX_STATE:?}/agent" 2>/dev/null
+d="${FX_STATE:?}"
+n=$(cat "$d/agent_calls" 2>/dev/null || echo 0); n=$(( n + 1 )); echo "$n" > "$d/agent_calls"
+lim=$(cat "$d/agent_limit" 2>/dev/null || echo 999999)
+if [ "$n" -gt "$lim" ]; then echo inactive; exit 3; fi
+cat "$d/agent" 2>/dev/null
 SH
 cat > "$BIN/journalctl" <<'SH'
 #!/bin/sh
@@ -114,6 +120,8 @@ jalankan_ronde() { # $1=kd $2=outfile, sisanya argumen skrip
   RONDE_V3_UJI_EPOCH_GATE="${K_EP:-1795681231}" \
   RONDE_V3_UJI_SMOKE_GAGAL="${K_SMOKE0:-0}" \
   RONDE_V3_UJI_EXECVE_PER_ITER="${K_PERITER:-1}" \
+  RONDE_V3_HARAP_RULES_SHA="${K_HARAP:-}" \
+  RONDE_MANAGER_RULES_CMD="${K_RCMD:-}" \
   RONDE_V3_UJI_JEDA_MIN=0 HOME="$ROOT/home" \
   bash "$SCRIPT" --bukti "$kd/bukti.txt" --out "$kd/out" "$@" > "$out" 2>&1
   printf '%s\n' "$?"
@@ -426,6 +434,112 @@ tutup_kasus
 kasus "K20 fixture audit.log bertambah, bukan log asli"
 cek "record fixture" "1" "$( [ "$(wc -l < "$K1/logs/audit.log" | tr -d ' ')" -ge 4 ] && echo 1 || echo 0 )"
 cek "tidak ada jejak di /var/log/audit" "0" "$(ls -1 /var/log/audit 2>/dev/null | wc -l | tr -d ' ')"
+tutup_kasus
+
+# ------------------------------------------------------------------ K24 label sub-tes jujur
+K24="$ROOT/k24"; siapkan "$K24"
+rc=$(jalankan_ronde "$K24" "$ROOT/k24.out" --fase 3 --iterasi 2 --jeda 0)
+O24="$ROOT/k24.out"
+kasus "K24 label sub-tes default = bukan ART (jujur)"
+cek "exit" "0" "$rc"
+cek "sumber di bukti" "1" "$(grep -c 'subtes_sumber=daftar_lokal_bukan_art' "$O24")"
+cek "sumber di berkas iterasi" "daftar_lokal_bukan_art" "$(awk '{for(i=1;i<=NF;i++){n=split($i,a,"="); if(a[1]=="sumber"){print a[2]; exit}}}' "$K24/out/ronde/f3_iter1.out")"
+cek "catatan BUKAN ART" "1" "$(grep -c 'BUKAN Atomic Red Team' "$O24")"
+tutup_kasus
+
+# ------------------------------------------------------------------ K25 art-manifest
+K25="$ROOT/k25"; siapkan "$K25"
+{
+  printf '# manifest uji sintetis\n'
+  printf 'bash -c "printf art1"\n'
+  printf 'sh -c "printf art2"\n'
+} > "$K25/manifest.txt"
+rc=$(jalankan_ronde "$K25" "$ROOT/k25.out" --fase 3 --iterasi 2 --jeda 0 --art-manifest "$K25/manifest.txt")
+O25="$ROOT/k25.out"
+kasus "K25 --art-manifest: 2 perintah dipakai bergiliran"
+cek "exit" "0" "$rc"
+cek "sumber manifest" "1" "$(grep -c 'subtes_sumber=art_manifest' "$O25")"
+cek "sha manifest dicatat" "1" "$(grep -c "sha256=$(sha256sum "$K25/manifest.txt" | awk '{print $1}')" "$O25")"
+cek "iter1 = perintah 1" "1" "$(grep -c 'printf art1' "$K25/out/ronde/f3_iter1.cmd")"
+cek "iter2 = perintah 2" "1" "$(grep -c 'printf art2' "$K25/out/ronde/f3_iter2.cmd")"
+tutup_kasus
+
+# ------------------------------------------------------------------ K26 manifest kosong
+K26="$ROOT/k26"; siapkan "$K26"
+printf '# hanya komentar\n\n' > "$K26/manifest.txt"
+rc=$(jalankan_ronde "$K26" "$ROOT/k26.out" --fase 3 --iterasi 1 --jeda 0 --art-manifest "$K26/manifest.txt")
+kasus "K26 tolak --art-manifest tanpa perintah"
+cek "exit" "1" "$rc"
+cek "pesan manifest kosong" "1" "$(grep -c 'ART-MANIFEST kosong' "$ROOT/k26.out")"
+tutup_kasus
+
+# ------------------------------------------------------------------ K27 ruleset manager
+K27="$ROOT/k27"; siapkan "$K27"
+rc=$(K_HARAP="deadbeef" K_RCMD='echo deadbeef  /var/ossec/etc/rules/local_rules.xml' \
+     jalankan_ronde "$K27" "$ROOT/k27.out" --fase 3 --iterasi 1 --jeda 0)
+kasus "K27 gerbang ruleset_manager (harap cocok)"
+cek "exit" "0" "$rc"
+cek "gate OK" "1" "$(awk '$1=="[PREFLIGHT]" && $2=="ruleset_manager" && $3=="OK"{c++} END{print c+0}' "$ROOT/k27.out")"
+tutup_kasus
+
+K27b="$ROOT/k27b"; siapkan "$K27b"
+rc=$(K_HARAP="deadbeef" K_RCMD='echo cafe1234  /var/ossec/etc/rules/local_rules.xml' \
+     jalankan_ronde "$K27b" "$ROOT/k27b.out" --fase 3 --iterasi 1 --jeda 0)
+kasus "K27b gerbang ruleset_manager (tidak cocok -> gagal keras)"
+cek "exit" "2" "$rc"
+cek "gate FAIL" "1" "$(awk '$1=="[PREFLIGHT]" && $2=="ruleset_manager" && $3=="FAIL"{c++} END{print c+0}' "$ROOT/k27b.out")"
+cek "sha manager tercatat" "1" "$(grep -c 'sha256_manager=cafe1234' "$ROOT/k27b.out")"
+tutup_kasus
+
+K27c="$ROOT/k27c"; siapkan "$K27c"
+rc=$(jalankan_ronde "$K27c" "$ROOT/k27c.out" --fase 3 --iterasi 1 --jeda 0)
+kasus "K27c gerbang ruleset_manager tanpa variabel = LEWAT (jujur)"
+cek "exit" "0" "$rc"
+cek "gate LEWAT" "1" "$(awk '$1=="[PREFLIGHT]" && $2=="ruleset_manager" && $3=="LEWAT"{c++} END{print c+0}' "$ROOT/k27c.out")"
+cek "kata TIDAK_DIVERIFIKASI" "1" "$(grep -c 'TIDAK_DIVERIFIKASI' "$ROOT/k27c.out")"
+tutup_kasus
+
+# ------------------------------------------------------------------ K28 uji asap tidak ikut dihitung
+K28="$ROOT/k28"; siapkan "$K28"
+rc=$(jalankan_ronde "$K28" "$ROOT/k28.out" --fase 3 --iterasi 1 --jeda 0)
+kasus "K28 record uji asap dikecualikan (delta iter1 = 1)"
+cek "exit" "0" "$rc"
+cek "delta iter1" "1" "$(ambil '[TELEMETRI]' execve_kerja_delta "$ROOT/k28.out")"
+cek "serial dikecualikan tercatat" "1" "$(grep -c 'uji_asap_serial_dikecualikan=1' "$ROOT/k28.out")"
+cek "kum fase" "1" "$(ambil '[AMBANG-V3]' execve_kerja_serial "$ROOT/k28.out")"
+tutup_kasus
+
+# ------------------------------------------------------------------ K29 hash saat abort
+kasus "K29 abort kode 3 tetap menulis SHA256SUMS.txt"
+cek "SHA256SUMS ada" "1" "$( [ -s "$K7/out/SHA256SUMS.txt" ] && echo 1 || echo 0 )"
+cek "jendela.tsv ikut di-hash" "1" "$(grep -c 'jendela.tsv' "$K7/out/SHA256SUMS.txt" 2>/dev/null)"
+cek "penanda abort" "1" "$(grep -c 'kode_akhir=3' "$ROOT/k7.out")"
+tutup_kasus
+
+# ------------------------------------------------------------------ K30 override hanya di mode uji
+K30="$ROOT/k30"; siapkan "$K30"
+FX_STATE="$K30/state" AUDIT_LOG_DIR="$K30/logs" OSSEC_CONF="$K30/ossec.conf" \
+AUDITCTL="$BIN/auditctl" IPTABLES_SAVE="$BIN/iptables-save" SYSTEMCTL="$BIN/systemctl" \
+JOURNALCTL="$BIN/journalctl" WAZUH_CONTROL="$BIN/wazuh-control" RONDE_V3_UJI=0 \
+RONDE_V3_UJI_EPOCH_GATE="1795652431" RONDE_V3_UJI_TZ_OFFSET="-0700" \
+bash "$SCRIPT" --fase 3 --iterasi 1 --jeda 250 --out "$K30/out" --bukti "$K30/b.txt" \
+  > "$ROOT/k30.out" 2>&1
+rc=$?
+kasus "K30 override uji diabaikan di mode produksi (gerbang dihitung nyata)"
+cek "exit" "2" "$rc"
+cek "epoch dihitung nyata" "1" "$(awk '$1=="[PREFLIGHT]" && $2=="tz_epoch_gerbang" && $3=="OK"{c++} END{print c+0}' "$ROOT/k30.out")"
+cek "sumber date -d" "1" "$(grep -c 'sumber=date -d' "$ROOT/k30.out")"
+tutup_kasus
+
+# ------------------------------------------------------------------ K31 agen mati di tengah ronde
+K31="$ROOT/k31"; siapkan "$K31"
+printf '1\n' > "$K31/state/agent_limit"
+rc=$(jalankan_ronde "$K31" "$ROOT/k31.out" --fase 3 --iterasi 3 --jeda 0)
+kasus "K31 agen mati di tengah ronde -> abort kode 3"
+cek "exit" "3" "$rc"
+cek "status AGEN_MATI" "1" "$(awk -F'\t' '$7=="AGEN_MATI"{c++} END{print c+0}' "$K31/out/jendela.tsv")"
+cek "sebab dicatat" "1" "$(grep -c 'sebab=agen_wazuh_inactive' "$ROOT/k31.out")"
+cek "tanpa blok ambang" "0" "$(jml_tag '[AMBANG-V3]' "$ROOT/k31.out")"
 tutup_kasus
 
 echo "=================================================================="

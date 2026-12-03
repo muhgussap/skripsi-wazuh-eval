@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 # =====================================================================
-#  ronde_v3.sh — v3.0 (2026-12-01)
+#  ronde_v3.sh — v3.1 (2026-12-03)
+#
+#  RIWAYAT VERSI
+#  ---------------------------------------------------------------------
+#   v3.0 (2026-12-01, commit ddc268a) draf awal, belum diuji.
+#   v3.1 (2026-12-03) perbaikan setelah uji sintetis v1:
+#     (1) record EXECVE dari UJI ASAP pre-flight tidak lagi dihitung ke
+#         metrik fase (serial-nya dicatat lalu dikecualikan). Sebelumnya
+#         satu record uji asap ikut terhitung sehingga "2 iterasi" bisa
+#         terbaca 3 EXECVE.
+#     (2) sub-tes Fase 3 dilabeli jujur: default = perintah shell lokal,
+#         BUKAN Atomic Red Team; tersedia --art-manifest untuk sub-tes ART.
+#     (3) gerbang opsional `ruleset_manager` (sha256 local_rules.xml di
+#         manager) supaya Opsi A K-02 dapat dibuktikan memakai ruleset
+#         default, bukan sekadar diasumsikan.
+#     (4) artefak parsial tetap di-hash (SHA256SUMS.txt) saat abort kode 3.
 #
 #  RUNNER SATU RONDE untuk eksperimen Wazuh, protokol v3.
 #  Skrip ini BARU. Skrip beku v1 TIDAK ditimpa:
@@ -29,6 +44,9 @@
 #   1  T1110.001  Hydra SSH ke 127.0.0.1 (kredensial salah)
 #   2  BENIGN     dipecah: B-murni dan B-near-miss TERISOLASI
 #   3  T1059.004  sub-tes shell berbeda per iterasi (offline, tidak destruktif)
+#                 CATATAN JUJUR: default BUKAN Atomic Red Team. Bila ingin
+#                 sub-tes ART, berikan --art-manifest <berkas> (satu perintah
+#                 per baris, sudah tersedia offline di target).
 #   4  T1046      nmap loopback
 #  Fase 3 adalah fase yang dipakai untuk Opsi A (K-02).
 #
@@ -54,7 +72,7 @@ set -o pipefail
 LC_ALL=C
 export LC_ALL
 
-VERSI="ronde_v3.sh v3.0 (2026-12-01)"
+VERSI="ronde_v3.sh v3.1 (2026-12-03)"
 PROTOKOL="v3"
 
 # ---------------- jalur & alat (dapat ditimpa lewat environment) ------
@@ -91,6 +109,8 @@ HITUNG_AKHIR=""
 TARGET_USER="${RONDE_V3_TARGET_USER:-}"
 EKSEK_USER="${RONDE_V3_EKSEK_USER:-}"
 EKSEK_UID="${RONDE_V3_EKSEK_UID:-}"
+ART_MANIFEST="${RONDE_V3_ART_MANIFEST:-}"   # opsional: sub-tes ART (satu perintah/baris)
+ABAIKAN_FILE=""                              # serial EXECVE uji asap yang dikecualikan
 
 # ---------------- state internal -------------------------------------
 SESI_ID="$(date +%Y%m%dT%H%M%S)"
@@ -150,14 +170,17 @@ ekstrak() {
 #                       pada `type=SYSCALL` dengan uid = EKSEK_UID
 #   execve_serial_total = serial unik `type=EXECVE` (semua uid)
 #   execdet_serial    = serial unik `type=SYSCALL` ber-key "exec_detection"
+# Serial di ABAIKAN_FILE (record uji asap pre-flight) TIDAK dihitung.
 hitung_jendela() {
   local awal="$1" akhir="$2" f
   for f in "$AUDIT_LOG_DIR"/audit.log*; do
     [ -f "$f" ] || continue
     baca_log "$f" | ekstrak
-  done | awk -v A="$awal" -v B="$akhir" -v U="$EKSEK_UID" '
+  done | awk -v A="$awal" -v B="$akhir" -v U="$EKSEK_UID" -v XF="${ABAIKAN_FILE:-}" '
+    BEGIN { if (XF != "") { while ((getline l < XF) > 0) if (l ~ /^[0-9]+$/) abaikan[l + 0] = 1; close(XF) } }
     { tipe=$1; ep=$2; ser=$3; uid=$4; key=$5
       if (ep < A || ep > B) next
+      if (ser in abaikan) next
       if (tipe == "SYSCALL") {
         if (uid == U) kerja[ser] = 1
         if (key == "exec_detection") det[ser] = 1
@@ -169,6 +192,17 @@ hitung_jendela() {
       ne = 0; for (s in det) ne++
       printf "%d %d %d\n", nk, nx, ne
     }'
+}
+
+# Kumpulkan serial EXECVE pada jendela [awal, akhir] (untuk mengecualikan
+# record uji asap dari metrik fase). Label: fungsi ini mengembalikan SERIAL,
+# bukan jumlah record semua tipe.
+kumpulkan_serial_execve() {
+  local awal="$1" akhir="$2" f
+  for f in "$AUDIT_LOG_DIR"/audit.log*; do
+    [ -f "$f" ] || continue
+    baca_log "$f" | ekstrak
+  done | awk -v A="$awal" -v B="$akhir" '$1=="EXECVE" && $2>=A && $2<=B {print $3}'
 }
 
 # Jumlah record EXECVE baru sejak epoch t0 (untuk uji asap).
@@ -202,6 +236,9 @@ ronde_v3.sh — runner satu ronde (protokol v3)
   --benign-murni N       iterasi 1..N fase 2 = B-murni (default 5)
   --near-miss-jeda DETIK isolasi B-near-miss (default 45)
   --tunggu-asap DETIK    batas tunggu uji asap EXECVE (default 20)
+  --art-manifest BERKAS  Fase 3: satu perintah per baris sebagai sub-tes
+                         (mis. sub-tes Atomic Red Team yang sudah offline).
+                         Tanpa ini, sub-tes = perintah shell lokal (BUKAN ART).
   --maks-iterasi-kosong N abort bila N iterasi berturut tanpa EXECVE (default 1)
   --restart-manager      jeda diganti restart manager (butuh RONDE_MANAGER_RESTART_CMD)
   --dry-run              cetak rencana + pre-flight, tanpa menjalankan iterasi
@@ -245,6 +282,7 @@ parse_args() {
       --benign-murni)  butuh2 "$1"; BENIGN_MURNI="$2"; shift 2 ;;
       --near-miss-jeda) butuh2 "$1"; NEAR_MISS_JEDA="$2"; shift 2 ;;
       --tunggu-asap)   butuh2 "$1"; TUNGGU_ASAP="$2"; shift 2 ;;
+      --art-manifest)  butuh2 "$1"; ART_MANIFEST="$2"; shift 2 ;;
       --maks-iterasi-kosong) butuh2 "$1"; MAKS_KOSONG="$2"; shift 2 ;;
       --hitung-jendela)
                        [ "$SISA" -ge 3 ] || { echo "--hitung-jendela BUTUH 2 EPOCH (awal akhir)" >&2; exit 1; }
@@ -284,6 +322,14 @@ validasi_args() {
     echo "--restart-manager membutuhkan RONDE_MANAGER_RESTART_CMD." >&2
     echo "Contoh: export RONDE_MANAGER_RESTART_CMD='ssh wazuhadmin@192.168.56.10 sudo systemctl restart wazuh-manager'" >&2
     exit 1
+  fi
+  if [ -n "$ART_MANIFEST" ]; then
+    if [ ! -r "$ART_MANIFEST" ]; then
+      echo "ART-MANIFEST tidak terbaca: $ART_MANIFEST" >&2; exit 1
+    fi
+    if [ "$(awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$ART_MANIFEST" | wc -l | tr -d ' ')" -lt 1 ]; then
+      echo "ART-MANIFEST kosong (tidak ada perintah): $ART_MANIFEST" >&2; exit 1
+    fi
   fi
 }
 
@@ -418,7 +464,7 @@ sekarang_ns() {
 # Keduanya gagal -> FAIL (tidak boleh lolos tanpa pengukuran).
 hitung_selisih_jam() {
   SKEW_MS=""; RTT_MS=""; METODE=""
-  if [ -n "${RONDE_V3_UJI_SKEW:-}" ]; then
+  if [ "$MODE_UJI" = "1" ] && [ -n "${RONDE_V3_UJI_SKEW:-}" ]; then
     SKEW_MS="$RONDE_V3_UJI_SKEW"; RTT_MS="0"; METODE="override_uji"
     return 0
   fi
@@ -450,6 +496,7 @@ preflight() {
   local fase="$1" uid0 tzoff tzsrc eg egsrc as_out en lost al_out n_exec n_total
   local t0 t1 got n spes tawal
   PF_JML=0; PF_OK=0; PF_FAIL=0; PF_LEWAT=0
+  ABAIKAN_FILE=""
   say "PREFLIGHT FASE $fase — gate gagal-keras (dicetak SEBELUM blok ukur)"
 
   # P1 hak akses
@@ -463,7 +510,7 @@ preflight() {
   fi
 
   # P2 zona waktu (gerbang yang sama dengan K-01, mencegah galat 8 jam)
-  if [ -n "${RONDE_V3_UJI_TZ_OFFSET:-}" ]; then
+  if [ "$MODE_UJI" = "1" ] && [ -n "${RONDE_V3_UJI_TZ_OFFSET:-}" ]; then
     tzoff="$RONDE_V3_UJI_TZ_OFFSET"; tzsrc="override_uji"
   else
     tzoff=$(date +%z); tzsrc="date +%z"
@@ -474,13 +521,13 @@ preflight() {
     pf tz_offset FAIL "nilai=${tzoff} (harus +0800) sumber=${tzsrc}; cek timedatectl"
   fi
 
-  if [ -n "${RONDE_V3_UJI_EPOCH_GATE:-}" ]; then
+  if [ "$MODE_UJI" = "1" ] && [ -n "${RONDE_V3_UJI_EPOCH_GATE:-}" ]; then
     eg="$RONDE_V3_UJI_EPOCH_GATE"; egsrc="override_uji"
   else
     eg=$(date -d '2026-11-26 16:20:31' +%s 2>/dev/null || echo ERR); egsrc="date -d"
   fi
   if [ "$eg" = "1795681231" ]; then
-    pf tz_epoch_gerbang OK "epoch=${eg}"
+    pf tz_epoch_gerbang OK "epoch=${eg} sumber=${egsrc}"
   else
     pf tz_epoch_gerbang FAIL "epoch=${eg} (harus 1795681231) sumber=${egsrc}; TZ/parse waktu salah"
   fi
@@ -531,6 +578,23 @@ preflight() {
     pf audit_rule_execve FAIL "tidak_ada_rule '-S execve' (total_rule=${n_total})"
   fi
 
+  # P5b (opsional) ruleset manager — gerbang Opsi A K-02.
+  # Tanpa variabel ini gate LEWAT dan hal itu DICETAK (tidak diverifikasi,
+  # bukan berarti terverifikasi). Untuk Opsi A set:
+  #   export RONDE_V3_HARAP_RULES_SHA=<sha256 local_rules.xml> atau TIDAK_ADA
+  local rsha rcmd
+  if [ -z "${RONDE_V3_HARAP_RULES_SHA:-}" ]; then
+    pf ruleset_manager LEWAT "TIDAK_DIVERIFIKASI (set RONDE_V3_HARAP_RULES_SHA; Opsi A wajib memverifikasi ruleset default)"
+  else
+    rcmd="${RONDE_MANAGER_RULES_CMD:-ssh -o BatchMode=yes -o ConnectTimeout=4 ${MANAGER_USER}@${MANAGER_HOST} 'sha256sum /var/ossec/etc/rules/local_rules.xml 2>/dev/null || echo TIDAK_ADA'}"
+    rsha=$(bash -c "$rcmd" 2>/dev/null | tr -d '\r' | awk 'NF>=1{print $1}' | tail -n 1)
+    if [ "${rsha:-}" = "$RONDE_V3_HARAP_RULES_SHA" ]; then
+      pf ruleset_manager OK "sha256_manager=${rsha} harap=${RONDE_V3_HARAP_RULES_SHA}"
+    else
+      pf ruleset_manager FAIL "sha256_manager=${rsha:-TIDAK_TERUKUR} harap=${RONDE_V3_HARAP_RULES_SHA} (Opsi A: pastikan local_rules.xml tidak aktif)"
+    fi
+  fi
+
   # P6 uji asap EXECVE (predikat: ADA record EXECVE BARU sesudah t0)
   t0=$(date +%s)
   log "[PF] uji_asap t0=${t0} perintah='sh -c id' tunggu=${TUNGGU_ASAP}dtk"
@@ -545,16 +609,22 @@ preflight() {
     [ "${got:-0}" -gt 0 ] && break
     n=$(( n + 1 )); sleep 1
   done
+  t1=$(date +%s)
+  spes=0
+  spes=$(hitung_jendela "$t0" "$t1" | awk '{print $2}')
   if [ "${got:-0}" -gt 0 ]; then
     pf uji_asap_execve OK "record_execve_baru=${got} muncul_dalam<=${n}dtk ambang=${TUNGGU_ASAP}dtk"
+    # K-01/pelajaran uji v3: record uji asap adalah record NYATA tetapi BUKAN
+    # beban kerja ronde. Serial-nya dicatat lalu dikecualikan dari metrik fase
+    # agar "N iterasi" tidak terbaca "N+1 EXECVE".
+    ABAIKAN_FILE="$OUT_DIR/preflight_abai_uji_asap.txt"
+    kumpulkan_serial_execve "$t0" "$(date +%s)" | sort -n -u > "$ABAIKAN_FILE" 2>/dev/null || true
+    log "[PF-INFO] uji_asap_serial_dikecualikan=$(wc -l < "$ABAIKAN_FILE" 2>/dev/null | tr -d ' ') berkas=${ABAIKAN_FILE}"
   else
     pf uji_asap_execve FAIL "0 record EXECVE baru dalam ${TUNGGU_ASAP}dtk (telemetri mati?)"
   fi
-  spes=0
-  t1=$(date +%s)
-  spes=$(hitung_jendela "$t0" "$t1" | awk '{print $2}')
   log "[PF-INFO] uji_asap_catatan=predikat hanya 'ada EXECVE baru'; perintah 'id' tidak diidentifikasi satu per satu"
-  log "[PF-INFO] execve_serial_total_jendela_asap=${spes:-0}"
+  log "[PF-INFO] execve_serial_total_jendela_asap=${spes:-0} (sebelum pengecualian; label = EXECVE, bukan semua tipe)"
 
   # P7 iptables
   local ipt
@@ -781,11 +851,21 @@ kerja_benign() {
 }
 
 kerja_t1059() {
-  local i="$1" out="$2" n idx cmd
-  n=${#SUBTES[@]}
-  idx=$(( (i - 1) % n ))
-  cmd="${SUBTES[$idx]}"
-  printf 'FASE 3 T1059.004 iter=%s subtes=%s/%s perintah=%s\n' "$i" "$(( idx + 1 ))" "$n" "$cmd" >> "$out"
+  local i="$1" out="$2" n idx cmd sumber
+  if [ -n "$ART_MANIFEST" ]; then
+    n=$(awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$ART_MANIFEST" | wc -l | tr -d ' ')
+    numeric "$n" && [ "$n" -ge 1 ] || n=1
+    idx=$(( (i - 1) % n ))
+    cmd=$(awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$ART_MANIFEST" | sed -n "$(( idx + 1 ))p")
+    sumber="art_manifest"
+  else
+    n=${#SUBTES[@]}
+    idx=$(( (i - 1) % n ))
+    cmd="${SUBTES[$idx]}"
+    sumber="daftar_lokal_bukan_art"
+  fi
+  printf 'FASE 3 T1059.004 iter=%s sumber=%s subtes=%s/%s perintah=%s\n' \
+    "$i" "$sumber" "$(( idx + 1 ))" "$n" "$cmd" >> "$out"
   printf '%s\n' "$cmd" > "${out%.out}.cmd"
   jalankan "$out" "t1059_i${i}" "$cmd"
 }
@@ -877,9 +957,16 @@ run_fase() {
   log "[FASE] eksekusi_user=${EKSEK_USER} uid=${EKSEK_UID} target_user=${TARGET_USER}"
   log "[UKUR] definisi: execve_kerja_serial = serial unik type=EXECVE dalam jendela yang serial-nya juga muncul pada type=SYSCALL dengan uid=${EKSEK_UID}; execve_serial_total = serial unik type=EXECVE semua uid; execdet_serial = serial unik type=SYSCALL ber-key exec_detection."
   log "[UKUR] sumber=semua berkas audit.log* (termasuk .gz); jendela inklusif; TIDAK ADA angka 'total isi berkas' dipakai."
+  log "[UKUR] pengecualian=serial EXECVE dari uji asap pre-flight (${ABAIKAN_FILE:-tidak_ada}) tidak dihitung ke metrik fase."
   case "$fase" in
     2) log "[FASE] kelas: iterasi 1..${BENIGN_MURNI}=B_murni, sisanya=B_near_miss (isolasi ${NEAR_MISS_JEDA}dtk)" ;;
-    3) log "[FASE] catatan_subtes=10 sub-tes berbeda, offline, non-destruktif; TIDAK identik dengan sub-tes 26 Nov (tidak dapat dipulihkan)" ;;
+    3) if [ -n "$ART_MANIFEST" ]; then
+         log "[FASE] subtes_sumber=art_manifest berkas=${ART_MANIFEST} sha256=$(sha256sum -- "$ART_MANIFEST" 2>/dev/null | awk '{print $1}')"
+         log "[FASE] catatan_subtes=manifest disediakan Peneliti; skrip TIDAK memverifikasi isinya ART atau bukan"
+       else
+         log "[FASE] subtes_sumber=daftar_lokal_bukan_art jumlah=${#SUBTES[@]}"
+         log "[FASE] catatan_subtes=sub-tes default adalah perintah shell lokal, BUKAN Atomic Red Team; juga TIDAK identik dengan sub-tes 26 Nov (tidak dapat dipulihkan)"
+       fi ;;
     4) log "[FASE] catatan_telemetri=iptables LOG dibatasi --limit 1/sec --limit-burst 120 (lihat K-04)" ;;
   esac
 
@@ -898,6 +985,7 @@ run_fase() {
     marker "$fase" "$i" END
 
     baca_state_cepat
+    CE_AG=$("$SYSTEMCTL" is-active wazuh-agent 2>/dev/null | head -n 1 || true)
     hasil=$(hitung_jendela "$mulai_epoch" "$t1"); [ -n "$hasil" ] || hasil="0 0 0"
     read -r a b c <<< "$hasil"
     delta=$(( a - prev )); prev="$a"
@@ -911,25 +999,37 @@ run_fase() {
     if [ "$delta" -le 0 ]; then status="KOSONG"; kosong=$(( kosong + 1 )); else kosong=0; fi
     if [ "$CE_EN" != "1" ]; then status="RUNTUH"; fi
     if [ "$CE_LOST" != "$lost_awal" ]; then status="ANOMALI_LOST"; fi
+    if [ "$t1" -lt "$t0" ]; then status="ANOMALI_JAM"; fi
+    if [ "$CE_AG" != "active" ]; then status="AGEN_MATI"; fi
 
-    log "[TELEMETRI] iter=${i} t0=${t0} t1=${t1} detik=$(( t1 - t0 )) execve_kerja_delta=${delta} execve_kerja_kum=${a} execve_serial_total_kum=${b} execdet_serial_kum=${c} audit_enabled=${CE_EN} lost=${CE_LOST} ipt=${ipt} exit_kerja=${rc} status=${status}"
+    log "[TELEMETRI] iter=${i} t0=${t0} t1=${t1} detik=$(( t1 - t0 )) execve_kerja_delta=${delta} execve_kerja_kum=${a} execve_serial_total_kum=${b} execdet_serial_kum=${c} audit_enabled=${CE_EN} lost=${CE_LOST} agen=${CE_AG:-?} ipt=${ipt} exit_kerja=${rc} status=${status}"
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
       "$fase" "$i" "$t0" "$t1" "$kelas" "$delta" "$status" >> "$OUT_DIR/jendela.tsv"
 
     if [ "$CE_EN" != "1" ]; then
       log "[ABORT] tahap=ronde fase=${fase} iter=${i} sebab=audit_enabled_${CE_EN} kode=3"
       log "Telemetri runtuh di tengah ronde. Data sebelum titik ini TIDAK sah untuk recall."
-      exit 3
+      abort_ronde 3
     fi
     if [ "$CE_LOST" != "$lost_awal" ]; then
       log "[ABORT] tahap=ronde fase=${fase} iter=${i} sebab=lost_naik(${lost_awal}->${CE_LOST}) kode=3"
       log "Ada record audit hilang; delta tidak dapat dipercaya."
-      exit 3
+      abort_ronde 3
+    fi
+    if [ "$t1" -lt "$t0" ]; then
+      log "[ABORT] tahap=ronde fase=${fase} iter=${i} sebab=jam_mundur(t0=${t0},t1=${t1}) kode=3"
+      log "Jam sistem mundur di tengah iterasi (clock step). Jendela waktu tidak sah."
+      abort_ronde 3
+    fi
+    if [ "$CE_AG" != "active" ]; then
+      log "[ABORT] tahap=ronde fase=${fase} iter=${i} sebab=agen_wazuh_${CE_AG:-?} kode=3"
+      log "Agen Wazuh tidak active di akhir iterasi; alert iterasi ini mungkin tidak sampai ke manager."
+      abort_ronde 3
     fi
     if [ "$kosong" -ge "$MAKS_KOSONG" ]; then
       log "[ABORT] tahap=ronde fase=${fase} iter=${i} sebab=${kosong}_iterasi_tanpa_execve kode=3"
       log "Tidak ada EXECVE baru selama iterasi. Telemetri runtuh atau beban kerja gagal."
-      exit 3
+      abort_ronde 3
     fi
 
     if [ "$i" -lt "$ITERASI" ]; then
@@ -949,8 +1049,26 @@ run_fase() {
   if [ "$hasil_gate" = "GAGAL" ]; then
     log "[ABORT] tahap=ronde fase=${fase} sebab=execve_kerja_${xa}_lt_${ITERASI} kode=3"
     log "Selisih EXECVE per fase kurang dari jumlah iterasi. Ronde TIDAK sah."
-    exit 3
+    abort_ronde 3
   fi
+}
+
+# Hash artefak (dipakai juga saat abort agar data parsial tetap berintegritas).
+hash_artefak() {
+  [ -d "$OUT_DIR" ] || return 0
+  {
+    find "$OUT_DIR" -type f ! -name 'SHA256SUMS.txt' | sort \
+      | while IFS= read -r f; do sha256sum -- "$f"; done
+  } > "$OUT_DIR/SHA256SUMS.txt" 2>/dev/null || true
+  log "[INTEGRITAS] sha256 berkas artefak (ditulis ke ${OUT_DIR}/SHA256SUMS.txt):"
+  while IFS= read -r f; do log "[INTEGRITAS]   $f"; done < "$OUT_DIR/SHA256SUMS.txt" 2>/dev/null || true
+}
+
+abort_ronde() {
+  local kode="${1:-3}"
+  hash_artefak
+  log "[SELESAI] kode_akhir=${kode} (ronde DIABORT; artefak parsial di-hash, TIDAK sah untuk recall)"
+  exit "$kode"
 }
 
 ringkasan() {
@@ -966,13 +1084,8 @@ ringkasan() {
     while IFS= read -r f; do log "[AKHIR] preflight(fase|diperiksa|lulus|gagal|lewat): $f"; done < "$OUT_DIR/preflight_ringkas.tsv"
   fi
 
-  {
-    find "$OUT_DIR" -type f ! -name 'SHA256SUMS.txt' | sort | while IFS= read -r f; do sha256sum -- "$f"; done
-  } > "$OUT_DIR/SHA256SUMS.txt" 2>/dev/null || true
-  log "[INTEGRITAS] sha256 berkas artefak (ditulis ke ${OUT_DIR}/SHA256SUMS.txt):"
-  while IFS= read -r f; do log "[INTEGRITAS]   $f"; done < "$OUT_DIR/SHA256SUMS.txt" 2>/dev/null || true
+  hash_artefak
   log "[INTEGRITAS] sha256 skrip ini saat ini=$(sha256sum -- "$(readlink -f "$SKRIP_JALUR" 2>/dev/null || printf '%s' "$SKRIP_JALUR")" 2>/dev/null | awk '{print $1}')"
-
   log "[ARSIP] langkah wajib setelah ronde (JANGAN truncate log):"
   log "[ARSIP]   sudo tar czf ${OUT_DIR%/}.tar.gz -C $(dirname "$OUT_DIR") $(basename "$OUT_DIR")"
   log "[ARSIP]   sudo bash -c 'tar czf /home/${EKSEK_USER}/audit_backup_\$(date +%Y%m%dT%H%M%S).tar.gz -C /var/log audit'"
