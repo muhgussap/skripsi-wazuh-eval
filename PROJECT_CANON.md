@@ -65,7 +65,7 @@ Komposisi alert (384 total = 184 pra/post + 63 di bawah ambang + 137 teratribusi
 ### 4.2 Yang TIDAK terukur dan dilarang diklaim
 
 1. **`enabled 0` sepanjang celah tidak terbukti.** Tidak ada `auditctl -s` bertanggal 26 Nov di bukti mana pun. Yang teramati hanya `enabled 0` pada **satu titik** (23:34, screenshot `BUKTI-KONTEMPORER` = artefak manusia). Status `[VERIFIKASI]` → **K-11**.
-2. **Penyebab** (H-A reboot, H-B restart auditd, H-C `auditctl -e 0`, H-D ruleset tanpa `execve`, H-E `audit=0`, H-F `-D`, *clock step*) **tidak diketahui** → **K-11**. H-A **tidak didukung**: `last -x` dan `journalctl --list-boots` menunjukkan boot 25 Nov 23:41 → shutdown 27 Nov 00:21 tanpa boot di dalam celah.
+2. **Penyebab** (H-A reboot, H-B restart auditd, H-C `auditctl -e 0`, H-D ruleset tanpa `execve`, H-E `audit=0`, H-F `-D`, *clock step*, **H-G restart `systemd-journald`**) **tidak diketahui** → **K-11b**. H-A **tidak didukung**: `last -x` dan `journalctl --list-boots` menunjukkan boot 25 Nov 23:41 → shutdown 27 Nov 00:21 tanpa boot di dalam celah. **H-G — pasca-data 3 Des:** `CONFIG_CHANGE op=set audit_enabled=0 old=1` pada 05:58:33 **bertepatan dengan** restart journald; yang terukur hanyalah perilaku itu (**K-11a**), **bukan** sebab yang terbukti.
 3. **P4 `TIDAK DIUKUR`** (konsekuensi keputusan A-5). Jangan tulis LULUS/GAGAL.
 4. **Durasi absolut "7 jam"** rentan *clock step*; hanya durasi **ber-epoch** yang didukung.
 5. Kalimat **"penyebabnya `enabled 0`"** dilarang di dokumen mana pun sampai **K-11** `CLOSED`.
@@ -74,7 +74,7 @@ Komposisi alert (384 total = 184 pra/post + 63 di bawah ambang + 137 teratribusi
 
 1. Klaim "Tautan 1: event EXECVE terjadi di target selama run resmi" **tidak benar untuk T1059.004** — kini **terbukti**, bukan dugaan.
 2. FN 10/10 pada T1059.004 **tercemar telemetri**: tidak ada log yang dihasilkan, jadi hasil itu tidak bisa dibaca sebagai "celah cakupan ruleset" secara **teramati**. Celah cakupan hanya terbukti **laten** lewat `wazuh-logtest` (decoder `auditd` → rule 80700 level 0, C-01).
-3. Baris T1110.001, BENIGN, dan T1046 **tidak terdampak** (T1046 bergantung pada iptables/kernel; masih perlu K-04).
+3. Tidak ada alert mana pun yang berasal dari decoder `auditd` selain `rule 80730` (level 3, kejadian 16:20:31.802, **diabaikan** — di bawah ambang 5). Klaim **"tidak terdampak" tidak dipakai** untuk T1110.001, BENIGN, maupun **T1046** (T1046: **K-04 `OPEN`**; jalur input `IPT-SCAN-IN` belum dipastikan).
 4. Angka **983 tidak dipakai**: itu bukan delta run resmi; total 26 Nov yang terukur adalah **85.619**.
 5. Status baris baseline: **"angka matriks TERKUNCI *as-observed*; baris T1059.004 TERCEMAR-TELEMETRI."**
 6. Cacat **prosedural** (bukan penyebab celah): guard skrip T1059 lama hanya memeriksa `systemctl is-active auditd`, bukan flag kernel (`auditctl -s`), dan selisih EXECVE tidak dijadikan syarat gagal. Diperbaiki di skrip **v3**.
