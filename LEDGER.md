@@ -7,7 +7,7 @@ Diperbarui **Pembimbing** setelah Teknis memverifikasi dengan keluaran mentah da
 | ID | Item | Pemilik | Status | Bukti |
 |---|---|---|---|---|
 | K-01 | **Nol record EXECVE** pada `16:20:32–23:33:59` dan pada jendela run T1059.004 `17:17:25–17:20:42` (26 Nov 2026) — turunan dari nol record audit **tipe apa pun** di jendela yang sama; EXECVE pertama sesudah celah `23:35:07` (P3 LULUS). **Batas A-5 (wajib dikutip di Bab IV):** keluaran pra-registrasi hanya sah untuk pertanyaan "ada/tidaknya record", **bukan** untuk menilai P1/P2/P4 dan **bukan** untuk menetapkan penyebab; **P4 = `TIDAK DIUKUR`**. **Tidak** membuktikan `enabled 0` sepanjang celah — itu K-11 | Teknis | CLOSED | `bukti/K-01_2026-12-01.txt`; `bukti/K-01_tambahan_2026-12-01.txt`; `bukti/K-01_diagnostik_2026-12-01.txt`; `bukti/K-01_journal_boot-2_2026-12-01.txt`; `catatan/review_2026-12-01_k01_data.md` |
-| K-02 | Keputusan baseline T1059.004 (A/B) | Peneliti | OPEN | - |
+| K-02 | Keputusan baseline T1059.004 (A/B) — **diputuskan A+B (1 Des 2026):** ulang Fase 3 pada ruleset default dengan protokol v3 (deviasi protokol, baris 26 Nov tetap `TIDAK TERUKUR/TERCEMAR`), lalu H0 vs H1. **Eksekusi menunggu:** skrip `skrip/ronde_v3.sh` v3.1 sudah ada (`8061705f…690e7`), belum dijalankan di VM | Peneliti | OPEN | `PROJECT_CANON.md` §4.4; `skrip/ronde_v3.sh`; `skrip/uji_ronde_v3.sh` (35/35) |
 | K-03 | Alert per `agent.name` pada rentang evaluasi ("63 dari target" kurang akurat; 3 adalah rule 502 dari manager) | Teknis | OPEN | - |
 | K-04 | Jumlah `IPT-SCAN-IN` per jendela iterasi (dugaan: iterasi 1 sekitar 120, lainnya sekitar 12-13) | Teknis | OPEN | - |
 | K-05 | Sumber rule 5715 di jendela BENIGN (skrip tidak punya login sukses yang disengaja) | Teknis | OPEN | - |
