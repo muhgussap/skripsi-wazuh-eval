@@ -335,8 +335,9 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 ### 11.3 Yang berubah untuk seluruh baseline
 
 - **Keempat fase** (BENIGN 16:53:31–17:00:49; T1110.001 17:05:59–17:08:20; T1059.004 17:17:25–17:20:39; T1046 17:54:18–17:56:20) berada **di dalam** celah auditd 05:58:33–23:35:07.
-- **Tetapi** dari 384 alert baseline, **hanya 1** berasal dari decoder auditd (`rule 80730`, level 3, `05:25:27` — sebelum celah dan di bawah ambang 5). Tidak ada rule `807xx` lain. Karena itu **tidak ada alert terhitung yang terpengaruh** kegagalan auditd.
-- Fase yang **bergantung pada auditd untuk peristiwanya** hanya **T1059.004**. T1110.001 dan BENIGN bergantung pada `auth.log`/PAM; T1046 pada iptables → kernel → journald (masih perlu K-04).
+- Dari 384 alert baseline, **hanya 1** berasal dari decoder auditd (`rule 80730`, level 3, `05:25:27` — sebelum celah dan di bawah ambang 5). Tidak ada rule `807xx` lain.
+- **Ini BUKAN bukti "tidak ada dampak".** Rule auditd pada ruleset default berhenti di **level 0**, jadi ketiadaan alert memang **diharapkan** dan tidak informatif. Yang tercemar adalah **telemetri mentah**, bukan daftar alert. Kalimat "tidak ada alert yang bergeser" hanya sah untuk pertanyaan *alert*, bukan untuk pertanyaan *data*.
+- Fase yang **peristiwanya hanya terekam lewat auditd** adalah **T1059.004** → telemetrinya hilang seluruhnya. T1110.001 dan BENIGN bersumber `auth.log`/PAM; T1046 bersumber iptables → kernel → journald (**K-04 belum diuji**, termasuk apakah restart journald 05:58:33 juga memotong aliran itu). Untuk ketiganya klaim yang sah hanyalah: **tidak ada alert-nya yang berasal dari decoder auditd**.
 
 ### 11.4 Pertanyaan yang belum terjawab (jangan diisi dengan dugaan)
 
@@ -344,7 +345,21 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 2. Apakah `systemd-journald` memegang socket audit sehingga penutupannya mematikan auditing? **Hipotesis**, belum dibuktikan dari kode kernel maupun `auditctl -s` 26 Nov.
 3. Apakah kejadian 05:58:33 juga memotong **kernel log** yang dipakai T1046? Belum diuji; **K-04**.
 
-### 11.5 Konsekuensi operasional
+### 11.5 Batas klaim (wajib dipakai apa adanya)
+
+**Terbukti (ada keluaran mentah):**
+1. `restart systemd-journald` pada VM ini mematikan audit kernel — uji terkontrol 3 Des 19:23, `serial 2497`, prediksi ditulis **sebelum** uji (`bukti/K-01_uji_restart_journald_2026-12-03.txt:1-5`).
+2. Pada 26 Nov, restart `systemd-journald` (pid 19437) terjadi **05:58:33**, tepat sebelum `CONFIG_CHANGE audit_enabled=0 old=1` (`serial 20223`, `bukti/K-01_journal_26nov_0558_2026-12-03.txt:6-11`; `bukti/K-01_pengamatan2b_2026-12-03.txt:130`).
+3. Tiga kejadian bertanda tangan identik: 26 Nov (`20223`), 3 Des 05:29:46 (`2364`), uji 3 Des (`2497`).
+
+**Belum terbukti — dilarang ditulis sebagai fakta:**
+1. **Mengapa** journald mematikan audit. "Penyebab: journald" saja **tidak cukup** dan tidak boleh dipakai di dokumen.
+2. Penyebab *freeze* 26 Nov. Uji 3 Des **tercampur pause VM oleh Peneliti** — itu fakta metode, **bukan** bukti tentang 26 Nov.
+3. Mekanisme kernel yang membuat AVC `20224–20227` masih tercatat setelah `enabled 0`. **Dugaan** (belum diuji): AVC AppArmor lewat jalur kernel yang tidak bergantung pada `audit_enabled`. `[VERIFIKASI]`
+
+**Semua pengamatan 1–3 Des 2026 adalah pasca-data** dan **bukan** bagian pra-registrasi.
+
+### 11.6 Konsekuensi operasional
 
 - Ronde v3 **ditunda** sampai (a) K-02 dieksekusi dan (b) mitigasi journald ditetapkan dan **sama untuk semua ronde**.
-- Uji terkontrol 3 Des **mematikan audit lagi** di VM; status `enabled` wajib diperiksa dan dipulihkan **sebelum** ronde apa pun.
+- Uji terkontrol 3 Des **mematikan audit lagi** di VM; `auditctl -e 1` dikembalikan **manual** oleh Peneliti dan `auditctl -s` teramati `enabled 1`. Ini **perubahan state** yang harus dicatat, bukan keadaan yang diasumsikan.

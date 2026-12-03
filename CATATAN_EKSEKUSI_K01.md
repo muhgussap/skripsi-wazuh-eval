@@ -145,10 +145,25 @@ Klaim K-01 di `LEDGER.md` tetap benar apa adanya, karena jendelanya **subset** d
 
 Keempat fase baseline berada di dalam celah auditd. Namun dari **384 alert** baseline, **hanya 1** berasal dari decoder auditd: `rule 80730` ("Auditd: SELinux permission check"), **level 3**, pukul **05:25:27** — sebelum celah dan **di bawah ambang 5**. Tidak ada rule `807xx` lain.
 
-**Kesimpulan:** kegagalan auditd **tidak** mengubah satu pun alert yang terhitung. Yang terpengaruh hanya **sumber peristiwa** T1059.004. T1110.001 dan BENIGN bersumber `auth.log`/PAM; T1046 bersumber iptables → kernel → journald (belum diuji, **K-04**).
+**Yang boleh disimpulkan — dan batasnya:** dari 384 alert baseline, **hanya 1** berasal dari decoder auditd (`rule 80730`, level 3, `05:25:27` — sebelum celah dan di bawah ambang 5); tidak ada rule `807xx` lain. **Ini BUKAN bukti "tidak ada dampak".** Rule auditd pada ruleset default berhenti di **level 0**, sehingga ketiadaan alert memang **diharapkan** dan tidak informatif. Dampak yang nyata adalah **hilangnya telemetri mentah** untuk peristiwa yang hanya terekam lewat auditd — yaitu **T1059.004**.
+
+T1110.001 dan BENIGN bersumber `auth.log`/PAM; T1046 bersumber iptables → kernel → journald (belum diuji, **K-04**). Untuk ketiganya, klaim yang sah hanyalah: **tidak ada alert-nya yang berasal dari auditd** — bukan "tidak terpengaruh".
 
 ### 7.4 Akibat operasional
 
 1. Ronde v3 **ditunda** sampai mitigasi journald ditetapkan dan **identik untuk semua ronde**.
 2. Uji terkontrol 3 Des mematikan audit lagi → `auditctl -s` wajib diperiksa dan dipulihkan sebelum ronde.
 3. Mitigasi tidak boleh diterapkan hanya pada ronde tuned; kalau diterapkan, ia menjadi bagian protokol dan harus dicatat sebagai deviasi untuk **semua** ronde.
+
+### 7.5 Catatan metode 1–3 Desember 2026 (deviasi & kejadian, bukan temuan)
+
+Dicatat karena mempengaruhi **cara** data diperoleh, bukan **isi** data. Semua tetap **pasca-data**.
+
+| Kejadian | Dampak pada bukti | Penanganan |
+|---|---|---|
+| VM **di-pause** sebelum 3 Des 15:23 | Jam/uptime dan aliran log tidak kontinu; kejadian 3 Des **bukan** replika kondisi 26 Nov | Dicatat sebagai fakta metode; tidak dipakai untuk menyimpulkan 26 Nov |
+| Diagnostik 1 Des **gagal tersimpan** (variabel `E` kosong) lalu diulang | Keluaran pertama tidak ada; hanya versi ulang yang masuk `bukti/` | Tidak diklaim sebagai percobaan tunggal; versi ulang yang dipakai |
+| `verifikasi_k01_audit.sh` **tidak dijalankan** | Tidak ada keluaran skrip verifikasi otomatis | Diganti pemeriksaan manual; dicatat, bukan disembunyikan |
+| Blok pengamatan 3 Des **terputus** (koneksi SSH), diulang sebagai `pengamatan2b` dari backup | Satu blok hilang; `pengamatan2b` yang tersimpan | Nama berkas `pengamatan2b` menandai bahwa ini **ulangan** |
+| `auditctl -e 1` dikembalikan **manual** setelah uji 3 Des | `auditctl -s` = `enabled 1` adalah **tindakan**, bukan keadaan bawaan | Dicatat sebagai perubahan state sebelum ronde |
+| Bukti 3 Des: hash Host = hash VM untuk `pengamatan2b`, `journal_26nov_0558`, `uji_restart_journald`, `K-01_2026-12-01`, `diagnostik` | Integritas berkas terverifikasi | `K-01_hash_backup_2026-12-03.txt` hanya hash Host (tidak ada pembanding VM) |
