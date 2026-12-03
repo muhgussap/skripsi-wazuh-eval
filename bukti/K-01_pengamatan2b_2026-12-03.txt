@@ -1,0 +1,147 @@
+waktu_mulai: 2026-12-03T18:23:06+08:00  (VM sempat dihentikan dan disambung ulang sebelum blok ini)
+--- A) ausearch 05:29:45-05:29:47 dari backup (tanpa PATH/PROCTITLE/CWD) ---
+# sumber: audit.log
+type=SERVICE_START msg=audit(12/03/2026 05:29:45.780:2331) : pid=1 uid=root auid=unset ses=unset subj=unconfined msg='unit=snapd comm=systemd exe=/usr/lib/systemd/systemd hostname=? addr=? terminal=? res=success' 
+type=SERVICE_STOP msg=audit(12/03/2026 05:29:45.788:2332) : pid=1 uid=root auid=unset ses=unset subj=unconfined msg='unit=snapd comm=systemd exe=/usr/lib/systemd/systemd hostname=? addr=? terminal=? res=success' 
+type=EXECVE msg=audit(12/03/2026 05:29:45.840:2333) : argc=3 a0=sh a1=-c a2=df -P 
+type=SYSCALL msg=audit(12/03/2026 05:29:45.840:2333) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x7f86edcc8678 a1=0x7f86ec2cbc10 a2=0x7ffde0396408 a3=0x8 items=2 ppid=972 pid=2847 auid=unset uid=root gid=wazuh euid=root su
+type=EXECVE msg=audit(12/03/2026 05:29:45.848:2334) : argc=2 a0=df a1=-P 
+type=SYSCALL msg=audit(12/03/2026 05:29:45.848:2334) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x55b260b20770 a1=0x55b260b20718 a2=0x55b260b20730 a3=0x8 items=2 ppid=2847 pid=2853 auid=unset uid=root gid=wazuh euid=root s
+type=SERVICE_STOP msg=audit(12/03/2026 05:29:45.904:2335) : pid=1 uid=root auid=unset ses=unset subj=unconfined msg='unit=systemd-journald comm=systemd exe=/usr/lib/systemd/systemd hostname=? addr=? terminal=? res=failed' 
+type=EXECVE msg=audit(12/03/2026 05:29:45.904:2336) : argc=1 a0=/usr/lib/snapd/snapd 
+type=SYSCALL msg=audit(12/03/2026 05:29:45.904:2336) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x555a2c6cd280 a1=0x555a2c6cd2a0 a2=0x555a2c5f3430 a3=0x7fff68936640 items=2 ppid=1 pid=2851 auid=unset uid=root gid=root euid
+type=SERVICE_START msg=audit(12/03/2026 05:29:45.908:2337) : pid=1 uid=root auid=unset ses=unset subj=unconfined msg='unit=systemd-journald comm=systemd exe=/usr/lib/systemd/systemd hostname=? addr=? terminal=? res=success' 
+type=SERVICE_STOP msg=audit(12/03/2026 05:29:45.916:2338) : pid=1 uid=root auid=unset ses=unset subj=unconfined msg='unit=systemd-journald comm=systemd exe=/usr/lib/systemd/systemd hostname=? addr=? terminal=? res=success' 
+type=BPF msg=audit(12/03/2026 05:29:45.924:2339) : prog-id=3 op=UNLOAD 
+type=SYSCALL msg=audit(12/03/2026 05:29:45.924:2340) : arch=x86_64 syscall=execve success=no exit=ENOENT(No such file or directory) a0=0x7fffd74f95a0 a1=0x7fffd74f9690 a2=0x7fffd74f98f0 a3=0x7fbae294fac0 items=1 ppid=2829 pid=2854
+type=SYSCALL msg=audit(12/03/2026 05:29:45.924:2341) : arch=x86_64 syscall=execve success=no exit=ENOENT(No such file or directory) a0=0x7fffd74f95a0 a1=0x7fffd74f9690 a2=0x7fffd74f98f0 a3=0x7fbae294fac0 items=1 ppid=2829 pid=2854
+type=SYSCALL msg=audit(12/03/2026 05:29:45.924:2342) : arch=x86_64 syscall=execve success=no exit=ENOENT(No such file or directory) a0=0x7fffd74f95a0 a1=0x7fffd74f9690 a2=0x7fffd74f98f0 a3=0x7fbae294fac0 items=1 ppid=2829 pid=2854
+type=BPF msg=audit(12/03/2026 05:29:45.940:2343) : prog-id=28 op=LOAD 
+type=BPF msg=audit(12/03/2026 05:29:45.940:2344) : prog-id=29 op=LOAD 
+type=BPF msg=audit(12/03/2026 05:29:45.940:2345) : prog-id=30 op=LOAD 
+type=BPF msg=audit(12/03/2026 05:29:45.940:2346) : prog-id=4 op=UNLOAD 
+type=BPF msg=audit(12/03/2026 05:29:45.940:2347) : prog-id=5 op=UNLOAD 
+type=EXECVE msg=audit(12/03/2026 05:29:45.980:2348) : argc=4 a0=systemctl a1=is-active a2=-q a3=connman.service 
+type=SYSCALL msg=audit(12/03/2026 05:29:45.980:2348) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x7fffd74f95a0 a1=0x7fffd74f9690 a2=0x7fffd74f98f0 a3=0x7fbae294fac0 items=2 ppid=2829 pid=2854 auid=unset uid=root gid=root e
+type=EXECVE msg=audit(12/03/2026 05:29:46.060:2349) : argc=3 a0=sh a1=-c a2=netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]
+type=SYSCALL msg=audit(12/03/2026 05:29:46.060:2349) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x7f86edcc8678 a1=0x7f86ebabac10 a2=0x7ffde0396408 a3=0x8 items=2 ppid=972 pid=2852 auid=unset uid=root gid=wazuh euid=root su
+type=EXECVE msg=audit(12/03/2026 05:29:46.064:2350) : argc=3 a0=sh a1=-c a2=last -n 20 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.064:2350) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x7f86edcc8678 a1=0x7f86eb2b9c10 a2=0x7ffde0396408 a3=0x8 items=2 ppid=972 pid=2861 auid=unset uid=root gid=wazuh euid=root su
+type=EXECVE msg=audit(12/03/2026 05:29:46.092:2351) : argc=3 a0=/bin/sh a1=/usr/lib/apt/apt.systemd.daily a2=update 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.092:2351) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x555a2c6e4550 a1=0x555a2c674040 a2=0x555a2c664a70 a3=0x7fff68936700 items=3 ppid=1 pid=2862 auid=unset uid=root gid=root euid
+type=EXECVE msg=audit(12/03/2026 05:29:46.100:2352) : argc=2 a0=sed a1=s/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.100:2352) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x560ed6b84b98 a1=0x560ed6b84b40 a2=0x560ed6b84b58 a3=0x560ed6b84d40 items=2 ppid=2852 pid=2864 auid=unset uid=root gid=wazuh 
+type=EXECVE msg=audit(12/03/2026 05:29:46.100:2353) : argc=4 a0=sort a1=-k a2=4 a3=-g 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.100:2353) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x560ed6b84ab8 a1=0x560ed6b84880 a2=0x560ed6b84a78 a3=0x3 items=2 ppid=2852 pid=2865 auid=unset uid=root gid=wazuh euid=root s
+type=EXECVE msg=audit(12/03/2026 05:29:46.140:2354) : argc=2 a0=sed a1=s/ == \(.*\) ==/:\1/ 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.140:2354) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x560ed6b84aa8 a1=0x560ed6b84870 a2=0x560ed6b84888 a3=0x560ed6b84a80 items=2 ppid=2852 pid=2866 auid=unset uid=root gid=wazuh 
+type=EXECVE msg=audit(12/03/2026 05:29:46.140:2355) : argc=4 a0=apt-config a1=shell a2=StateDir a3=Dir::State/d 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.140:2355) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x55aa6d6e44c0 a1=0x55aa6d6e4460 a2=0x55aa6d6e4488 a3=0x55aa6d6e5220 items=2 ppid=2862 pid=2869 auid=unset uid=root gid=root e
+type=EXECVE msg=audit(12/03/2026 05:29:46.140:2356) : argc=2 a0=sed a1=1,2d 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.140:2356) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x560ed6b848a8 a1=0x560ed6b84850 a2=0x560ed6b84868 a3=0x5 items=2 ppid=2852 pid=2867 auid=unset uid=root gid=wazuh euid=root s
+type=EXECVE msg=audit(12/03/2026 05:29:46.200:2357) : argc=2 a0=/usr/bin/dpkg a1=--print-foreign-architectures 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.200:2357) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x5562bc67e720 a1=0x5562bc67e760 a2=0x7ffe2457af20 a3=0x88 items=2 ppid=2869 pid=2870 auid=unset uid=root gid=root euid=root s
+type=EXECVE msg=audit(12/03/2026 05:29:46.228:2358) : argc=4 a0=flock a1=-w a2=3600 a3=3 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.228:2358) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x55aa6d6e4488 a1=0x55aa6d6e4428 a2=0x55aa6d6e4450 a3=0x8 items=2 ppid=2862 pid=2871 auid=unset uid=root gid=root euid=root su
+type=EXECVE msg=audit(12/03/2026 05:29:46.232:2359) : argc=1 a0=/lib/systemd/systemd-journald 
+type=BPRM_FCAPS msg=audit(12/03/2026 05:29:46.232:2359) : fver=0 fp=none fi=none fe=0 old_pp=chown,dac_override,dac_read_search,fowner,fsetid,kill,setgid,setuid,setpcap,linux_immutable,net_bind_service,net_broadcast,net_admin,net_
+type=SYSCALL msg=audit(12/03/2026 05:29:46.232:2359) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x555a2c6cd280 a1=0x555a2c6bf010 a2=0x555a2c6b79f0 a3=0x7fff68936640 items=2 ppid=1 pid=2856 auid=unset uid=root gid=root euid
+type=EXECVE msg=audit(12/03/2026 05:29:46.256:2360) : argc=3 a0=last a1=-n a2=20 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.256:2360) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x55b218bbf7c0 a1=0x55b218bbf760 a2=0x55b218bbf780 a3=0x8 items=2 ppid=2861 pid=2868 auid=unset uid=root gid=wazuh euid=root s
+type=EXECVE msg=audit(12/03/2026 05:29:46.256:2361) : argc=4 a0=/bin/sh a1=/usr/lib/apt/apt.systemd.daily a2=lock_is_held a3=update 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.256:2361) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x55aa6d6e8308 a1=0x55aa6d6e4438 a2=0x55aa6d6e4458 a3=0x8 items=3 ppid=2862 pid=2872 auid=unset uid=root gid=root euid=root su
+type=EXECVE msg=audit(12/03/2026 05:29:46.300:2362) : argc=4 a0=cmp a1=-s a2=apt.extended_states.0 a3=/var/lib/apt/extended_states 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.300:2362) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x562a07990198 a1=0x562a07990100 a2=0x562a07990158 a3=0x8 items=2 ppid=2872 pid=2873 auid=unset uid=root gid=root euid=root su
+type=EXECVE msg=audit(12/03/2026 05:29:46.316:2363) : argc=4 a0=apt-config a1=shell a2=AutoAptEnable a3=APT::Periodic::Enable 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.316:2363) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x562a0798d2a8 a1=0x562a0798d240 a2=0x562a0798d268 a3=0x16 items=2 ppid=2872 pid=2874 auid=unset uid=root gid=root euid=root s
+type=SOCKADDR msg=audit(12/03/2026 05:29:46.396:2364) : saddr={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } 
+type=SYSCALL msg=audit(12/03/2026 05:29:46.396:2364) : arch=x86_64 syscall=sendmsg success=yes exit=60 a0=0x4 a1=0x7ffd1fa69da0 a2=MSG_NOSIGNAL a3=0x7ffd1fa69e3c items=0 ppid=1 pid=2856 auid=unset uid=root gid=root euid=root suid=
+type=CONFIG_CHANGE msg=audit(12/03/2026 05:29:46.396:2364) : op=set audit_enabled=0 old=1 auid=unset ses=unset subj=unconfined res=yes 
+# sumber: audit.log.1
+<no matches>
+--- B) jurnal 05:29:40-05:30:10 ---
+Dec 03 05:29:46 target-server-01 kernel: watchdog: BUG: soft lockup - CPU#0 stuck for 637s! [swapper/0:0]
+Dec 03 05:29:46 target-server-01 kernel: Modules linked in: tcp_diag udp_diag inet_diag nft_counter nft_limit xt_LOG nf_log_syslog xt_limit xt_multiport xt_conntrack nf_conntrack nf_defrag_ipv6 nf_def
+Dec 03 05:29:46 target-server-01 kernel: CPU: 0 PID: 0 Comm: swapper/0 Not tainted 5.15.0-204-generic #214-Ubuntu
+Dec 03 05:29:46 target-server-01 kernel: Hardware name: innotek GmbH VirtualBox/VirtualBox, BIOS VirtualBox 12/01/2006
+Dec 03 05:29:46 target-server-01 kernel: RIP: 0010:native_safe_halt+0xb/0x10
+Dec 03 05:29:46 target-server-01 kernel: Code: 29 ff 5b 41 5c 41 5d 5d e9 e2 20 21 00 4c 89 ee 48 c7 c7 60 44 65 96 e8 93 80 8b ff eb ca cc eb 07 0f 00 2d e9 c2 41 00 fb f4 <e9> c0 20 21 00 eb 07 0f 0
+Dec 03 05:29:46 target-server-01 kernel: RSP: 0018:ffffffff96603e08 EFLAGS: 00010206
+Dec 03 05:29:46 target-server-01 kernel: RAX: ffffffff955eff90 RBX: 0000000000000001 RCX: ffffffffffffffff
+Dec 03 05:29:46 target-server-01 kernel: RDX: 000000000123db23 RSI: 0000000000000086 RDI: 000000000123db24
+Dec 03 05:29:46 target-server-01 kernel: RBP: ffffffff96603e10 R08: 0000000000000000 R09: 0000000000000000
+Dec 03 05:29:46 target-server-01 kernel: R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000000
+Dec 03 05:29:46 target-server-01 kernel: R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+Dec 03 05:29:46 target-server-01 kernel: FS:  0000000000000000(0000) GS:ffff8a311bc00000(0000) knlGS:0000000000000000
+Dec 03 05:29:46 target-server-01 kernel: CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+Dec 03 05:29:46 target-server-01 kernel: CR2: 00007f2018039970 CR3: 000000010acbc000 CR4: 00000000000506f0
+Dec 03 05:29:46 target-server-01 kernel: Call Trace:
+Dec 03 05:29:46 target-server-01 kernel:  <TASK>
+Dec 03 05:29:46 target-server-01 kernel:  ? default_idle+0xe/0x20
+Dec 03 05:29:46 target-server-01 kernel:  arch_cpu_idle+0x15/0x20
+Dec 03 05:29:46 target-server-01 kernel:  default_idle_call+0x3e/0xd0
+Dec 03 05:29:46 target-server-01 kernel:  cpuidle_idle_call+0x111/0x1d0
+Dec 03 05:29:46 target-server-01 kernel:  do_idle+0x93/0x100
+Dec 03 05:29:46 target-server-01 kernel:  cpu_startup_entry+0x20/0x30
+Dec 03 05:29:46 target-server-01 kernel:  rest_init+0xd3/0x100
+Dec 03 05:29:46 target-server-01 kernel:  ? acpi_enable_subsystem+0x21d/0x229
+Dec 03 05:29:46 target-server-01 kernel:  arch_call_rest_init+0xe/0x23
+Dec 03 05:29:46 target-server-01 kernel:  start_kernel+0x4a9/0x4ca
+Dec 03 05:29:46 target-server-01 kernel:  x86_64_start_reservations+0x24/0x2a
+Dec 03 05:29:46 target-server-01 kernel:  x86_64_start_kernel+0xfb/0x106
+Dec 03 05:29:46 target-server-01 kernel:  secondary_startup_64_no_verify+0xc2/0xcb
+Dec 03 05:29:46 target-server-01 kernel:  </TASK>
+Dec 03 05:29:46 target-server-01 kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 680791386419 wd_nsec: 680790994100
+Dec 03 05:29:46 target-server-01 systemd[1]: snapd.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 03 05:29:46 target-server-01 systemd[1]: snapd.service: Failed with result 'watchdog'.
+Dec 03 05:29:46 target-server-01 systemd[1]: snapd.service: Consumed 5.580s CPU time.
+Dec 03 05:29:46 target-server-01 kernel: rcu: INFO: rcu_sched self-detected stall on CPU
+Dec 03 05:29:46 target-server-01 kernel: rcu:         0-...!: (1 ticks this GP) idle=b27/1/0x4000000000000000 softirq=540407/540407 fqs=0 
+Dec 03 05:29:46 target-server-01 kernel:         (t=160798 jiffies g=870865 q=215)
+Dec 03 05:29:46 target-server-01 kernel: rcu: rcu_sched kthread timer wakeup didn't happen for 160797 jiffies! g870865 f0x0 RCU_GP_WAIT_FQS(5) ->state=0x402
+Dec 03 05:29:46 target-server-01 kernel: rcu:         Possible timer handling issue on cpu=0 timer-softirq=4106524
+Dec 03 05:29:46 target-server-01 kernel: rcu: rcu_sched kthread starved for 160798 jiffies! g870865 f0x0 RCU_GP_WAIT_FQS(5) ->state=0x402 ->cpu=0
+Dec 03 05:29:46 target-server-01 kernel: rcu:         Unless rcu_sched kthread gets sufficient CPU time, OOM is now expected behavior.
+Dec 03 05:29:46 target-server-01 kernel: rcu: RCU grace-period kthread stack dump:
+Dec 03 05:29:46 target-server-01 kernel: task:rcu_sched       state:I stack:    0 pid:   14 ppid:     2 flags:0x00004000
+Dec 03 05:29:46 target-server-01 kernel: Call Trace:
+Dec 03 05:29:46 target-server-01 kernel:  <TASK>
+Dec 03 05:29:46 target-server-01 kernel:  __schedule+0x24e/0x590
+Dec 03 05:29:46 target-server-01 kernel:  ? _raw_spin_unlock_irqrestore+0xe/0x30
+Dec 03 05:29:46 target-server-01 kernel:  schedule+0x69/0x110
+Dec 03 05:29:46 target-server-01 kernel:  schedule_timeout+0x87/0x140
+Dec 03 05:29:46 target-server-01 kernel:  ? srso_alias_return_thunk+0x5/0x7f
+Dec 03 05:29:46 target-server-01 kernel:  ? __bpf_trace_tick_stop+0x20/0x20
+Dec 03 05:29:46 target-server-01 kernel:  rcu_gp_fqs_loop+0xe5/0x3b0
+Dec 03 05:29:46 target-server-01 kernel:  rcu_gp_kthread+0xa7/0x130
+Dec 03 05:29:46 target-server-01 kernel:  ? rcu_gp_init+0x600/0x600
+Dec 03 05:29:46 target-server-01 kernel:  kthread+0x12a/0x150
+Dec 03 05:29:46 target-server-01 kernel: watchdog: BUG: soft lockup - CPU#1 stuck for 7768s! [systemctl:2846]
+Dec 03 05:29:46 target-server-01 kernel:  ? set_kthread_struct+0x50/0x50
+Dec 03 05:29:46 target-server-01 kernel: Modules linked in: tcp_diag udp_diag
+Dec 03 05:29:46 target-server-01 kernel:  ret_from_fork+0x22/0x30
+--- C) config journald dan versi systemd ---
+/etc/systemd/journald.conf:47:#Audit=no
+grep: /etc/systemd/journald.conf.d: No such file or directory
+grep: /usr/lib/systemd/journald.conf.d: No such file or directory
+systemd 249 (249.11-0ubuntu3.23)
+--- D) CONFIG_CHANGE di audit.log.3 (berkas celah 26 Nov, hash 858272...) ---
+858272eea69efd5ee3a12fb80b908106a2ee027123c209e25bd919080627bdfa  /home/targetuser/hasil_eksperimen/audit_backup_20261203_pasca/audit.log.3
+type=CONFIG_CHANGE msg=audit(1795643913.124:20223): op=set audit_enabled=0 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.824:27): op=set audit_backlog_limit=8192 old=64 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.832:28): op=set audit_failure=1 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.832:30): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="exec_detection" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.836:31): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="exec_detection" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.836:32): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="privilege_escalation" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.840:33): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="privilege_escalation" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.844:34): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="privilege_escalation" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.844:35): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="privilege_escalation" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.852:37): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="python_exec" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.856:38): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="network_fetch" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.864:39): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="network_fetch" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.872:41): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="T1059_bash" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.872:42): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="T1059_sh" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.880:44): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="T1059_python" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.884:45): auid=4294967295 ses=4294967295 subj=unconfined op=add_rule key="T1059_perl" list=4 res=1AUID="unset"
+type=CONFIG_CHANGE msg=audit(1795936753.888:46): op=set audit_enabled=1 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+waktu_selesai: 2026-12-03T18:23:06+08:00

@@ -1,0 +1,27 @@
+Nov 26 05:58:32 target-server-01 kernel: watchdog: BUG: soft lockup - CPU#0 stuck for 1011s! [swapper/0:0]
+Nov 26 05:58:33 target-server-01 kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 1085488762372 wd_nsec: 1085488373969
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-logind.service: Watchdog timeout (limit 3min)!
+Nov 26 05:58:33 target-server-01 systemd[1]: snapd.service: Watchdog timeout (limit 5min)!
+Nov 26 05:58:33 target-server-01 systemd[1]: snapd.service: Failed with result 'watchdog'.
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-journald.service: Main process exited, code=dumped, status=6/ABRT
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-journald.service: Failed with result 'watchdog'.
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-journald.service: Consumed 20.083s CPU time.
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-journald.service: Consumed 20.083s CPU time.
+Nov 26 05:58:33 target-server-01 systemd-journald[19437]: Journal started
+Nov 26 05:58:33 target-server-01 systemd-journald[19437]: System Journal (/var/log/journal/2d834ce9d6b24b76b60f773a34ca2e5e) is 720.0M, max 1.1G, 428.2M free.
+Nov 26 05:58:32 target-server-01 audit[398]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=398 comm="systemd-journal" exe="/usr/lib/systemd/systemd-journald" sig=6 res=1
+Nov 26 05:58:33 target-server-01 audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? a
+Nov 26 05:58:33 target-server-01 audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? 
+Nov 26 05:58:33 target-server-01 audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? a
+Nov 26 05:58:33 target-server-01 audit[19437]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=55bd0e727400 a1=55bd0e751eb0 a2=55bd0e5cb660 a3=7ffc7b3b6390 items=2 ppid=1 pid=19437 auid=4294967
+Nov 26 05:58:33 target-server-01 audit: EXECVE argc=1 a0="/lib/systemd/systemd-journald"
+Nov 26 05:58:33 target-server-01 audit: PATH item=0 name="/lib/systemd/systemd-journald" inode=18691 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver
+Nov 26 05:58:33 target-server-01 audit: PROCTITLE proctitle="/lib/systemd/systemd-journald"
+Nov 26 05:58:33 target-server-01 audit[19437]: SYSCALL arch=c000003e syscall=46 success=yes exit=60 a0=4 a1=7ffd6b5a9d30 a2=4000 a3=7ffd6b5a9dcc items=0 ppid=1 pid=19437 auid=4294967295 uid=0 gid=0 eu
+Nov 26 05:58:33 target-server-01 audit: PROCTITLE proctitle="/lib/systemd/systemd-journald"
+Nov 26 05:58:32 target-server-01 systemd[1]: systemd-resolved.service: Watchdog timeout (limit 3min)!
+Nov 26 05:58:32 target-server-01 systemd[1]: systemd-journald.service: Watchdog timeout (limit 3min)!
+Nov 26 05:58:32 target-server-01 systemd[1]: systemd-journald.service: Killing process 398 (systemd-journal) with signal SIGABRT.
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-logind.service: Failed with result 'watchdog'.
+Nov 26 05:58:33 target-server-01 systemd[1]: systemd-resolved.service: Failed with result 'watchdog'.
