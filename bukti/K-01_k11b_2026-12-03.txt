@@ -1,0 +1,10 @@
+waktu_mulai: 2026-12-03T22:46:42+08:00
+--- audit_enabled di audit.log.3 ---
+6249:type=CONFIG_CHANGE msg=audit(1795643913.124:20223): op=set audit_enabled=0 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+13694:type=CONFIG_CHANGE msg=audit(1795936753.888:46): op=set audit_enabled=1 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+--- serial 20224-20227 di audit.log.3 ---
+6253:type=AVC msg=audit(1795643914.360:20224): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=19492 comm="apparmor_parser"
+6254:type=AVC msg=audit(1795645080.481:20225): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=19615 comm="apparmor_parser"
+6255:type=AVC msg=audit(1795657804.496:20226): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=19729 comm="apparmor_parser"
+6256:type=AVC msg=audit(1795681231.802:20227): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=21275 comm="apparmor_parser"
+waktu_selesai: 2026-12-03T22:46:46+08:00
