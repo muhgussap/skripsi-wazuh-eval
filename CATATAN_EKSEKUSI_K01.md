@@ -120,3 +120,35 @@ P1–P3 di §3 di atas saya nilai **dari data mentah**, bukan dari keluaran pra-
 - **K-01 `CLOSED`** (1 Des 2026) hanya untuk klaim **pengukuran**; **K-11 `OPEN`** menampung mekanisme penyebab.
 - **Pemulihan baseline tetap keputusan K-02 (opsi A/B)**, bukan konsekuensi otomatis dari K-01.
 - Belum ada ART maupun scan yang dijalankan sejak 1 Des 2026.
+
+---
+
+## 7. Pembaruan pasca-data — 3 Desember 2026
+
+Bagian ini **bukan** bagian dari catatan eksekusi 1 Des. Ditambahkan setelah pengamatan 3 Des; jangan dibaca sebagai pra-registrasi.
+
+### 7.1 Titik mati terkoreksi
+
+| Klaim 1 Des | Koreksi 3 Des |
+|---|---|
+| Celah dimulai 16:20:31 (AVC `20227`) | Celah dimulai **05:58:33.124** (`CONFIG_CHANGE op=set audit_enabled=0 old=1`, `serial 20223`) |
+| Penyebab tidak diketahui | Pemicu: **`systemd-journald` SIGABRT oleh watchdog** lalu restart; uji terkontrol 3 Des mereproduksi `1 → 0` |
+| Durasi ±7 j | Durasi sebenarnya **±17 j 36 m** (05:58:33 → 23:35:07) |
+
+Status: **`BUKTI-MENTAH`** untuk fakta di atas (ada di `bukti/`), **`[VERIFIKASI]`** untuk mekanisme internal journald.
+
+### 7.2 Yang **tidak** berubah
+
+Klaim K-01 di `LEDGER.md` tetap benar apa adanya, karena jendelanya **subset** dari celah sebenarnya: nol record pada `1795681232–1795707239`, nol EXECVE pada run T1059.004.
+
+### 7.3 Pemeriksaan fase lain (diminta Peneliti)
+
+Keempat fase baseline berada di dalam celah auditd. Namun dari **384 alert** baseline, **hanya 1** berasal dari decoder auditd: `rule 80730` ("Auditd: SELinux permission check"), **level 3**, pukul **05:25:27** — sebelum celah dan **di bawah ambang 5**. Tidak ada rule `807xx` lain.
+
+**Kesimpulan:** kegagalan auditd **tidak** mengubah satu pun alert yang terhitung. Yang terpengaruh hanya **sumber peristiwa** T1059.004. T1110.001 dan BENIGN bersumber `auth.log`/PAM; T1046 bersumber iptables → kernel → journald (belum diuji, **K-04**).
+
+### 7.4 Akibat operasional
+
+1. Ronde v3 **ditunda** sampai mitigasi journald ditetapkan dan **identik untuk semua ronde**.
+2. Uji terkontrol 3 Des mematikan audit lagi → `auditctl -s` wajib diperiksa dan dipulihkan sebelum ronde.
+3. Mitigasi tidak boleh diterapkan hanya pada ronde tuned; kalau diterapkan, ia menjadi bagian protokol dan harus dicatat sebagai deviasi untuk **semua** ronde.

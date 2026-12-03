@@ -306,5 +306,45 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 | A-3 | 1 Des 2026 | **Ditambahkan** Bagian 2 (bukti kontemporer) termasuk O-6 (`-D` di `mitre-attack.rules`), Bagian 8 (key `exec_detection` vs `T1059_bash`), hipotesis H-D/H-E/**H-F**, syarat pre-flight 3 & 4 | Masukan Reviewer + temuan Pembimbing dari pembacaan langsung screenshot | Pembimbing |
 | **A-4** | 1 Des 2026 | **Koreksi R-K01-01:** batas atas P2 `1795736039` → **`1795707239`**; §1.2 diganti dengan penurunan dari basis tunggal + gerbang TZ; header v3 diperbaiki | Galat pasti 8 jam (`1795736039` = 27 Nov 07:33:59); galat itu sebelumnya salah dibaca sebagai bukti konsistensi | Pembimbing |
 | **A-5** | 1 Des 2026 | **Ditarik:** draf amendemen A-5…A-9 (tabel keputusan, tabel kebenaran A-2, gerbang provenance, H-G clock step, blok ukur P1/P4, dll.) **tidak diterapkan** atas keputusan Peneliti | Peneliti memutuskan: hentikan penambahan desain; tunduk pada data. Draf lengkap tidak disimpan sebagai berkas terpisah; temuannya tetap terbaca di `catatan/review_2026-12-01_preregistrasi_K01.md` | Peneliti |
+| **A-6** | 3 Des 2026 | **Koreksi PASCA-DATA atas titik mati:** P1 dan P2 dinyatakan **tidak menguji titik mati**; titik mati sebenarnya `1795643913.124` (26 Nov **05:58:33**), `serial 20223`, `CONFIG_CHANGE op=set audit_enabled=0 old=1`. Teks P1/P2 **tidak dihapus**; koreksi ditambahkan di §11 | Bukti mentah `bukti/K-01_pengamatan2b_2026-12-03.txt:130` + `bukti/K-01_journal_26nov_0558_2026-12-03.txt` + uji terkontrol `bukti/K-01_uji_restart_journald_2026-12-03.txt`. **Bukan** bagian pra-registrasi | Peneliti (data) + Pembimbing (dokumen) |
 
 **Catatan amendemen:** semua amendemen A-1…A-3 ditulis **sebelum** commit dan **sebelum** keluaran K-01 ada. Bila dokumen ini di-*commit* setelah verifikasi dijalankan, seluruh pra-registrasi kehilangan nilainya dan harus dinyatakan demikian.
+
+---
+
+## 11. Koreksi pasca-data (3 Desember 2026) — **BUKAN pra-registrasi**
+
+**Status:** ditambahkan **setelah** data 1 Des dan **setelah** pengamatan 3 Des. Tidak boleh dipakai untuk mengklaim bahwa pra-registrasi "sudah memperkirakan" hal ini.
+
+### 11.1 Fakta baru (dari bukti mentah, bukan kesimpulan)
+
+| Fakta | Bukti |
+|---|---|
+| `CONFIG_CHANGE op=set audit_enabled=0 old=1` pada `1795643913.124` = **26 Nov 05:58:33**, `serial 20223` | `bukti/K-01_pengamatan2b_2026-12-03.txt:130` |
+| Pemicu pada detik yang sama: `systemd-journald` **SIGABRT** (watchdog) lalu restart (`pid 19437`) | `bukti/K-01_journal_26nov_0558_2026-12-03.txt:1-27` |
+| Uji terkontrol 3 Des 19:23: `restart journald` → `audit_enabled=0 old=1`, `serial 2497` | `bukti/K-01_uji_restart_journald_2026-12-03.txt:1-10` |
+| Kejadian ketiga (3 Des 05:29:46, `serial 2364`) dengan tanda tangan sama | `bukti/K-01_pengamatan2b_2026-12-03.txt:59` |
+| Tidak ada boot di dalam celah | `bukti/K-01_2026-12-01.txt:163-194` |
+
+### 11.2 Koreksi terhadap P1 dan P2 — **teks asli tidak dihapus**
+
+- **P1** memprediksi record terakhir sebelum celah = AVC `1795681231` serial `20227`. Record itu **ada** (`bukti/K-01_tambahan_2026-12-01.txt`), tetapi **bukan batas celah**. Batas sebenarnya `serial 20223` pada 05:58:33. Karena itu **P1 harus dibaca `TIDAK MENGUJI TITIK MATI`**, bukan `LULUS`.
+- **P2** ("nol record pada 16:20:32–23:33:59") **tetap benar sebagai hasil ukur**, tetapi jendelanya **subset** dari celah sebenarnya. Celah sebenarnya: **05:58:33 → 23:35:07** (± 17 j 36 m 34 dtk).
+- **K-01 tetap sah** untuk klaim yang sudah tertulis di `LEDGER.md` ("nol record EXECVE pada 16:20:32–23:33:59 dan pada jendela run"), karena klaim itu **subset** dari yang terukur.
+
+### 11.3 Yang berubah untuk seluruh baseline
+
+- **Keempat fase** (BENIGN 16:53:31–17:00:49; T1110.001 17:05:59–17:08:20; T1059.004 17:17:25–17:20:39; T1046 17:54:18–17:56:20) berada **di dalam** celah auditd 05:58:33–23:35:07.
+- **Tetapi** dari 384 alert baseline, **hanya 1** berasal dari decoder auditd (`rule 80730`, level 3, `05:25:27` — sebelum celah dan di bawah ambang 5). Tidak ada rule `807xx` lain. Karena itu **tidak ada alert terhitung yang terpengaruh** kegagalan auditd.
+- Fase yang **bergantung pada auditd untuk peristiwanya** hanya **T1059.004**. T1110.001 dan BENIGN bergantung pada `auth.log`/PAM; T1046 pada iptables → kernel → journald (masih perlu K-04).
+
+### 11.4 Pertanyaan yang belum terjawab (jangan diisi dengan dugaan)
+
+1. Mengapa `enabled 0` **tidak** menghentikan AVC `20227` pada 16:20:31 (dan `serial 20224–20226`)? Mekanisme kernel belum diperiksa. `[VERIFIKASI]`
+2. Apakah `systemd-journald` memegang socket audit sehingga penutupannya mematikan auditing? **Hipotesis**, belum dibuktikan dari kode kernel maupun `auditctl -s` 26 Nov.
+3. Apakah kejadian 05:58:33 juga memotong **kernel log** yang dipakai T1046? Belum diuji; **K-04**.
+
+### 11.5 Konsekuensi operasional
+
+- Ronde v3 **ditunda** sampai (a) K-02 dieksekusi dan (b) mitigasi journald ditetapkan dan **sama untuk semua ronde**.
+- Uji terkontrol 3 Des **mematikan audit lagi** di VM; status `enabled` wajib diperiksa dan dipulihkan **sebelum** ronde apa pun.
