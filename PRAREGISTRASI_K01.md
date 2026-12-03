@@ -321,41 +321,48 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 | Fakta | Bukti |
 |---|---|
 | `CONFIG_CHANGE op=set audit_enabled=0 old=1` pada `1795643913.124` = **26 Nov 05:58:33**, `serial 20223` | `bukti/K-01_pengamatan2b_2026-12-03.txt:130` |
-| Pemicu pada detik yang sama: `systemd-journald` **SIGABRT** (watchdog) lalu restart (`pid 19437`) | `bukti/K-01_journal_26nov_0558_2026-12-03.txt:1-27` |
+| **Bertepatan** pada detik yang sama (bukan "pemicu"; lihat §11.5): `systemd-journald` **SIGABRT** (watchdog) lalu restart (`pid 19437`) | `bukti/K-01_journal_26nov_0558_2026-12-03.txt:1-27` |
 | Uji terkontrol 3 Des 19:23: `restart journald` → `audit_enabled=0 old=1`, `serial 2497` | `bukti/K-01_uji_restart_journald_2026-12-03.txt:1-10` |
 | Kejadian ketiga (3 Des 05:29:46, `serial 2364`) dengan tanda tangan sama | `bukti/K-01_pengamatan2b_2026-12-03.txt:59` |
-| Tidak ada boot di dalam celah | `bukti/K-01_2026-12-01.txt:163-194` |
+| Tidak ada boot di dalam jeda | `bukti/K-01_2026-12-01.txt:163-194` |
+| **Tidak ada** record `audit_enabled=1 old=0` pada 26 Nov; daftar `CONFIG_CHANGE` melompat dari `20223` (05:58:33) ke `serial 27` (29 Nov, `old=1`) | `bukti/K-01_pengamatan2b_2026-12-03.txt:130-146` |
+| Tiga kejadian bertanda tangan sama, tetapi **hanya 1 uji bersih** (19:23); dua lainnya terjadi saat *freeze*/soft lockup. Prediksi uji ditulis di berkas yang sama dengan hasilnya (*self-attested*) | `bukti/K-01_pengamatan2b_2026-12-03.txt:59,63`; `bukti/K-01_uji_restart_journald_2026-12-03.txt:1-10` |
 
 ### 11.2 Koreksi terhadap P1 dan P2 — **teks asli tidak dihapus**
 
 - **P1** memprediksi record terakhir sebelum celah = AVC `1795681231` serial `20227`. Record itu **ada** (`bukti/K-01_tambahan_2026-12-01.txt`), tetapi **bukan batas celah**. Batas sebenarnya `serial 20223` pada 05:58:33. Karena itu **P1 harus dibaca `TIDAK MENGUJI TITIK MATI`**, bukan `LULUS`.
-- **P2** ("nol record pada 16:20:32–23:33:59") **tetap benar sebagai hasil ukur**, tetapi jendelanya **subset** dari celah sebenarnya. Celah sebenarnya: **05:58:33 → 23:35:07** (± 17 j 36 m 34 dtk).
+- **P2** ("nol record pada 16:20:32–23:33:59") **tetap benar sebagai hasil ukur**, tetapi jendelanya **subset** dari jeda yang lebih panjang. **Batas yang terbukti:** `audit_enabled=0 old=1` tercatat 05:58:33 (`serial 20223`); nol record 16:20:32–23:33:59; record kembali teramati 23:35:07. **Ujung akhir bukan transisi flag**, melainkan titik pengamatan pertama sesudah aktivasi manual 23:34 (F-2/F-5): tulis "berakhir antara **23:34:00 dan 23:35:07**", dan durasi sebagai **rentang**, bukan angka tunggal.
 - **K-01 tetap sah** untuk klaim yang sudah tertulis di `LEDGER.md` ("nol record EXECVE pada 16:20:32–23:33:59 dan pada jendela run"), karena klaim itu **subset** dari yang terukur.
 
 ### 11.3 Yang berubah untuk seluruh baseline
 
-- **Keempat fase** (BENIGN 16:53:31–17:00:49; T1110.001 17:05:59–17:08:20; T1059.004 17:17:25–17:20:39; T1046 17:54:18–17:56:20) berada **di dalam** celah auditd 05:58:33–23:35:07.
-- Dari 384 alert baseline, **hanya 1** berasal dari decoder auditd (`rule 80730`, level 3, `05:25:27` — sebelum celah dan di bawah ambang 5). Tidak ada rule `807xx` lain.
+- **Keempat fase** (BENIGN 16:53:31–17:00:49; T1110.001 17:05:59–17:08:20; T1059.004 17:17:25–17:20:39; T1046 17:54:18–17:56:20) berada **di dalam** jeda yang dimulai 05:58:33 (batas akhir: antara 23:34:00 dan 23:35:07).
+- Dari 384 alert baseline, **hanya 1** berasal dari decoder `auditd`: `rule 80730`, level 3. Waktunya **bukan** 05:25:27 — itu cap waktu **manager yang belum sinkron**; `full_log`-nya memuat `msg=audit(1795681231.802:20227)` = **16:20:31.802**, yaitu **di dalam** jeda (bukan "sebelum celah"). Tidak ada rule `807xx` lain. Kesimpulan "di bawah ambang 5, tidak dihitung" tetap benar.
 - **Ini BUKAN bukti "tidak ada dampak".** Rule auditd pada ruleset default berhenti di **level 0**, jadi ketiadaan alert memang **diharapkan** dan tidak informatif. Yang tercemar adalah **telemetri mentah**, bukan daftar alert. Kalimat "tidak ada alert yang bergeser" hanya sah untuk pertanyaan *alert*, bukan untuk pertanyaan *data*.
-- Fase yang **peristiwanya hanya terekam lewat auditd** adalah **T1059.004** → telemetrinya hilang seluruhnya. T1110.001 dan BENIGN bersumber `auth.log`/PAM; T1046 bersumber iptables → kernel → journald (**K-04 belum diuji**, termasuk apakah restart journald 05:58:33 juga memotong aliran itu). Untuk ketiganya klaim yang sah hanyalah: **tidak ada alert-nya yang berasal dari decoder auditd**.
+- **Bukti positif yang terlewat:** alert BENIGN/T1110 ber-`"location":"journald"` (256 baris) — tidak ada satu pun alert ber-`location` `/var/log/auth.log`. Artinya transport journald **hidup** selama fase; yang mati adalah **audit kernel**, bukan journald. Karena itu alasan yang benar bukan "bersumber auth.log", melainkan "tidak ada alert-nya yang berasal dari decoder `auditd`".
+- **T1046 tidak boleh disebut "tidak terdampak"**: tidak ada alert ber-`location` `/var/log/kern.log`, dan jalur input Wazuh untuk `IPT-SCAN-IN` belum dipastikan (**K-04 `OPEN`**). Klaim yang sah hanya "tidak ada alert T1046 dari decoder auditd".
 
 ### 11.4 Pertanyaan yang belum terjawab (jangan diisi dengan dugaan)
 
-1. Mengapa `enabled 0` **tidak** menghentikan AVC `20227` pada 16:20:31 (dan `serial 20224–20226`)? Mekanisme kernel belum diperiksa. `[VERIFIKASI]`
+1. Mengapa `enabled 0` **tidak** menghentikan record `20224–20227` pada 16:20:31? **Tipe `20224–20226` belum pernah dicetak**; hanya `20227` yang diketahui `type=AVC`. Mekanisme kernel belum diperiksa. `[VERIFIKASI]`
 2. Apakah `systemd-journald` memegang socket audit sehingga penutupannya mematikan auditing? **Hipotesis**, belum dibuktikan dari kode kernel maupun `auditctl -s` 26 Nov.
-3. Apakah kejadian 05:58:33 juga memotong **kernel log** yang dipakai T1046? Belum diuji; **K-04**.
+3. Mengapa tidak ada record `audit_enabled=1 old=0` pada 23:34, padahal flag kembali 1 dan record muncul 23:35:07?
+4. Apakah kejadian 05:58:33 juga memotong **kernel log** yang dipakai T1046? Belum diuji; **K-04**.
 
 ### 11.5 Batas klaim (wajib dipakai apa adanya)
 
 **Terbukti (ada keluaran mentah):**
-1. `restart systemd-journald` pada VM ini mematikan audit kernel — uji terkontrol 3 Des 19:23, `serial 2497`, prediksi ditulis **sebelum** uji (`bukti/K-01_uji_restart_journald_2026-12-03.txt:1-5`).
-2. Pada 26 Nov, restart `systemd-journald` (pid 19437) terjadi **05:58:33**, tepat sebelum `CONFIG_CHANGE audit_enabled=0 old=1` (`serial 20223`, `bukti/K-01_journal_26nov_0558_2026-12-03.txt:6-11`; `bukti/K-01_pengamatan2b_2026-12-03.txt:130`).
-3. Tiga kejadian bertanda tangan identik: 26 Nov (`20223`), 3 Des 05:29:46 (`2364`), uji 3 Des (`2497`).
+1. `restart systemd-journald` pada VM ini menetapkan `audit_enabled=0` — **satu uji bersih** 3 Des 19:23, `serial 2497`; prediksi ditulis di berkas yang sama dengan hasilnya (*self-attested*, bukan berstempel waktu independen). `bukti/K-01_uji_restart_journald_2026-12-03.txt:1-10`.
+2. Pada 26 Nov, restart `systemd-journald` (pid 19437) **bertepatan** dengan `CONFIG_CHANGE audit_enabled=0 old=1` pada 05:58:33 (`serial 20223`). `bukti/K-01_journal_26nov_0558_2026-12-03.txt:6-11`; `bukti/K-01_pengamatan2b_2026-12-03.txt:130`.
+3. Tiga kejadian bertanda tangan identik: 26 Nov (`20223`), 3 Des 05:29:46 (`2364`), uji 3 Des (`2497`) — **bukan tiga replikasi independen**: dua terjadi saat *freeze*/soft lockup.
+4. Nol record audit pada `1795681232–1795707239`; nol EXECVE pada jendela run.
 
 **Belum terbukti — dilarang ditulis sebagai fakta:**
 1. **Mengapa** journald mematikan audit. "Penyebab: journald" saja **tidak cukup** dan tidak boleh dipakai di dokumen.
 2. Penyebab *freeze* 26 Nov. Uji 3 Des **tercampur pause VM oleh Peneliti** — itu fakta metode, **bukan** bukti tentang 26 Nov.
-3. Mekanisme kernel yang membuat AVC `20224–20227` masih tercatat setelah `enabled 0`. **Dugaan** (belum diuji): AVC AppArmor lewat jalur kernel yang tidak bergantung pada `audit_enabled`. `[VERIFIKASI]`
+3. **Kesinambungan** `enabled 0` dari 05:58:33 sampai 23:34. Tiga record (`serial 20224–20226`, **tipe belum pernah dicetak**) dan `type=AVC` `20227` ada pada **16:20:31.802**; itu tidak konsisten dengan flag 0 yang berlangsung terus. **Dugaan** (belum diuji): (a) salah satu dari 20224–20226 adalah `CONFIG_CHANGE` yang menyalakan audit, atau (b) cap waktu 16:20:31 bergeser oleh *clock step*. `[VERIFIKASI]`
+4. Transisi pemulihan `0→1` pada 23:34: **tidak ada record** `audit_enabled=1 old=0`. Yang terbaca dari screenshot hanya **status** flag berubah 0→1; **perintah** penyebabnya tidak dapat dipastikan (`head -n 5` menghasilkan 4 blok 9 baris, `"No rules"` tak terjelaskan, tidak ada prompt di antara blok). Screenshot **tidak boleh** dipakai untuk menyimpulkan mekanisme.
+5. Mekanisme kernel yang membuat AVC `20227` masih tercatat setelah `enabled 0` — lihat butir 3.
 
 **Semua pengamatan 1–3 Des 2026 adalah pasca-data** dan **bukan** bagian pra-registrasi.
 
@@ -363,3 +370,11 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 
 - Ronde v3 **ditunda** sampai (a) K-02 dieksekusi dan (b) mitigasi journald ditetapkan dan **sama untuk semua ronde**.
 - Uji terkontrol 3 Des **mematikan audit lagi** di VM; `auditctl -e 1` dikembalikan **manual** oleh Peneliti dan `auditctl -s` teramati `enabled 1`. Ini **perubahan state** yang harus dicatat, bukan keadaan yang diasumsikan.
+
+### 11.7 Keterbatasan metode 1 Des (diakui, bukan ditutupi)
+
+1. **Record 05:58:33 sudah ada sejak 29 Nov.** Berkas `858272…` identik antara hash `audit.log.2` (1 Des) dan `audit.log.3` (cadangan 3 Des) — rotasi bergeser satu, isi sama. Jadi ini **bukan temuan baru**; ini bukti lama yang tidak disaring.
+2. **Skrip 1 Des tidak pernah `grep CONFIG_CHANGE`/`audit_enabled`.** Ia menghitung per jendela, sehingga dapat membuktikan "nol di sini" tetapi tidak dapat menemukan **di mana** nol itu dimulai. Skrip v3 wajib memuat (i) histogram record per jam, (ii) `grep audit_enabled` atas seluruh berkas.
+3. **Baris mentah `type=EXECVE msg=audit(1795707307…)` tidak pernah ada di `bukti/`.** Angka 23:35:07 hanya muncul sebagai keluaran skrip (`bukti/K-01_2026-12-01.txt:198`). Klaim itu bergantung pada kebenaran skrip beku, yang sendiri punya satu label salah (`execve_di_gap`).
+4. **Screenshot tidak memetakan perintah → keluaran** (lihat §11.5 butir 4).
+5. **Dua angka jendela run:** `markers.txt` berakhir 17:20:39; skrip verifikasi memakai batas `17:20:42` (hardcode, +3 dtk). Keduanya nol; sebutkan sumbernya bila memakai 17:20:42.

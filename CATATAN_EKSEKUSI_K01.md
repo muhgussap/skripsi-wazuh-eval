@@ -11,7 +11,9 @@
 
 ## 0. Ringkasan satu paragraf
 
-Bukti mentah K-01 lengkap dan **konsisten secara internal**. Predikat **P1, P2, P3 `LULUS`**; **P4 tidak diukur** (lihat §4). Yang terbukti secara empiris adalah **"tidak ada record audit pada 16:20:32–23:34:00"**, bukan "kernel audit `enabled 0` sepanjang celah" — yang terakhir tetap **inferensi** dari kombinasi nol-record + status `enabled 0` yang teramati pada 23:34 (§3.3).
+Bukti mentah K-01 lengkap dan **konsisten secara internal**. Predikat **P2, P3 `LULUS`**; **P4 tidak diukur** (lihat §4). Yang terbukti secara empiris adalah **"tidak ada record audit pada 16:20:32–23:34:00"**, bukan "kernel audit `enabled 0` sepanjang celah" — yang terakhir tetap **inferensi** dari kombinasi nol-record + status `enabled 0` yang teramati pada 23:34 (§3.3).
+
+> **ERRATA 3 Des 2026 (pasca-data).** (a) **P1 `LULUS` dicabut** — P1 tidak menguji titik mati; lihat §3.1 dan `PRAREGISTRASI_K01.md` §11.2. (b) Kata "celah" untuk jendela 16:20:31–23:34 diganti **"jendela pengamatan"**; jendela itu subset dari jeda yang dimulai 05:58:33. (c) Klaim `enabled 0` sepanjang jeda **tidak terbukti** — lihat `PRAREGISTRASI_K01.md` §11.5 butir 3.
 
 ---
 
@@ -53,6 +55,8 @@ Bukti mentah K-01 lengkap dan **konsisten secara internal**. Predikat **P1, P2, 
 ## 3. Hasil terhadap predikat pra-registrasi
 
 ### 3.1 P1 — `LULUS`
+
+> **ERRATA 3 Des 2026 (pasca-data): label `LULUS` DICABUT.** P1 memprediksi "record terakhir **sebelum** celah". Prediksi itu tidak menguji titik mati: AVC `20227` berada pada 16:20:31.802, yang menurut partisi skrip sendiri masuk **GAP** (kedua ujung inklusif), bukan PRE. Record batas yang sebenarnya adalah `CONFIG_CHANGE` `serial 20223` pada 05:58:33. **Baca: `TIDAK MENGUJI TITIK MATI`.** Teks asli di bawah tidak dihapus.
 
 Record terakhir sebelum celah: **`type=AVC msg=audit(1795681231.802:20227)`**, apparmor `profile_replace` `snap-confine`, `pid=21275`, `comm="apparmor_parser"` (`bukti/K-01_tambahan_2026-12-01.txt` baris 2). Tipe, epoch, dan serial **cocok persis** dengan prediksi P1.
 
@@ -131,23 +135,25 @@ Bagian ini **bukan** bagian dari catatan eksekusi 1 Des. Ditambahkan setelah pen
 
 | Klaim 1 Des | Koreksi 3 Des |
 |---|---|
-| Celah dimulai 16:20:31 (AVC `20227`) | Celah dimulai **05:58:33.124** (`CONFIG_CHANGE op=set audit_enabled=0 old=1`, `serial 20223`) |
-| Penyebab tidak diketahui | Pemicu: **`systemd-journald` SIGABRT oleh watchdog** lalu restart; uji terkontrol 3 Des mereproduksi `1 → 0` |
-| Durasi ±7 j | Durasi sebenarnya **±17 j 36 m** (05:58:33 → 23:35:07) |
+| Jeda dimulai 16:20:31 (AVC `20227`) | `CONFIG_CHANGE op=set audit_enabled=0 old=1` tercatat **05:58:33.124**, `serial 20223`; jendela 16:20:32–23:33:59 adalah **subset** dari jeda yang lebih panjang |
+| Penyebab tidak diketahui | **Bertepatan** dengan `systemd-journald` SIGABRT oleh watchdog lalu restart; uji terkontrol 3 Des mereproduksi `1 → 0` (**n bersih = 1**) |
+| Durasi ±7 j | Jeda berakhir **antara 23:34:00 dan 23:35:07** (bukan transisi flag); durasi ditulis sebagai rentang, bukan angka tunggal |
 
 Status: **`BUKTI-MENTAH`** untuk fakta di atas (ada di `bukti/`), **`[VERIFIKASI]`** untuk mekanisme internal journald.
 
 ### 7.2 Yang **tidak** berubah
 
-Klaim K-01 di `LEDGER.md` tetap benar apa adanya, karena jendelanya **subset** dari celah sebenarnya: nol record pada `1795681232–1795707239`, nol EXECVE pada run T1059.004.
+Klaim K-01 di `LEDGER.md` tetap benar apa adanya, karena jendelanya **subset** dari jeda yang lebih panjang: nol record pada `1795681232–1795707239`, nol EXECVE pada run T1059.004.
+
+> **ERRATA 3 Des 2026 (pasca-data).** Kalimat "celah sebenarnya" tidak dipakai lagi. Yang terbukti: `audit_enabled=0` diset **05:58:33** (`serial 20223`), nol record `16:20:32–23:33:59`, record kembali **23:35:07** setelah aktivasi manual 23:34. **Kesinambungan flag 0 tidak terbukti** — ada record `20224–20227` pada 16:20:31 yang belum dijelaskan, dan tidak ada record transisi `0→1`. Lihat `PRAREGISTRASI_K01.md` §11.2/§11.5.
 
 ### 7.3 Pemeriksaan fase lain (diminta Peneliti)
 
-Keempat fase baseline berada di dalam celah auditd. Namun dari **384 alert** baseline, **hanya 1** berasal dari decoder auditd: `rule 80730` ("Auditd: SELinux permission check"), **level 3**, pukul **05:25:27** — sebelum celah dan **di bawah ambang 5**. Tidak ada rule `807xx` lain.
+Keempat fase baseline berada di dalam jeda. Dari **384 alert** baseline, **hanya 1** berasal dari decoder `auditd`: `rule 80730` ("Auditd: SELinux permission check"), **level 3**, **di bawah ambang 5**. Waktunya **bukan** 05:25:27 — itu cap manager yang belum sinkron; `full_log` memuat `msg=audit(1795681231.802:20227)` = **16:20:31.802**, yaitu **di dalam** jeda. Tidak ada rule `807xx` lain.
 
-**Yang boleh disimpulkan — dan batasnya:** dari 384 alert baseline, **hanya 1** berasal dari decoder auditd (`rule 80730`, level 3, `05:25:27` — sebelum celah dan di bawah ambang 5); tidak ada rule `807xx` lain. **Ini BUKAN bukti "tidak ada dampak".** Rule auditd pada ruleset default berhenti di **level 0**, sehingga ketiadaan alert memang **diharapkan** dan tidak informatif. Dampak yang nyata adalah **hilangnya telemetri mentah** untuk peristiwa yang hanya terekam lewat auditd — yaitu **T1059.004**.
+**Yang boleh disimpulkan — dan batasnya:** dari 384 alert baseline, **hanya 1** berasal dari decoder `auditd` (`rule 80730`, level 3, kejadian **16:20:31.802**; cap manager 05:25:27 karena jam belum sinkron; di bawah ambang 5); tidak ada rule `807xx` lain. **Ini BUKAN bukti "tidak ada dampak".** Rule auditd pada ruleset default berhenti di **level 0**, sehingga ketiadaan alert memang **diharapkan** dan tidak informatif. Dampak yang nyata adalah **hilangnya telemetri mentah** untuk peristiwa yang hanya terekam lewat auditd — yaitu **T1059.004**.
 
-T1110.001 dan BENIGN bersumber `auth.log`/PAM; T1046 bersumber iptables → kernel → journald (belum diuji, **K-04**). Untuk ketiganya, klaim yang sah hanyalah: **tidak ada alert-nya yang berasal dari auditd** — bukan "tidak terpengaruh".
+T1110.001 dan BENIGN tidak punya satu pun alert ber-`location` `/var/log/auth.log`; alert-nya ber-`"location":"journald"` (256 baris). Itu justru **bukti positif journald hidup** selama fase — yang mati adalah audit kernel. T1046: tidak ada alert ber-`location` `/var/log/kern.log` dan jalur input `IPT-SCAN-IN` belum dipastikan (**K-04 `OPEN`**), jadi T1046 **tidak boleh** disebut "tidak terdampak". Untuk ketiganya, klaim yang sah hanyalah: **tidak ada alert-nya yang berasal dari decoder `auditd`**.
 
 ### 7.4 Akibat operasional
 
@@ -167,3 +173,8 @@ Dicatat karena mempengaruhi **cara** data diperoleh, bukan **isi** data. Semua t
 | Blok pengamatan 3 Des **terputus** (koneksi SSH), diulang sebagai `pengamatan2b` dari backup | Satu blok hilang; `pengamatan2b` yang tersimpan | Nama berkas `pengamatan2b` menandai bahwa ini **ulangan** |
 | `auditctl -e 1` dikembalikan **manual** setelah uji 3 Des | `auditctl -s` = `enabled 1` adalah **tindakan**, bukan keadaan bawaan | Dicatat sebagai perubahan state sebelum ronde |
 | Bukti 3 Des: hash Host = hash VM untuk `pengamatan2b`, `journal_26nov_0558`, `uji_restart_journald`, `K-01_2026-12-01`, `diagnostik` | Integritas berkas terverifikasi | `K-01_hash_backup_2026-12-03.txt` hanya hash Host (tidak ada pembanding VM) |
+| **Record 05:58:33 sudah ada sejak 29 Nov** — berkas `858272…` identik antara `audit.log.2` (1 Des) dan `audit.log.3` (3 Des) | Ini **bukan** temuan baru; bukti lama yang tidak disaring | Skrip 1 Des **tidak pernah** `grep CONFIG_CHANGE`/`audit_enabled`; v3 wajib memuat histogram per jam + grep `audit_enabled` |
+| **Baris mentah `type=EXECVE msg=audit(1795707307…)` tidak pernah ada** di `bukti/` | Angka 23:35:07 hanya berasal dari keluaran skrip beku | Dicatat sebagai ketergantungan pada skrip; tidak diubah angkanya |
+| **Screenshot 23:34 tidak memetakan perintah → keluaran** (`head -n 5` → 4 blok 9 baris; `"No rules"` tak terjelaskan) | Perintah yang menyalakan flag **tidak dapat dipastikan** | Screenshot hanya dipakai untuk **status** flag, bukan mekanisme |
+| **Dua angka jendela run:** `markers.txt` 17:20:39 vs skrip 17:20:42 (hardcode, +3 dtk) | Risiko pertanyaan penguji | Keduanya nol; sebutkan sumber bila memakai 17:20:42 |
+| **Laju "pre" tidak seragam:** 75.012 dari 81.267 record berasal dari 00:17–00:21 (±4,5 menit) | Laju yang sah untuk argumen = **6.255/±16 jam**, bukan 81.267 | Dicatat di **K-06**, bukan dipakai sebagai laju |
