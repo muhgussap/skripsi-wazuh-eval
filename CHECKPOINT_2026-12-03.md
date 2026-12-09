@@ -28,6 +28,8 @@
 
 ## 3. Apa yang berubah dalam tafsir (belum diterapkan ke dokumen)
 
+> **Pembaruan 9 Des 2026:** koreksi tafsir di bawah **sudah diterapkan** ke `PRAREGISTRASI_K01.md` §11.4/§11.5, `CATATAN_EKSEKUSI_K01.md` §7.2, dan `LEDGER.md` (K-11b + entri riwayat). Status **tidak** dinaikkan. Lihat `catatan/review_2026-12-09_k11b.md`.
+
 1. **F-3 dijawab:** `20224–20227` **semuanya** `type=AVC`; **tidak ada** `CONFIG_CHANGE` di antaranya. Dugaan (a) di `PRAREGISTRASI_K01.md` §11.5 butir 3 ("salah satu record itu adalah `CONFIG_CHANGE` yang menyalakan audit") **terbantah — jangan dipakai**.
 2. **"Audit mati total" salah.** AVC tetap tercatat **1,2 detik** setelah `enabled=0` (20224 pada 05:58:34.360). Yang terhenti adalah **EXECVE/syscall**, bukan AVC AppArmor. Kalimat "tidak ada log yang dihasilkan" harus diganti "tidak ada record yang tercatat".
 3. **Jendela 05:58:33–16:20:31 berisi 3 record AVC** (05:58:34, 06:18:00, 09:50:04) — konsisten dengan aritmetika serial (F-1: `20227 − 20223 − 1 = 3`). Jadi tidak ada "kekosongan total" di jendela itu.

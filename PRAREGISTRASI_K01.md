@@ -344,7 +344,7 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 
 ### 11.4 Pertanyaan yang belum terjawab (jangan diisi dengan dugaan)
 
-1. Mengapa `enabled 0` **tidak** menghentikan record `20224–20227` pada 16:20:31? **Tipe `20224–20226` belum pernah dicetak**; hanya `20227` yang diketahui `type=AVC`. Mekanisme kernel belum diperiksa. `[VERIFIKASI]`
+1. Mengapa `enabled 0` **tidak** menghentikan keempat `AVC` AppArmor itu? **Sudah dijawab "apa"-nya (3 Des 22:46, `bukti/K-01_k11b_2026-12-03.txt`):** `20224`–`20227` **semuanya** `type=AVC` `profile_replace` `snap-confine`, **tidak ada** `CONFIG_CHANGE` di antaranya; waktunya berbeda-beda — `20224` 05:58:34.360, `20225` 06:18:00.481, `20226` 09:50:04.496, `20227` 16:20:31.802. **"Mengapa" AVC lolos saat `enabled 0` belum dijawab** (mekanisme kernel). `[VERIFIKASI]`
 2. Apakah `systemd-journald` memegang socket audit sehingga penutupannya mematikan auditing? **Hipotesis**, belum dibuktikan dari kode kernel maupun `auditctl -s` 26 Nov.
 3. Mengapa tidak ada record `audit_enabled=1 old=0` pada 23:34, padahal flag kembali 1 dan record muncul 23:35:07?
 4. Apakah kejadian 05:58:33 juga memotong **kernel log** yang dipakai T1046? Belum diuji; **K-04**.
@@ -360,9 +360,9 @@ Setiap ronde yang mengikuti reboot/daur ulang VM **wajib** lulus ketiganya, dan 
 **Belum terbukti — dilarang ditulis sebagai fakta:**
 1. **Mengapa** journald mematikan audit. "Penyebab: journald" saja **tidak cukup** dan tidak boleh dipakai di dokumen.
 2. Penyebab *freeze* 26 Nov. Uji 3 Des **tercampur pause VM oleh Peneliti** — itu fakta metode, **bukan** bukti tentang 26 Nov.
-3. **Kesinambungan** `enabled 0` dari 05:58:33 sampai 23:34. Tiga record (`serial 20224–20226`, **tipe belum pernah dicetak**) dan `type=AVC` `20227` ada pada **16:20:31.802**; itu tidak konsisten dengan flag 0 yang berlangsung terus. **Dugaan** (belum diuji): (a) salah satu dari 20224–20226 adalah `CONFIG_CHANGE` yang menyalakan audit, atau (b) cap waktu 16:20:31 bergeser oleh *clock step*. `[VERIFIKASI]`
-4. Transisi pemulihan `0→1` pada 23:34: **tidak ada record** `audit_enabled=1 old=0`. Yang terbaca dari screenshot hanya **status** flag berubah 0→1; **perintah** penyebabnya tidak dapat dipastikan (`head -n 5` menghasilkan 4 blok 9 baris, `"No rules"` tak terjelaskan, tidak ada prompt di antara blok). Screenshot **tidak boleh** dipakai untuk menyimpulkan mekanisme.
-5. Mekanisme kernel yang membuat AVC `20227` masih tercatat setelah `enabled 0` — lihat butir 3.
+3. **Kesinambungan** `enabled 0` dari 05:58:33 sampai 23:34. Sudah dipastikan (3 Des 22:46): `20224`–`20227` **semuanya `type=AVC` AppArmor**, **tidak ada `CONFIG_CHANGE`** di antaranya, dan waktunya tersebar (**05:58:34.360; 06:18:00.481; 09:50:04.496; 16:20:31.802**) — jadi jendela 05:58:33–16:20:31 **bukan** kekosongan total. Karena itu: (a) dugaan bahwa salah satu record itu `CONFIG_CHANGE` pembalik **terbantah**; (b) penjelasan *clock step* **tidak cukup** — lompatan terukur 1085 dtk, sedangkan jarak ke `20227` 37.318 dtk. Yang belum dijawab: mengapa AVC tetap tercatat saat `enabled 0`. `[VERIFIKASI]`
+4. Transisi pemulihan `0→1` pada 23:34: **tidak ada record** `audit_enabled=1 old=0`. Grep `audit_enabled` atas seluruh berkas `858272…` (26 Nov 00:21 → 29 Nov 18:20, termasuk 4.351 record sesudah 23:34) hanya menghasilkan **dua baris**: `20223` (`old=1`, 26 Nov) dan `serial 46` (**29 Nov 15:19:13**, `old=1` — bagian startup auditd, **bukan** transisi). F-2 **tetap terbuka**. Bukti tambahan dari screenshot: keempat blok `auditctl -s` mencetak `lost 0` dan `backlog 0`, jadi "record hilang karena antrean penuh" **tertutup**. Yang terbaca dari screenshot hanya **status** flag berubah 0→1; **perintah** penyebabnya tidak dapat dipastikan (`head -n 5` menghasilkan 4 blok 9 baris, `"No rules"` tak terjelaskan). Screenshot **tidak boleh** dipakai untuk menyimpulkan mekanisme.
+5. Mekanisme kernel yang membuat keempat AVC itu masih tercatat setelah `enabled 0` — lihat butir 3.
 
 **Semua pengamatan 1–3 Des 2026 adalah pasca-data** dan **bukan** bagian pra-registrasi.
 

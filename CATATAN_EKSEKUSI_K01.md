@@ -145,7 +145,7 @@ Status: **`BUKTI-MENTAH`** untuk fakta di atas (ada di `bukti/`), **`[VERIFIKASI
 
 Klaim K-01 di `LEDGER.md` tetap benar apa adanya, karena jendelanya **subset** dari jeda yang lebih panjang: nol record pada `1795681232–1795707239`, nol EXECVE pada run T1059.004.
 
-> **ERRATA 3 Des 2026 (pasca-data).** Kalimat "celah sebenarnya" tidak dipakai lagi. Yang terbukti: `audit_enabled=0` diset **05:58:33** (`serial 20223`), nol record `16:20:32–23:33:59`, record kembali **23:35:07** setelah aktivasi manual 23:34. **Kesinambungan flag 0 tidak terbukti** — ada record `20224–20227` pada 16:20:31 yang belum dijelaskan, dan tidak ada record transisi `0→1`. Lihat `PRAREGISTRASI_K01.md` §11.2/§11.5.
+> **ERRATA 3 Des 2026 (pasca-data).** Kalimat "celah sebenarnya" tidak dipakai lagi. Yang terbukti: `audit_enabled=0` diset **05:58:33** (`serial 20223`), nol record `16:20:32–23:33:59`, record kembali **23:35:07** setelah aktivasi manual 23:34. **Kesinambungan flag 0 tidak terbukti.** **Koreksi 9 Des (bukti `K-01_k11b_2026-12-03.txt`):** empat record sesudah `enabled=0` — `20224`–`20227` — **semuanya `AVC` AppArmor**, dan waktunya **tidak** semuanya 16:20:31: `20224` 05:58:34.360, `20225` 06:18:00.481, `20226` 09:50:04.496, `20227` 16:20:31.802. Jadi jendela itu **bukan kekosongan total**; yang berhenti adalah **EXECVE/syscall**, bukan AVC. Kalimat "tidak ada log yang dihasilkan" harus dibaca "tidak ada record yang tercatat". Transisi `0→1` tetap tidak terekam (**F-2 `OPEN`**). Lihat `PRAREGISTRASI_K01.md` §11.4/§11.5.
 
 ### 7.3 Pemeriksaan fase lain (diminta Peneliti)
 
