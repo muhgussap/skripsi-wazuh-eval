@@ -1,0 +1,15 @@
+waktu_mulai: 2026-12-09T10:00:35+08:00
+catatan: operator menjalankan apt upgrade pagi 9 Des (gagal, diulang)
+5.15.0-208-generic
+--- apt history 05:46:50 ---
+Start-Date: 2026-12-09  05:46:50
+Commandline: apt upgrade -y
+Requested-By: targetuser (1001)
+Upgrade: python3.10:amd64 (3.10.12-1~22.04.18, 3.10.12-1~22.04.19), open-iscsi:amd64 (2.1.5-1ubuntu1.3, 2.1.5-1ubuntu1.4), dbus-user-session:amd64 (1.12.20-2ubuntu4.1, 1.12.20-2ubuntu4.2), libtinfo6:amd64 (6.3-2ubuntu0.3, 6.3-2ubuntu0.4), libexpat1:amd64 (2.4.7-1ubuntu0.11, 2.4.7-1ubuntu0.13), libpython3.10-minimal:amd64 (3.10.12-1~22.04.18, 3.10.12-1~22.04.19), libpython3.10-stdlib:amd64 (3.10.12
+End-Date: 2026-12-09  05:48:43
+--- versi paket ---
++++-==============-==================-============-======================================
+ii  auditd         1:3.0.7-1ubuntu0.1 amd64        User space tools for security auditing
+ii  systemd        249.11-0ubuntu3.23 amd64        system and service manager
+ii  wazuh-agent    4.14.11-1          amd64        Wazuh agent
+waktu_selesai: 2026-12-09T10:00:35+08:00

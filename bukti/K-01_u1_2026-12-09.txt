@@ -1,0 +1,13 @@
+waktu_mulai: 2026-12-09T09:36:04+08:00
+total 35848
+drwxr-x---  2 root adm       4096 Dec  9 05:48 .
+drwxrwxr-x 10 root syslog    4096 Dec  9 07:31 ..
+-rw-r-----  1 root adm    3107502 Dec  9 09:36 audit.log
+-r--r-----  1 root adm    8388980 Dec  9 05:48 audit.log.1
+-r--r-----  1 root adm    8388911 Dec  9 05:47 audit.log.2
+-r--r-----  1 root adm    8388676 Dec  9 05:33 audit.log.3
+-r--r-----  1 root adm    8388783 Dec  9 05:29 audit.log.4
+/var/log/audit/audit.log:5792:type=CONFIG_CHANGE msg=audit(1796772664.351:34): op=set audit_enabled=1 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+/var/log/audit/audit.log:14848:type=EXECVE msg=audit(1796780181.918:1908): argc=8 a0="grep" a1="-n" a2="audit_enabled" a3="/var/log/audit/audit.log" a4="/var/log/audit/audit.log.1" a5="/var/log/audit/audit.log.2" a6="/va
+/var/log/audit/audit.log.1:35751:type=CONFIG_CHANGE msg=audit(1796766530.471:25384): op=set audit_enabled=0 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset"
+waktu_selesai: 2026-12-09T09:36:22+08:00

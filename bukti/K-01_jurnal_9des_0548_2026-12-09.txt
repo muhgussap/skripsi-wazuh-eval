@@ -1,0 +1,42 @@
+waktu_mulai: 2026-12-09T09:46:03+08:00
+Dec 09 05:40:04 target-server-01 audit[15405]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=7f53dd3af678 a1=7f53da9b0c10 a2=7fff69f39638 a3=8 items=2 ppid=962 pid=15405 auid=4294967295 uid=0
+Dec 09 05:40:04 target-server-01 audit: EXECVE argc=3 a0="sh" a1="-c" a2=6466202D50
+Dec 09 05:40:04 target-server-01 audit: CWD cwd="/var/ossec"
+Dec 09 05:40:04 target-server-01 audit: PATH item=0 name="/bin/sh" inode=606 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+Dec 09 05:40:04 target-server-01 audit: PATH item=1 name="/lib64/ld-linux-x86-64.so.2" inode=831 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 c
+Dec 09 05:40:04 target-server-01 audit: PROCTITLE proctitle=7368002D63006466202D50
+Dec 09 05:40:04 target-server-01 audit[15406]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=55b77169d770 a1=55b77169d718 a2=55b77169d730 a3=8 items=2 ppid=15405 pid=15406 auid=4294967295 uid
+Dec 09 05:40:04 target-server-01 audit: EXECVE argc=2 a0="df" a1="-P"
+Dec 09 05:40:04 target-server-01 audit: CWD cwd="/var/ossec"
+Dec 09 05:40:04 target-server-01 audit: PATH item=0 name="/usr/bin/df" inode=16053 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+Dec 09 05:40:04 target-server-01 audit: PATH item=1 name="/lib64/ld-linux-x86-64.so.2" inode=831 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 c
+Dec 09 05:40:04 target-server-01 audit: PROCTITLE proctitle=6466002D50
+Dec 09 05:40:04 target-server-01 audit[15407]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=7f53dd3af678 a1=7f53da9a0c10 a2=7fff69f39638 a3=8 items=2 ppid=962 pid=15407 auid=4294967295 uid=0
+Dec 09 05:40:04 target-server-01 audit: EXECVE argc=3 a0="sh" a1="-c" a2=6E657473746174202D74756C706E207C207365642027732F5C285B5B3A616C6E756D3A5D5D5C2B5C295C205C2B5B5B3A64696769743A5D5D5C2B5C205C2B5B5
+Dec 09 05:40:04 target-server-01 audit: CWD cwd="/var/ossec"
+Dec 09 05:40:04 target-server-01 audit: PATH item=0 name="/bin/sh" inode=606 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+Dec 09 05:40:04 target-server-01 audit: PATH item=1 name="/lib64/ld-linux-x86-64.so.2" inode=831 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 c
+Dec 09 05:40:04 target-server-01 audit: PROCTITLE proctitle=7368002D63006E657473746174202D74756C706E207C207365642027732F5C285B5B3A616C6E756D3A5D5D5C2B5C295C205C2B5B5B3A64696769743A5D5D5C2B5C205C2B5B5B
+Dec 09 05:40:04 target-server-01 audit[15409]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=5631c4730b98 a1=5631c4730b40 a2=5631c4730b58 a3=5631c4730d40 items=2 ppid=15407 pid=15409 auid=429
+Dec 09 05:40:04 target-server-01 audit: EXECVE argc=2 a0="sed" a1=732F5C285B5B3A616C6E756D3A5D5D5C2B5C295C205C2B5B5B3A64696769743A5D5D5C2B5C205C2B5B5B3A64696769743A5D5D5C2B5C205C2B5C282E2A5C293A5C285B
+Dec 09 05:40:04 target-server-01 audit: CWD cwd="/var/ossec"
+Dec 09 05:40:04 target-server-01 audit: PATH item=0 name="/usr/bin/sed" inode=9940 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+Dec 09 05:40:04 target-server-01 audit: PATH item=1 name="/lib64/ld-linux-x86-64.so.2" inode=831 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 c
+Dec 09 05:40:04 target-server-01 audit: PROCTITLE proctitle=73656400732F5C285B5B3A616C6E756D3A5D5D5C2B5C295C205C2B5B5B3A64696769743A5D5D5C2B5C205C2B5B5B3A64696769743A5D5D5C2B5C205C2B5C282E2A5C293A5C28
+Dec 09 05:40:04 target-server-01 audit[15410]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=5631c4730ab8 a1=5631c4730880 a2=5631c4730a78 a3=3 items=2 ppid=15407 pid=15410 auid=4294967295 uid
+Dec 09 05:40:04 target-server-01 audit: EXECVE argc=4 a0="sort" a1="-k" a2="4" a3="-g"
+Dec 09 05:40:04 target-server-01 audit: CWD cwd="/var/ossec"
+Dec 09 05:40:04 target-server-01 audit: PATH item=0 name="/usr/bin/sort" inode=38386 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+Dec 09 05:40:04 target-server-01 audit: PATH item=1 name="/lib64/ld-linux-x86-64.so.2" inode=831 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 c
+Dec 09 05:40:04 target-server-01 audit: PROCTITLE proctitle=736F7274002D6B0034002D67
+Dec 09 05:40:04 target-server-01 audit[15411]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=5631c4730aa8 a1=5631c4730870 a2=5631c4730888 a3=5631c4730a80 items=2 ppid=15407 pid=15411 auid=429
+Dec 09 05:40:04 target-server-01 audit: EXECVE argc=2 a0="sed" a1=732F203D3D205C282E2A5C29203D3D2F3A5C312F
+Dec 09 05:40:04 target-server-01 audit: CWD cwd="/var/ossec"
+Dec 09 05:40:04 target-server-01 audit: PATH item=0 name="/usr/bin/sed" inode=9940 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+Dec 09 05:40:04 target-server-01 audit: PATH item=1 name="/lib64/ld-linux-x86-64.so.2" inode=831 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 c
+Dec 09 05:40:04 target-server-01 audit: PROCTITLE proctitle=73656400732F203D3D205C282E2A5C29203D3D2F3A5C312F
+Dec 09 05:40:04 target-server-01 audit[15412]: SYSCALL arch=c000003e syscall=59 success=yes exit=0 a0=5631c47308a8 a1=5631c4730850 a2=5631c4730868 a3=5 items=2 ppid=15407 pid=15412 auid=4294967295 uid
+Dec 09 05:40:04 target-server-01 audit: EXECVE argc=2 a0="sed" a1="1,2d"
+Dec 09 05:40:04 target-server-01 audit: CWD cwd="/var/ossec"
+Dec 09 05:40:04 target-server-01 audit: PATH item=0 name="/usr/bin/sed" inode=9940 dev=fd:00 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+waktu_selesai: 2026-12-09T09:46:03+08:00

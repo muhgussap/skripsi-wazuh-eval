@@ -1,0 +1,74 @@
+waktu_mulai: 2026-12-09T09:51:55+08:00
+--- apt history 9 Des ---
+
+Start-Date: 2026-12-09  05:26:45
+Commandline: apt upgrade -y
+Requested-By: targetuser (1001)
+Install: linux-headers-5.15.0-208:amd64 (5.15.0-208.218, automatic), linux-modules-5.15.0-208-generic:amd64 (5.15.0-208.218, automatic), linux-modules-extra-5.15.0-208-generic:amd64 (5.15.0-208.218, automatic), linux-hea
+Upgrade: linux-headers-generic:amd64 (5.15.0.204.176, 5.15.0.208.180), linux-generic:amd64 (5.15.0.204.176, 5.15.0.208.180), linux-image-generic:amd64 (5.15.0.204.176, 5.15.0.208.180)
+End-Date: 2026-12-09  05:30:23
+
+Start-Date: 2026-12-09  05:33:21
+Commandline: /usr/bin/unattended-upgrade
+Remove: linux-headers-5.15.0-203-generic:amd64 (5.15.0-203.213)
+End-Date: 2026-12-09  05:33:22
+
+Start-Date: 2026-12-09  05:33:28
+Commandline: /usr/bin/unattended-upgrade
+Remove: linux-modules-extra-5.15.0-203-generic:amd64 (5.15.0-203.213)
+End-Date: 2026-12-09  05:33:33
+
+Start-Date: 2026-12-09  05:33:38
+Commandline: /usr/bin/unattended-upgrade
+Remove: linux-headers-5.15.0-203:amd64 (5.15.0-203.213)
+End-Date: 2026-12-09  05:33:45
+
+Start-Date: 2026-12-09  05:33:51
+Commandline: /usr/bin/unattended-upgrade
+Remove: linux-image-5.15.0-203-generic:amd64 (5.15.0-203.213), linux-modules-5.15.0-203-generic:amd64 (5.15.0-203.213)
+End-Date: 2026-12-09  05:34:01
+
+Start-Date: 2026-12-09  05:46:50
+Commandline: apt upgrade -y
+--- dpkg 9 Des 05:3x-05:5x ---
+2026-12-09 05:30:22 status installed linux-image-5.15.0-208-generic:amd64 5.15.0-208.218
+2026-12-09 05:33:21 startup packages remove
+2026-12-09 05:33:21 status installed linux-headers-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:21 remove linux-headers-5.15.0-203-generic:amd64 5.15.0-203.213 <none>
+2026-12-09 05:33:21 status half-configured linux-headers-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:21 status half-installed linux-headers-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:22 status config-files linux-headers-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:22 status not-installed linux-headers-5.15.0-203-generic:amd64 <none>
+2026-12-09 05:33:22 startup packages configure
+2026-12-09 05:33:28 startup packages remove
+2026-12-09 05:33:28 status installed linux-modules-extra-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:28 remove linux-modules-extra-5.15.0-203-generic:amd64 5.15.0-203.213 <none>
+2026-12-09 05:33:28 status half-configured linux-modules-extra-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:28 status half-installed linux-modules-extra-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:33 status config-files linux-modules-extra-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:33 startup packages configure
+2026-12-09 05:33:38 startup packages remove
+2026-12-09 05:33:38 status installed linux-headers-5.15.0-203:all 5.15.0-203.213
+2026-12-09 05:33:38 remove linux-headers-5.15.0-203:all 5.15.0-203.213 <none>
+2026-12-09 05:33:38 status half-configured linux-headers-5.15.0-203:all 5.15.0-203.213
+2026-12-09 05:33:38 status half-installed linux-headers-5.15.0-203:all 5.15.0-203.213
+2026-12-09 05:33:45 status config-files linux-headers-5.15.0-203:all 5.15.0-203.213
+2026-12-09 05:33:45 status not-installed linux-headers-5.15.0-203:all <none>
+2026-12-09 05:33:45 startup packages configure
+2026-12-09 05:33:51 startup packages remove
+2026-12-09 05:33:51 status installed linux-image-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:51 status installed linux-modules-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:52 remove linux-modules-5.15.0-203-generic:amd64 5.15.0-203.213 <none>
+2026-12-09 05:33:52 status half-configured linux-modules-5.15.0-203-generic:amd64 5.15.0-203.213
+2026-12-09 05:33:52 status half-installed linux-modules-5.15.0-203-generic:amd64 5.15.0-203.213
+--- jurnal: needrestart/unattended/apt 05:40-05:50 ---
+Dec 09 05:47:28 target-server-01 systemd[1]: apt-daily.service: Deactivated successfully.
+Dec 09 05:49:38 target-server-01 systemd[1]: apt-daily-upgrade.timer: Deactivated successfully.
+Dec 09 05:49:38 target-server-01 systemd[1]: Stopped Daily apt upgrade and clean activities.
+Dec 09 05:49:38 target-server-01 systemd[1]: apt-daily.timer: Deactivated successfully.
+Dec 09 05:49:38 target-server-01 systemd[1]: dpkg-db-backup.timer: Deactivated successfully.
+Dec 09 05:49:38 target-server-01 systemd[1]: Stopped Daily dpkg database backup timer.
+Dec 09 05:49:38 target-server-01 systemd[1]: Stopping Unattended Upgrades Shutdown...
+Dec 09 05:49:38 target-server-01 systemd[1]: unattended-upgrades.service: Deactivated successfully.
+Dec 09 05:49:38 target-server-01 systemd[1]: Stopped Unattended Upgrades Shutdown.
+waktu_selesai: 2026-12-09T09:51:57+08:00

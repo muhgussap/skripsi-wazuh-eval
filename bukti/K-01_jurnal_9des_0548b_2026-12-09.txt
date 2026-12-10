@@ -1,0 +1,42 @@
+waktu_mulai: 2026-12-09T09:46:52+08:00
+Dec 09 05:46:54 target-server-01 systemd[1]: Reexecuting.
+Dec 09 05:46:54 target-server-01 systemd[1]: systemd 249.11-0ubuntu3.23 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS
+Dec 09 05:46:54 target-server-01 systemd[1]: Detected virtualization oracle.
+Dec 09 05:46:54 target-server-01 systemd[1]: Detected architecture x86-64.
+Dec 09 05:46:54 target-server-01 systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via
+Dec 09 05:46:54 target-server-01 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 09 05:46:54 target-server-01 systemd[1]: Starting Discard unused blocks on filesystems from /etc/fstab...
+Dec 09 05:46:54 target-server-01 systemd[1]: fstrim.service: Deactivated successfully.
+Dec 09 05:46:54 target-server-01 systemd[1]: Finished Discard unused blocks on filesystems from /etc/fstab.
+Dec 09 05:47:19 target-server-01 systemd[1]: Reloading.
+Dec 09 05:47:20 target-server-01 systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via
+Dec 09 05:47:20 target-server-01 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 09 05:47:20 target-server-01 systemd[1]: Stopped target Socket Units.
+Dec 09 05:47:20 target-server-01 systemd[1]: Stopping Socket Units...
+Dec 09 05:47:20 target-server-01 systemd[1]: Condition check resulted in Unix socket for apport crash forwarding being skipped.
+Dec 09 05:47:20 target-server-01 systemd[1]: Reached target Socket Units.
+Dec 09 05:47:22 target-server-01 systemd[1]: Reloading.
+Dec 09 05:47:23 target-server-01 systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via
+Dec 09 05:47:23 target-server-01 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 09 05:47:23 target-server-01 systemd[1]: Reloading.
+Dec 09 05:47:24 target-server-01 systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via
+Dec 09 05:47:24 target-server-01 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 09 05:47:24 target-server-01 systemd[1]: Starting Daily man-db regeneration...
+Dec 09 05:47:24 target-server-01 systemd[1]: Reloading.
+Dec 09 05:47:25 target-server-01 systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via
+Dec 09 05:47:25 target-server-01 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 09 05:47:25 target-server-01 systemd[1]: man-db.service: Deactivated successfully.
+Dec 09 05:47:25 target-server-01 systemd[1]: Finished Daily man-db regeneration.
+Dec 09 05:47:25 target-server-01 systemd[1]: Starting Message of the Day...
+Dec 09 05:47:26 target-server-01 systemd[1]: Reloading.
+Dec 09 05:47:26 target-server-01 systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via
+Dec 09 05:47:26 target-server-01 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 09 05:47:27 target-server-01 systemd[1]: Reloading.
+Dec 09 05:47:27 target-server-01 systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via
+Dec 09 05:47:27 target-server-01 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 09 05:47:28 target-server-01 systemd[1]: Starting Daily apt download activities...
+Dec 09 05:47:28 target-server-01 systemd[1]: motd-news.service: Deactivated successfully.
+Dec 09 05:47:28 target-server-01 systemd[1]: Finished Message of the Day.
+Dec 09 05:47:28 target-server-01 systemd[1]: Condition check resulted in Login to default iSCSI targets being skipped.
+Dec 09 05:47:28 target-server-01 systemd[1]: apt-daily.service: Deactivated successfully.
+waktu_selesai: 2026-12-09T09:46:55+08:00
