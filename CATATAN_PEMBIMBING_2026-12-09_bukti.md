@@ -19,6 +19,8 @@
 
 VM **dimatikan normal** setelah sesi 9 Des dan dinyalakan **11 Des 05:48:50**. Cek awal sesi 05:53: `auditctl` **`enabled 1`**, jam sinkron, tanpa watchdog/lockup. Dicatat sebagai fakta; bukan bukti tentang 26 Nov.
 
+- 11 Des ~06:05–06:08: percobaan password SSH gagal berulang dari Host (salah ketik); tidak ada perubahan state; kemungkinan menghasilkan `Failed password` di log target.
+
 ## 3. Berkas bukti (di VM, hash dari sidecar)
 
 | Berkas | Hash (awal…akhir) |
@@ -29,7 +31,7 @@ VM **dimatikan normal** setelah sesi 9 Des dan dinyalakan **11 Des 05:48:50**. C
 | `K-01_lingkungan` | `d69bf297…0e49` |
 | `K-01_hash_backup_2026-12-09` | — |
 
-**Belum diverifikasi di Host.** Setelah scp, wajib: `sha256sum -c` terhadap sidecar, lalu cocokkan dengan hash laporan ini.
+**Sudah diverifikasi di Host (commit `4622148`):** enam `.txt` cocok dengan sidecar-nya (`jurnal_9des_0548`, `_0548b`, `_0548c`, `lingkungan`, `pemicu_9des`, `u1`). `K-01_hash_backup_2026-12-09` hanya berisi hash Host — tanpa pembanding VM, jadi bobotnya lebih rendah.
 
 ## 4. Apa yang berubah dalam tafsir
 
