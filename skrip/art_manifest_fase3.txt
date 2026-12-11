@@ -1,0 +1,96 @@
+# =============================================================================
+# skrip/art_manifest_fase3.txt
+# BEKU 2026-12-11 (V1-V3 SELESAI; laporan Peneliti, belum diverifikasi ulang di Host).
+# Hash final berkas ini dicatat di CATATAN_PEMBIMBING_2026-12-11_manifest.md — JANGAN
+# ditulis di dalam berkas ini (self-reference). Catatan itu masih berstatus DRAF dan
+# WAJIB diperbarui Pembimbing (DRAF -> BEKU + hash) sebelum commit.
+# Tanggal beku : 2026-12-11
+#
+# Guna: manifest perintah Fase 3 (T1059.004) untuk ronde v3 (Opsi A K-02).
+#       Dipakai lewat: bash skrip/ronde_v3.sh ... --art-manifest skrip/art_manifest_fase3.txt
+#       (sumber sub-tes dicatat runner sebagai "sumber=art_manifest"; isi manifest
+#       TIDAK diverifikasi oleh skrip, jadi kebenarannya tanggung jawab dokumen ini).
+#
+# Sumber perintah yang HARUS direplikasi apa adanya:
+#   1) backup/scripts/skrip_t1059_004_command_execution_v2_fixed.sh
+#      - MODE=art, ITER=10, ART_TEST_NUM="1,5,9,11"        (baris 10-13)
+#      - run_attack_once() baris 66-76; panggilan pwsh baris 69-74 memuat:
+#          Import-Module '<ART_MODULE>'
+#          Invoke-AtomicTest T1059.004 -TestNumbers 1 -InputArgs @{'host'='127.0.0.1'} -Confirm:$false
+#          Invoke-AtomicTest T1059.004 -TestNumbers 5,9,11 -Confirm:$false
+#          Invoke-AtomicTest T1059.004 -TestNumbers 1,5,9,11 -Cleanup -Confirm:$false
+#   2) data/markers.txt, run resmi 26 Nov 2026: iter1 START 17:17:25 ... iter10 END
+#      17:20:39 (Canon mencatat akhir run 17:20:42 = sesudah sleep 3 penutup).
+#      Terukur ~14-15 dtk per iterasi. Satu panggilan pwsh berisi EMPAT pernyataan
+#      (1 Import-Module + 3 Invoke-AtomicTest), masih jauh di bawah `timeout 200`
+#      milik runner (skrip/ronde_v3.sh baris 798-802).
+#
+# n = 1 baris perintah -> idx = (i-1) mod 1 = 0 -> kesepuluh iterasi menjalankan
+# rangkaian yang identik, meniru 10 iterasi baseline. JANGAN menambah baris
+# perintah kedua; itu akan memecah replikasi (idx berselang-seling).
+#
+# Hal yang WAJIB tetap begitu (jangan "dirapikan"):
+#   - Path modul ABSOLUT /home/targetuser/AtomicRedTeam/... ; JANGAN $HOME.
+#     Alasan: runner menjalankan `timeout 200 runuser -u targetuser -- bash -c "$cmd"`
+#     dan runuser tidak me-reset HOME, sehingga $HOME bisa berisi /root.
+#   - `-Confirm:\$false` WAJIB memakai backslash-dollar. Runner meneruskan perintah
+#     lewat `bash -c "$cmd"`; \$false sampai ke PowerShell sebagai $false, sedangkan
+#     tanpa backslash bash mengosongkan variabel $false menjadi string kosong.
+#   - Kutip tunggal pada @{'host'='127.0.0.1'} dipertahankan karena seluruh -Command
+#     berada di dalam kutip ganda bash.
+#
+# Prasyarat GAGAL-KERAS sebelum manifest dipakai (bila salah satu gagal, ronde
+# TIDAK dijalankan; ini melengkapi pre-flight skrip/ronde_v3.sh):
+#   P1  pwsh terpasang: command -v pwsh
+#   P2  Modul ART dapat diimpor:
+#       pwsh -NoProfile -Command "Import-Module '/home/targetuser/AtomicRedTeam/invoke-atomicredteam/Invoke-AtomicRedTeam.psd1'; Get-Command Invoke-AtomicTest"
+#   P3  sudo auditctl -s  ->  enabled 1  DAN  lost 0   (bukan 0, bukan 2/immutable)
+#   P4  Rule execve ada: sudo auditctl -l | grep -q -- "-S execve"   (key="exec_detection")
+#   P5  Uji asap: sh -c 'id' lalu record type=EXECVE BARU muncul di
+#       /var/log/audit/audit.log (delta >= 1). Ini yang membedakan "service auditd
+#       aktif" (systemctl is-active) dari "kernel audit aktif" (auditctl -s).
+#   P6  Dieksekusi sebagai targetuser (EKSEK_USER=targetuser), bukan root.
+#   P7  Tidak ada, selama ronde (Canon Bagian 7 butir 8): apt/snap upgrade atau
+#       perubahan paket; restart/reload systemd-journald maupun auditd; reboot,
+#       shutdown, atau pause/suspend VM.
+#
+# Status verifikasi: V1-V3 SELESAI (hasil dilaporkan Peneliti, belum diverifikasi
+# ulang di Host; rincian provenance di blok bawah).
+#   V1  SELESAI — ~/k01/verifikasi_v1_lengkap_2026-12-11.txt: eksekusi.log 26 Nov
+#       mencatat iter=1..10 semuanya `mode=art` dengan `rc=0` (durasi 13-16 dtk per
+#       iterasi); iter1.out..iter10.out identik 2077 byte, total 40 baris
+#       "Exit code: 0", nol error Invoke-AtomicTest -> rangkaian empat pernyataan
+#       ini memang berjalan pada run 26 Nov.
+#   V2  SELESAI — ~/k01/verifikasi_manifest_2026-12-11.txt: modul ART ada di path
+#       absolut yang dipakai manifest; empat sub-tes 1,5,9,11 terkonfirmasi
+#       (rincian nama + GUID di blok bawah).
+#   V3  SELESAI — skrip sumber (butir 1 di atas) dibaca penuh dan cocok: MODE=art,
+#       ITER=10, ART_TEST_NUM="1,5,9,11", serta urutan tiga Invoke-AtomicTest +
+#       Cleanup sama dengan baris perintah di bawah.
+#       CATATAN CAKUPAN: V3 di sini adalah "kecocokan terhadap skrip sumber",
+#       BUKAN uji sekali di luar ronde. Uji asap EXECVE di luar ronde tetap WAJIB
+#       dan kini menjadi bagian prasyarat P3-P5 di atas (gagal-keras).
+#
+# SUB-TES TERVERIFIKASI (V2, 2026-12-11):
+#   T1059.004-1  7e7ac3ed-f795-4fa5-b711-09d6fbe9b873  Create and Execute Bash Shell Script (host=127.0.0.1)
+#   T1059.004-5  8cd1947b-4a54-41fb-b5ea-07d0ace04f81  New script file in the tmp directory
+#   T1059.004-9  5bec4cc8-f41e-437b-b417-33ff60acf9af  Obfuscated command line scripts
+#   T1059.004-11 bdaebd56-368b-4970-a523-f905ff4a8a51  Environment variable scripts
+#
+# PROVENANCE VERIFIKASI (laporan Peneliti 2026-12-11; BELUM diverifikasi ulang
+# di Host — kedua hash di bawah POTONGAN seperti dilaporkan, bukan hash penuh):
+#   V1  berkas : ~/k01/verifikasi_v1_lengkap_2026-12-11.txt (target-server-01)
+#       sha256 : 38c5b4b6...c97779   (dilaporkan Peneliti, belum dicek ulang di Host)
+#   V2  berkas : ~/k01/verifikasi_manifest_2026-12-11.txt (target-server-01)
+#       sha256 : 96dc3ee1...ab92bcd  (dilaporkan Peneliti, belum dicek ulang di Host)
+#   V3  tanpa berkas bukti baru: pemeriksaan sumber di Host (pembacaan penuh
+#       backup/scripts/skrip_t1059_004_command_execution_v2_fixed.sh).
+#   Verifikasi ulang hash dilakukan saat audit pasca-ronde: salin dua berkas di
+#   atas ke ~/hasil_eksperimen/ dan jalankan `sha256sum` terhadap keduanya.
+#
+# Audit pasca-ronde: runner menulis perintah yang benar-benar dieksekusi ke
+# <out>.cmd dan ke baris log "perintah=...", jadi escaping \$false dapat diperiksa
+# dari artefak, tanpa menebak.
+# =============================================================================
+
+pwsh -NoProfile -Command "Import-Module '/home/targetuser/AtomicRedTeam/invoke-atomicredteam/Invoke-AtomicRedTeam.psd1'; Invoke-AtomicTest T1059.004 -TestNumbers 1 -InputArgs @{'host'='127.0.0.1'} -Confirm:\$false; Invoke-AtomicTest T1059.004 -TestNumbers 5,9,11 -Confirm:\$false; Invoke-AtomicTest T1059.004 -TestNumbers 1,5,9,11 -Cleanup -Confirm:\$false"
