@@ -1,0 +1,4 @@
+DEVIASI LINGKUNGAN: SSH key khusus targetuser/root -> wazuhadmin@192.168.56.10 (gate jam_manager Opsi A2)
+2026-12-12T11:57:47+08:00
+26908c8f528e0000ebd8a47fe5c65a21c0920445612b392dc47504453efa382e  /home/targetuser/.ssh/id_ed25519_wazuh.pub
+UJI_BATCHMODE_ROOT_EPOCH=Host key verification failed.

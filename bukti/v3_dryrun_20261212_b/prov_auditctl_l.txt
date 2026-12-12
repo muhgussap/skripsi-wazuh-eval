@@ -1,0 +1,13 @@
+-a always,exit -F arch=b64 -S execve -F key=exec_detection
+-a always,exit -F arch=b32 -S execve -F key=exec_detection
+-w /etc/shadow -p wa -k privilege_escalation
+-w /etc/passwd -p wa -k privilege_escalation
+-w /etc/sudoers -p wa -k privilege_escalation
+-w /etc/sudoers.d -p wa -k privilege_escalation
+-w /usr/bin/python3 -p x -k python_exec
+-w /usr/bin/curl -p x -k network_fetch
+-w /usr/bin/wget -p x -k network_fetch
+-a always,exit -F arch=b64 -S execve -F exe=/bin/bash -F key=T1059_bash
+-a always,exit -F arch=b64 -S execve -F exe=/bin/sh -F key=T1059_sh
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/python3 -F key=T1059_python
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/perl -F key=T1059_perl

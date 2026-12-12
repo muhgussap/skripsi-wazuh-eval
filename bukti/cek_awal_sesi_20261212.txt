@@ -1,0 +1,8 @@
+2026-12-12T10:27:02+08:00
+2026-12-12 08:42:52
+enabled 1
+failure 1
+pid 629
+               Local time: Sat 2026-12-12 10:27:12 +08
+System clock synchronized: yes
+Dec 12 08:52:16 target-server-01 kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 530990547719 wd_nsec: 530990537102

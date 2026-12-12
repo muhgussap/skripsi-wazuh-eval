@@ -1,0 +1,6 @@
+/usr/bin/pwsh
+
+[32;1mName             [0m[32;1m Version[0m
+[32;1m----             [0m [32;1m-------[0m
+Invoke-AtomicTest 2.1.0
+
