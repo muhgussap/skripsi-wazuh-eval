@@ -1,0 +1,760 @@
+** Alert 1797010831.0: - ossec,pci_dss_10.6.1,pci_dss_10.2.6,gpg13_10.1,gdpr_IV_35.7.d,hipaa_164.312.b,nist_800_53_AU.6,nist_800_53_AU.14,nist_800_53_AU.5,tsc_CC7.2,tsc_CC7.3,tsc_CC6.8,
+2026 Dec 12 01:40:31 (target-server-01) any->wazuh-agent
+Rule: 503 (level 3) -> 'Wazuh agent started.'
+ossec: Agent started: 'target-server-01->any'.
+
+** Alert 1797010843.337: - ossec,pci_dss_10.6.1,gpg13_10.1,gdpr_IV_35.7.d,hipaa_164.312.b,nist_800_53_AU.6,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:40:43 wazuh-manager->wazuh-monitord
+Rule: 502 (level 3) -> 'Wazuh server started.'
+ossec: Manager started.
+
+** Alert 1797010949.588: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:42:29 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: wazuhadmin
+Dec 11 17:42:28 wazuh-manager sshd[3046]: pam_unix(sshd:session): session opened for user wazuhadmin(uid=1000) by (uid=0)
+uid: 0
+
+** Alert 1797010949.1024: - syslog,sshd,authentication_success,gdpr_IV_32.2,gpg13_7.1,gpg13_7.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,pci_dss_10.2.5,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:42:29 wazuh-manager->journald
+Rule: 5715 (level 3) -> 'sshd: authentication success.'
+Src IP: 192.168.56.1
+Src Port: 65036
+User: wazuhadmin
+Dec 11 17:42:28 wazuh-manager sshd[3046]: Accepted password for wazuhadmin from 192.168.56.1 port 65036 ssh2
+
+** Alert 1797011039.1482: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3232]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797011039.1920: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3232]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797011039.2294: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3245]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797011039.2668: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3245]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/usr/bin/ls -la /var/ossec/etc/rules/
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /usr/bin/ls -la /var/ossec/etc/rules/
+
+** Alert 1797011039.3226: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3245]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797011039.3664: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3248]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797011039.4102: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3251]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797011039.4540: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3248]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797011039.4914: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 11 17:43:58 wazuh-manager sudo[3251]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797011039.5288: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3248]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/usr/bin/sha256sum /var/ossec/etc/rules/local_rules.xml
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /usr/bin/sha256sum /var/ossec/etc/rules/local_rules.xml
+
+** Alert 1797011039.5882: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3251]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/var/ossec/bin/agent_control -l
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /var/ossec/bin/agent_control -l
+
+** Alert 1797011039.6428: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 01:43:59 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 11 17:43:57 wazuh-manager sudo[3232]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/var/ossec/bin/wazuh-control info
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /var/ossec/bin/wazuh-control info
+
+** Alert 1797016492.6978: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 03:14:52 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: wazuhadmin
+Dec 11 19:14:50 wazuh-manager sshd[3046]: pam_unix(sshd:session): session closed for user wazuhadmin
+
+** Alert 1797016492.7364: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 03:14:52 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 11 19:14:50 target-server-01 sshd[1776]: pam_unix(sshd:session): session closed for user targetuser
+
+** Alert 1797016736.7762: - audit,audit_anom,gdpr_IV_30.1.g,gdpr_IV_35.7.d,gpg13_4.14,hipaa_164.312.b,nist_800_53_AU.6,nist_800_53_SI.4,pci_dss_10.6.1,pci_dss_11.4,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 03:18:56 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80711 (level 10) -> 'Auditd: Process ended abnormally.'
+type=ANOM_ABEND msg=audit(1797016734.757:2406): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=731 comm="systemd-logind" exe="/usr/lib/systemd/systemd-logind" sig=6 res=1AUID="unset" UID="root" GID="root"
+audit.type: ANOM_ABEND
+audit.id: 2406
+audit.pid: 731
+audit.auid: 4294967295
+audit.uid: 0
+audit.gid: 0
+audit.session: 4294967295
+audit.command: "systemd-logind"
+audit.exe: "/usr/lib/systemd/systemd-logind"
+audit.res: 1
+
+** Alert 1797016736.8540: - audit,audit_anom,gdpr_IV_30.1.g,gdpr_IV_35.7.d,gpg13_4.14,hipaa_164.312.b,nist_800_53_AU.6,nist_800_53_SI.4,pci_dss_10.6.1,pci_dss_11.4,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 03:18:56 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80711 (level 10) -> 'Auditd: Process ended abnormally.'
+type=ANOM_ABEND msg=audit(1797016734.777:2407): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=399 comm="systemd-journal" exe="/usr/lib/systemd/systemd-journald" sig=6 res=1AUID="unset" UID="root" GID="root"
+audit.type: ANOM_ABEND
+audit.id: 2407
+audit.pid: 399
+audit.auid: 4294967295
+audit.uid: 0
+audit.gid: 0
+audit.session: 4294967295
+audit.command: "systemd-journal"
+audit.exe: "/usr/lib/systemd/systemd-journald"
+audit.res: 1
+
+** Alert 1797016736.9324: - audit,audit_anom,gdpr_IV_30.1.g,gdpr_IV_35.7.d,gpg13_4.14,hipaa_164.312.b,nist_800_53_AU.6,nist_800_53_SI.4,pci_dss_10.6.1,pci_dss_11.4,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 03:18:56 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80711 (level 10) -> 'Auditd: Process ended abnormally.'
+type=ANOM_ABEND msg=audit(1797016734.781:2409): auid=4294967295 uid=101 gid=102 ses=4294967295 subj=unconfined pid=702 comm="systemd-network" exe="/usr/lib/systemd/systemd-networkd" sig=6 res=1AUID="unset" UID="systemd-network" GID="systemd-network"
+audit.type: ANOM_ABEND
+audit.id: 2409
+audit.pid: 702
+audit.auid: 4294967295
+audit.uid: 101
+audit.gid: 102
+audit.session: 4294967295
+audit.command: "systemd-network"
+audit.exe: "/usr/lib/systemd/systemd-networkd"
+audit.res: 1
+
+** Alert 1797016736.10138: - audit,audit_anom,gdpr_IV_30.1.g,gdpr_IV_35.7.d,gpg13_4.14,hipaa_164.312.b,nist_800_53_AU.6,nist_800_53_SI.4,pci_dss_10.6.1,pci_dss_11.4,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 03:18:56 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80711 (level 10) -> 'Auditd: Process ended abnormally.'
+type=ANOM_ABEND msg=audit(1797016734.781:2408): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=440 comm="systemd-udevd" exe="/usr/bin/udevadm" sig=6 res=1AUID="unset" UID="root" GID="root"
+audit.type: ANOM_ABEND
+audit.id: 2408
+audit.pid: 440
+audit.auid: 4294967295
+audit.uid: 0
+audit.gid: 0
+audit.session: 4294967295
+audit.command: "systemd-udevd"
+audit.exe: "/usr/bin/udevadm"
+audit.res: 1
+
+** Alert 1797016736.10885: - audit,audit_configuration,gdpr_IV_30.1.g,gpg13_10.1,
+2026 Dec 12 03:18:56 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80705 (level 3) -> 'Auditd: Configuration changed.'
+type=CONFIG_CHANGE msg=audit(1797016736.461:2449): op=set audit_enabled=0 old=1 auid=4294967295 ses=4294967295 subj=unconfined res=1AUID="unset" type=SYSCALL msg=audit(1797016736.461:2449): arch=c000003e syscall=46 success=yes exit=60 a0=3 a1=7fff4ffb21c0 a2=4000 a3=7fff4ffb225c items=0 ppid=1 pid=2844 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-journal" exe="/usr/lib/systemd/systemd-journald" subj=unconfined key=(null)ARCH=x86_64 SYSCALL=sendmsg AUID="unset" UID="root" GID="root" EUID="root" SUID="root" FSUID="root" EGID="root" SGID="root" FSGID="root" type=SOCKADDR msg=audit(1797016736.461:2449): saddr=100000000000000000000000SADDR={ saddr_fam=netlink nlnk-fam=16 nlnk-pid=0 } type=PROCTITLE msg=audit(1797016736.461:2449): proctitle="/lib/systemd/systemd-journald"
+audit.type: CONFIG_CHANGE
+audit.id: 2449
+audit.res: 1
+
+** Alert 1797019949.11997: - local,systemd,gpg13_4.3,gdpr_IV_35.7.d,
+2026 Dec 12 04:12:29 (target-server-01) any->journald
+Rule: 40704 (level 5) -> 'Systemd: Service exited due to a failure.'
+Dec 11 20:12:25 target-server-01 systemd[1]: systemd-networkd-wait-online.service: Main process exited, code=exited, status=1/FAILURE
+
+** Alert 1797019949.12324: - audit,audit_selinux,gdpr_IV_30.1.g,gdpr_IV_35.7.d,hipaa_164.312.b,nist_800_53_AU.6,pci_dss_10.6.1,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 04:12:29 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80730 (level 3) -> 'Auditd: SELinux permission check.'
+type=AVC msg=audit(1797019946.325:2450): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=2959 comm="apparmor_parser"
+audit.type: AVC
+audit.id: 2450
+audit.pid: 2959
+audit.command: "apparmor_parser"
+audit.directory.name: "/usr/lib/snapd/snap-confine"
+
+** Alert 1797022661.12952: - audit,audit_selinux,gdpr_IV_30.1.g,gdpr_IV_35.7.d,hipaa_164.312.b,nist_800_53_AU.6,pci_dss_10.6.1,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 04:57:41 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80730 (level 3) -> 'Auditd: SELinux permission check.'
+type=AVC msg=audit(1797022657.690:2451): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=3078 comm="apparmor_parser"
+audit.type: AVC
+audit.id: 2451
+audit.pid: 3078
+audit.command: "apparmor_parser"
+audit.directory.name: "/usr/lib/snapd/snap-confine"
+
+** Alert 1797022971.13580: - audit,audit_selinux,gdpr_IV_30.1.g,gdpr_IV_35.7.d,hipaa_164.312.b,nist_800_53_AU.6,pci_dss_10.6.1,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 05:02:51 (target-server-01) any->/var/log/audit/audit.log
+Rule: 80730 (level 3) -> 'Auditd: SELinux permission check.'
+type=AVC msg=audit(1797022970.230:2452): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=3175 comm="apparmor_parser"
+audit.type: AVC
+audit.id: 2452
+audit.pid: 3175
+audit.command: "apparmor_parser"
+audit.directory.name: "/usr/lib/snapd/snap-confine"
+
+** Alert 1797056574.14208: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:22:54 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:22:53 wazuh-manager sudo[5821]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056576.14583: - ossec,pci_dss_10.6.1,pci_dss_10.2.6,gpg13_10.1,gdpr_IV_35.7.d,hipaa_164.312.b,nist_800_53_AU.6,nist_800_53_AU.14,nist_800_53_AU.5,tsc_CC7.2,tsc_CC7.3,tsc_CC6.8,
+2026 Dec 12 14:22:56 (target-server-01) any->wazuh-agent
+Rule: 503 (level 3) -> 'Wazuh agent started.'
+ossec: Agent started: 'target-server-01->any'.
+
+** Alert 1797056579.14924: - ossec,pci_dss_10.6.1,gpg13_10.1,gdpr_IV_35.7.d,hipaa_164.312.b,nist_800_53_AU.6,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:22:59 wazuh-manager->wazuh-monitord
+Rule: 502 (level 3) -> 'Wazuh server started.'
+ossec: Manager started.
+
+** Alert 1797056584.15177: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7473]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/var/ossec/bin/wazuh-control status
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /var/ossec/bin/wazuh-control status
+
+** Alert 1797056584.15732: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7473]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056584.16107: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7524]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056584.16482: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7527]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/usr/bin/wc -l /var/ossec/logs/alerts/alerts.json
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /usr/bin/wc -l /var/ossec/logs/alerts/alerts.json
+
+** Alert 1797056584.17065: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7527]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056584.17504: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7527]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056584.17879: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7530]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/usr/bin/tail -n 5 /var/ossec/logs/alerts/alerts.json
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /usr/bin/tail -n 5 /var/ossec/logs/alerts/alerts.json
+
+** Alert 1797056584.18470: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7530]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056584.18909: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7530]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056584.19284: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7533]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/var/ossec/bin/manage_agents -e 001
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /var/ossec/bin/manage_agents -e 001
+
+** Alert 1797056584.19839: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7533]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056584.20278: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7533]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056584.20653: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7524]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056584.21092: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7524]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/usr/bin/sha256sum /var/ossec/etc/ossec.conf
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /usr/bin/sha256sum /var/ossec/etc/ossec.conf
+
+** Alert 1797056584.21665: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:04 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:03 wazuh-manager sudo[7473]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056638.22104: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7755]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/var/ossec/bin/agent_control -l
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /var/ossec/bin/agent_control -l
+
+** Alert 1797056638.22651: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7755]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056638.23026: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7758]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/usr/bin/wc -l /var/ossec/logs/alerts/alerts.json
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /usr/bin/wc -l /var/ossec/logs/alerts/alerts.json
+
+** Alert 1797056638.23609: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7755]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056638.24048: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7758]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056638.24423: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7761]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056638.24862: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7761]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056638.25237: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7758]: pam_unix(sudo:session): session opened for user root(uid=0) by wazuhadmin(uid=1000)
+uid: 1000
+
+** Alert 1797056638.25676: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:23:58 wazuh-manager->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:23:57 wazuh-manager sudo[7761]: wazuhadmin : TTY=pts/0 ; PWD=/home/wazuhadmin ; USER=root ; COMMAND=/usr/bin/python3 -c '#012import json#012with open("/var/ossec/logs/alerts/alerts.json") as f:#012    lines = f.readlines()#012for i, line in enumerate(lines[-10:], max(1, len(lines)-9)):#012    d = json.loads(line)#012    print(i, d.get("timestamp"), d.get("agent",{}).get("id"), d.get("rule",{}).get("id"), d.get("rule",{}).get("level"), d.get("rule",{}).get("description"))#012'
+tty: pts/0
+pwd: /home/wazuhadmin
+command: /usr/bin/python3 -c '#012import json#012with open("/var/ossec/logs/alerts/alerts.json") as f:#012    lines = f.readlines()#012for i, line in enumerate(lines[-10:], max(1, len(lines)-9)):#012    d = json.loads(line)#012    print(i, d.get("timestamp"), d.get("agent",{}).get("id"), d.get("rule",{}).get("id"), d.get("rule",{}).get("level"), d.get("rule",{}).get("description"))#012'
+
+** Alert 1797056672.26921: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:32 wazuh-manager->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: wazuhadmin
+Dec 12 06:24:31 wazuh-manager sshd[7785]: pam_unix(sshd:session): session opened for user wazuhadmin(uid=1000) by (uid=0)
+uid: 0
+
+** Alert 1797056672.27359: - syslog,sshd,authentication_success,gdpr_IV_32.2,gpg13_7.1,gpg13_7.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,pci_dss_10.2.5,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:32 wazuh-manager->journald
+Rule: 5715 (level 3) -> 'sshd: authentication success.'
+Src IP: 192.168.56.20
+Src Port: 43632
+User: wazuhadmin
+Dec 12 06:24:31 wazuh-manager sshd[7785]: Accepted publickey for wazuhadmin from 192.168.56.20 port 43632 ssh2: ED25519 SHA256:KG/9AmK62dsAWqGAC7JqqNaIbdT7j7TB2+w3pCtnn4I
+
+** Alert 1797056673.27881: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6373]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/sbin/auditctl -s
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/sbin/auditctl -s
+
+** Alert 1797056673.28420: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6373]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797056673.28871: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6373]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056673.29258: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6380]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/sbin/auditctl -s
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/sbin/auditctl -s
+
+** Alert 1797056673.29797: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6380]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797056673.30248: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6380]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056673.30635: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6390]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/bin/grep 'Connected to the server' /var/ossec/logs/ossec.log
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/bin/grep 'Connected to the server' /var/ossec/logs/ossec.log
+
+** Alert 1797056673.31262: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6390]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797056673.31713: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6390]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797056673.32100: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 06:24:31 target-server-01 sudo[6394]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797056674.32551: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:34 wazuh-manager->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: wazuhadmin
+Dec 12 06:24:32 wazuh-manager sshd[7785]: pam_unix(sshd:session): session closed for user wazuhadmin
+
+** Alert 1797056681.32938: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:41 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:24:40 target-server-01 runuser[6688]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797056695.33404: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:24:55 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:24:53 target-server-01 runuser[6688]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797056951.33809: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:29:11 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:29:09 target-server-01 runuser[6836]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797056959.34275: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:29:19 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:29:19 target-server-01 runuser[6836]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797057216.34680: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:33:36 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:33:35 target-server-01 runuser[6972]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797057226.35146: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:33:46 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:33:45 target-server-01 runuser[6972]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797057484.35551: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:38:04 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:38:02 target-server-01 runuser[7120]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797057492.36017: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:38:12 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:38:11 target-server-01 runuser[7120]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797057750.36422: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:42:30 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:42:28 target-server-01 runuser[7269]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797057761.36888: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:42:41 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:42:40 target-server-01 runuser[7269]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797058017.37293: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:46:57 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:46:57 target-server-01 runuser[7417]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797058028.37759: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:47:08 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:47:08 target-server-01 runuser[7417]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797058286.38164: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:51:26 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:51:24 target-server-01 runuser[7553]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797058298.38630: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:51:38 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:51:38 target-server-01 runuser[7553]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797058556.39035: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:55:56 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 06:55:55 target-server-01 runuser[7702]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797058566.39501: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 14:56:06 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 06:56:05 target-server-01 runuser[7702]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797058822.39906: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:00:22 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 07:00:21 target-server-01 runuser[7855]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797058835.40372: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:00:35 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 07:00:34 target-server-01 runuser[7855]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797059095.40777: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:04:55 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: targetuser
+Dec 12 07:04:53 target-server-01 runuser[8007]: pam_unix(runuser:session): session opened for user targetuser(uid=1001) by targetuser(uid=0)
+uid: 0
+
+** Alert 1797059103.41243: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:05:03 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: targetuser
+Dec 12 07:05:02 target-server-01 runuser[8007]: pam_unix(runuser:session): session closed for user targetuser
+
+** Alert 1797059113.41648: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:05:13 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 07:05:12 target-server-01 sudo[6394]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797059672.42035: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:32 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8245]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/sbin/auditctl -s
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/sbin/auditctl -s
+
+** Alert 1797059672.42574: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:32 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8245]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797059672.43025: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:32 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8245]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797059673.43412: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8252]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797059673.43863: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8252]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/bin/journalctl -u systemd-journald --since '2026-12-12 14:24:00' --until '2026-12-12 15:15:00' --no-pager
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/bin/journalctl -u systemd-journald --since '2026-12-12 14:24:00' --until '2026-12-12 15:15:00' --no-pager
+
+** Alert 1797059673.44580: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8252]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797059673.44967: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8256]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/bin/tar czf /home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2.tar.gz -C /home/targetuser/hasil_eksperimen v3_fase3_20261212_r2
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/bin/tar czf /home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2.tar.gz -C /home/targetuser/hasil_eksperimen v3_fase3_20261212_r2
+
+** Alert 1797059673.45736: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8256]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797059673.46187: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8256]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797059673.46574: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8261]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/bin/tar czf /home/targetuser/hasil_eksperimen/audit_backup_fase3_20261212_r2.tar.gz -C /var/log audit
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/bin/tar czf /home/targetuser/hasil_eksperimen/audit_backup_fase3_20261212_r2.tar.gz -C /var/log audit
+
+** Alert 1797059673.47283: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 07:14:31 target-server-01 sudo[8261]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797059673.47734: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 07:14:32 target-server-01 sudo[8261]: pam_unix(sudo:session): session closed for user root
+
+** Alert 1797059673.48121: - syslog,sudo,pci_dss_10.2.5,pci_dss_10.2.2,gpg13_7.6,gpg13_7.8,gpg13_7.13,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.6,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5402 (level 3) -> 'Successful sudo to ROOT executed.'
+User: root
+Dec 12 07:14:32 target-server-01 sudo[8266]: targetuser : TTY=pts/0 ; PWD=/home/targetuser ; USER=root ; COMMAND=/usr/bin/chown targetuser:targetuser /home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2.tar.gz /home/targetuser/hasil_eksperimen/audit_backup_fase3_20261212_r2.tar.gz
+tty: pts/0
+pwd: /home/targetuser
+command: /usr/bin/chown targetuser:targetuser /home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2.tar.gz /home/targetuser/hasil_eksperimen/audit_backup_fase3_20261212_r2.tar.gz
+
+** Alert 1797059673.48958: - pam,syslog,authentication_success,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5501 (level 3) -> 'PAM: Login session opened.'
+User: root
+Dec 12 07:14:32 target-server-01 sudo[8266]: pam_unix(sudo:session): session opened for user root(uid=0) by targetuser(uid=1001)
+uid: 1001
+
+** Alert 1797059673.49409: - pam,syslog,pci_dss_10.2.5,gpg13_7.8,gpg13_7.9,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+2026 Dec 12 15:14:33 (target-server-01) any->journald
+Rule: 5502 (level 3) -> 'PAM: Login session closed.'
+User: root
+Dec 12 07:14:32 target-server-01 sudo[8266]: pam_unix(sudo:session): session closed for user root
+

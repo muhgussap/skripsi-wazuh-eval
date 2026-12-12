@@ -1,0 +1,73 @@
+=== DIAGNOSTIK SOKET & CLIENT.KEYS MANAGER (BACA-SAJA) ===
+2026-12-12T13:49:25+08:00
+--- SOKET /var/ossec/queue/sockets ---
+total 8
+drwxrwx---  2 wazuh wazuh 4096 Dec 12 08:55 .
+drwxr-x--- 20 root  wazuh 4096 Dec 11 05:47 ..
+srw-rw----  1 wazuh wazuh    0 Dec 12 01:40 analysis
+srw-rw----  1 root  wazuh    0 Dec 12 08:55 auth
+srw-rw----  1 root  wazuh    0 Dec 12 08:55 com
+srw-rw----  1 root  wazuh    0 Dec 12 08:55 control
+srw-rw----  1 root  wazuh    0 Dec 12 08:55 download
+srw-rw----  1 root  wazuh    0 Dec 12 01:40 logcollector
+srw-rw----  1 wazuh wazuh    0 Dec 12 01:40 logtest
+srw-rw----  1 wazuh wazuh    0 Dec 12 01:40 monitor
+srw-rw----  1 wazuh wazuh    0 Dec 12 01:40 queue
+srw-rw----  1 wazuh wazuh    0 Dec 12 08:55 remote
+srw-rw----  1 root  wazuh    0 Dec 12 08:55 syscheck
+srwxr-xr-x  1 root  root     0 Dec 12 08:55 updater-ondemand
+srwxr-xr-x  1 wazuh wazuh    0 Dec 12 08:55 wdb-http.sock
+srw-rw----  1 root  wazuh    0 Dec 12 08:55 wmodules
+--- METADATA client.keys (ID, NAMA, IP) ---
+001 target-server-01 any
+--- ERROR/WARNING ossec.log HARI INI (TANPA SPAM VULN-SCANNER) ---
+2026/12/12 10:23:00 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 10:28:51 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 10:28:51 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 10:34:41 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 10:34:41 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 10:40:32 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 10:40:32 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 10:46:22 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 10:46:22 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 10:52:12 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 10:52:12 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 10:58:03 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 10:58:03 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 11:03:53 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 11:03:53 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 11:09:44 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 11:09:44 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 11:15:35 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 11:15:35 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 11:21:25 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 11:21:25 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 11:28:38 wazuh-modulesd:content-updater: WARNING: Offset processing failed. Triggered a snapshot download.
+2026/12/12 11:28:38 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 11:28:38 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 11:28:38 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 11:28:38 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 11:40:29 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 11:40:29 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 11:52:05 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 11:52:05 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 12:00:00 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 12:00:00 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 12:15:20 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 12:15:20 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 12:26:58 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 12:26:58 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 12:38:41 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 12:38:41 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 12:50:17 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 12:50:17 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 13:01:55 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 13:01:55 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 13:13:34 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 13:13:34 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 13:25:10 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 13:25:10 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 13:36:46 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 13:36:46 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 13:48:25 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 13:48:25 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.

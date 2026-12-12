@@ -1,0 +1,1 @@
+pwsh -NoProfile -Command "Import-Module '/home/targetuser/AtomicRedTeam/invoke-atomicredteam/Invoke-AtomicRedTeam.psd1'; Invoke-AtomicTest T1059.004 -TestNumbers 1 -InputArgs @{'host'='127.0.0.1'} -Confirm:\$false; Invoke-AtomicTest T1059.004 -TestNumbers 5,9,11 -Confirm:\$false; Invoke-AtomicTest T1059.004 -TestNumbers 1,5,9,11 -Cleanup -Confirm:\$false"

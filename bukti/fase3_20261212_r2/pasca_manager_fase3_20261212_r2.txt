@@ -1,0 +1,56 @@
+=== PASCA-FASE 3 R2 SISI MANAGER ===
+2026-12-12T15:17:00+08:00
+b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36  /var/ossec/etc/ossec.conf
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh-manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: target-server-01, IP: any, Active
+
+List of agentless devices:
+
+/var/ossec/logs/alerts:
+total 164
+drwxr-x--- 3 wazuh wazuh  4096 2026-12-12 14:22:42.595486891 +0800 .
+drwxrwx--- 8 wazuh wazuh  4096 2026-12-12 01:40:22.987369330 +0800 ..
+drwxr-x--- 5 wazuh wazuh  4096 2026-12-01 00:00:00.597209283 +0800 2026
+-rw-r----- 2 wazuh wazuh 94200 2026-12-12 15:14:33.455769861 +0800 alerts.json
+-rw-r----- 2 wazuh wazuh 49796 2026-12-12 15:14:33.455769861 +0800 alerts.log
+
+/var/ossec/logs/alerts/2026/Dec:
+total 36080
+drwxr-x--- 2 wazuh wazuh     4096 2026-12-12 01:40:30.051007553 +0800 .
+drwxr-x--- 5 wazuh wazuh     4096 2026-12-01 00:00:00.597209283 +0800 ..
+-rw-r----- 1 wazuh wazuh   186984 2026-12-01 23:29:40.153577226 +0800 ossec-alerts-01.json
+-rw-r----- 1 wazuh wazuh   107778 2026-12-01 23:29:40.153577226 +0800 ossec-alerts-01.log
+-rw-r----- 1 wazuh wazuh     1592 2026-12-03 00:00:10.420096369 +0800 ossec-alerts-02.json.gz
+-rw-r----- 1 wazuh wazuh      499 2026-12-03 00:00:10.420096369 +0800 ossec-alerts-02.json.sum
+-rw-r----- 1 wazuh wazuh     1047 2026-12-03 00:00:10.420096369 +0800 ossec-alerts-02.log.gz
+-rw-r----- 1 wazuh wazuh      496 2026-12-03 00:00:10.420096369 +0800 ossec-alerts-02.log.sum
+-rw-r----- 1 wazuh wazuh   171359 2026-12-03 22:23:25.948525789 +0800 ossec-alerts-03.json
+-rw-r----- 1 wazuh wazuh   103815 2026-12-03 22:23:25.948525789 +0800 ossec-alerts-03.log
+-rw-r----- 1 wazuh wazuh      479 2026-12-04 19:44:27.273562915 +0800 ossec-alerts-04.json
+-rw-r----- 1 wazuh wazuh      249 2026-12-04 19:44:27.273562915 +0800 ossec-alerts-04.log
+-rw-r----- 1 wazuh wazuh     2458 2026-12-06 00:00:10.359444799 +0800 ossec-alerts-05.json.gz
+-rw-r----- 1 wazuh wazuh      499 2026-12-06 00:00:10.355444846 +0800 ossec-alerts-05.json.sum
+-rw-r----- 1 wazuh wazuh     1688 2026-12-06 00:00:10.355444846 +0800 ossec-alerts-05.log.gz
+-rw-r----- 1 wazuh wazuh      496 2026-12-06 00:00:10.355444846 +0800 ossec-alerts-05.log.sum
+-rw-r----- 1 wazuh wazuh   100225 2026-12-06 07:08:29.738001771 +0800 ossec-alerts-06.json
+-rw-r----- 1 wazuh wazuh    71396 2026-12-06 07:08:29.738001771 +0800 ossec-alerts-06.log
+-rw-r----- 1 wazuh wazuh 12899231 2026-12-09 16:05:13.759144629 +0800 ossec-alerts-09.json
+-rw-r----- 1 wazuh wazuh 23046782 2026-12-09 16:05:13.759144629 +0800 ossec-alerts-09.log
+-rw-r----- 1 wazuh wazuh     4066 2026-12-11 05:47:09.968064485 +0800 ossec-alerts-11.json
+-rw-r----- 1 wazuh wazuh     2133 2026-12-11 05:47:09.968064485 +0800 ossec-alerts-11.log
+-rw-r----- 2 wazuh wazuh    94200 2026-12-12 15:14:33.455769861 +0800 ossec-alerts-12.json
+-rw-r----- 2 wazuh wazuh    49796 2026-12-12 15:14:33.455769861 +0800 ossec-alerts-12.log
+--- TOTAL BARIS ALERTS.JSON & RINGKASAN ALERT SEJAK 14:24 ---
+103 /var/ossec/logs/alerts/alerts.json
+TOTAL_ALERT_SEJAK_14_24: 49
+PERTAMA: ('2026-12-12T14:24:32.841+0800', '000', '5501', 3, 'T1078', 'PAM: Login session opened.')
+TERAKHIR: ('2026-12-12T15:14:33.176+0800', '001', '5502', 3, '-', 'PAM: Login session closed.')
+count=19 agent=001 rule=5501 lvl=3 mitre=T1078 desc=PAM: Login session opened.
+count=19 agent=001 rule=5502 lvl=3 mitre=- desc=PAM: Login session closed.
+count=8 agent=001 rule=5402 lvl=3 mitre=T1548.003 desc=Successful sudo to ROOT executed.
+count=1 agent=000 rule=5501 lvl=3 mitre=T1078 desc=PAM: Login session opened.
+count=1 agent=000 rule=5715 lvl=3 mitre=T1078,T1021 desc=sshd: authentication success.
+count=1 agent=000 rule=5502 lvl=3 mitre=- desc=PAM: Login session closed.
+8f4c56d913d70f90a825fd005ea7bdc58b30cdd06ff20147c311513e69e620e6  /home/wazuhadmin/alerts_fase3_20261212_r2.tar.gz

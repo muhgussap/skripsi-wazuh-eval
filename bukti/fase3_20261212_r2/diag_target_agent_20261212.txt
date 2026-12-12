@@ -1,0 +1,31 @@
+=== DIAGNOSTIK AGENT TARGET (BACA-SAJA) ===
+2026-12-12T13:50:20+08:00
+-rw-r----- 1 root wazuh 90 2026-11-29 17:07:54.428459540 +0800 /var/ossec/etc/client.keys
+ID=001 NAMA=target-server-01 IP=any LEN_KEY=64
+09c8767f7acde186b60d1870755574662b6ebf682543458e68b61086bb23eb2b  /var/ossec/etc/client.keys
+--- TAIL 25 /var/ossec/logs/ossec.log ---
+2026/12/12 13:36:46 wazuh-agentd: INFO: Requesting a key from server: 192.168.56.10
+2026/12/12 13:36:46 wazuh-agentd: INFO: No authentication password provided
+2026/12/12 13:36:46 wazuh-agentd: INFO: Using agent name as: target-server-01
+2026/12/12 13:36:46 wazuh-agentd: INFO: Waiting for server reply
+2026/12/12 13:36:46 wazuh-agentd: ERROR: Duplicate agent name: target-server-01. Unable to add agent (from manager)
+2026/12/12 13:36:56 wazuh-agentd: WARNING: (4101): Waiting for server reply (not started). Tried: '192.168.56.10'. Ensure that the manager version is 'v4.14.11' or higher.
+2026/12/12 13:36:56 wazuh-agentd: WARNING: Unable to connect to any server.
+2026/12/12 13:36:56 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 13:39:06 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 13:39:16 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 13:41:25 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 13:41:35 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 13:43:44 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 13:43:54 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 13:46:03 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 13:46:13 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 13:48:25 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 13:48:25 wazuh-agentd: INFO: Requesting a key from server: 192.168.56.10
+2026/12/12 13:48:25 wazuh-agentd: INFO: No authentication password provided
+2026/12/12 13:48:25 wazuh-agentd: INFO: Using agent name as: target-server-01
+2026/12/12 13:48:25 wazuh-agentd: INFO: Waiting for server reply
+2026/12/12 13:48:25 wazuh-agentd: ERROR: Duplicate agent name: target-server-01. Unable to add agent (from manager)
+2026/12/12 13:48:35 wazuh-agentd: WARNING: (4101): Waiting for server reply (not started). Tried: '192.168.56.10'. Ensure that the manager version is 'v4.14.11' or higher.
+2026/12/12 13:48:35 wazuh-agentd: WARNING: Unable to connect to any server.
+2026/12/12 13:48:35 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).

@@ -1,0 +1,24 @@
+=== PASCA-FASE 3 R2 J3 & VERIFIKASI ARTEFAK ===
+2026-12-12T15:14:24+08:00
+enabled 1
+failure 1
+pid 629
+rate_limit 0
+backlog_limit 8192
+lost 0
+active
+--- JOURNALD SELAMA RONDE R2 (14:24..15:15) ---
+-- No entries --
+--- JUMLAH EXIT CODE 0 DI iter*.out ---
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter10.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter1.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter2.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter3.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter4.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter5.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter6.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter7.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter8.out:4
+/home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2/ronde/f3_iter9.out:4
+5a4ecfac8f8ab090f8358df18c5eeed6f932896bd968159f26852b1d9639c6d9  /home/targetuser/hasil_eksperimen/v3_fase3_20261212_r2.tar.gz
+f0f1f3d63c1a5b1cf2847103d58b4fae46f5ae109eb415bec7886f197df916ff  /home/targetuser/hasil_eksperimen/audit_backup_fase3_20261212_r2.tar.gz

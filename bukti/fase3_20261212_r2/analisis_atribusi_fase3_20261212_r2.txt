@@ -1,0 +1,38 @@
+=== ANALISIS ATRIBUSI ALERT FASE 3 (T1059.004) - RUN 2 (2026-12-12) ===
+Jendela fase (markers_v3.tsv): 1797056680.0 (2026-12-12T14:24:40+08:00) .. 1797059105.0 (2026-12-12T15:05:05+08:00)
+Total iterasi: 10 | Total execve_kerja_serial (uid 1001): 490
+Total semua alert (semua level, buffer +30s pasca-fase): 21
+
+--- RINGKASAN BERDASARKAN RULE & LEVEL ---
+count=10 agent=001 rule=5501 lvl=3 mitre=T1078 mode=DALAM_MARKER desc=PAM: Login session opened.
+count=10 agent=001 rule=5502 lvl=3 mitre=- mode=DALAM_MARKER desc=PAM: Login session closed.
+count=1 agent=001 rule=5502 lvl=3 mitre=- mode=BUFFER_10S desc=PAM: Login session closed.
+
+--- METRIK FORMAL BASELINE FASE 3 (ambang level>=5, --strict-mitre T1059.004) ---
+Alert level>=5 dalam jendela fase: 0
+TP (--strict-mitre T1059.004, agent 001, teratribusi): 0
+Iterasi terdeteksi (TP strict): 0/10
+Alert level>=5 tak teratribusi: 0
+
+--- DETAIL SELURUH ALERT DALAM JENDELA FASE ---
+01. 2026-12-12T14:24:41.572+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=1 (DALAM_MARKER) | PAM: Login session opened.
+02. 2026-12-12T14:24:55.279+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=1 (DALAM_MARKER) | PAM: Login session closed.
+03. 2026-12-12T14:29:11.583+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=2 (DALAM_MARKER) | PAM: Login session opened.
+04. 2026-12-12T14:29:19.585+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=2 (DALAM_MARKER) | PAM: Login session closed.
+05. 2026-12-12T14:33:36.682+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=3 (DALAM_MARKER) | PAM: Login session opened.
+06. 2026-12-12T14:33:46.741+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=3 (DALAM_MARKER) | PAM: Login session closed.
+07. 2026-12-12T14:38:04.140+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=4 (DALAM_MARKER) | PAM: Login session opened.
+08. 2026-12-12T14:38:12.362+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=4 (DALAM_MARKER) | PAM: Login session closed.
+09. 2026-12-12T14:42:30.540+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=5 (DALAM_MARKER) | PAM: Login session opened.
+10. 2026-12-12T14:42:41.761+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=5 (DALAM_MARKER) | PAM: Login session closed.
+11. 2026-12-12T14:46:57.611+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=6 (DALAM_MARKER) | PAM: Login session opened.
+12. 2026-12-12T14:47:08.449+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=6 (DALAM_MARKER) | PAM: Login session closed.
+13. 2026-12-12T14:51:26.691+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=7 (DALAM_MARKER) | PAM: Login session opened.
+14. 2026-12-12T14:51:38.909+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=7 (DALAM_MARKER) | PAM: Login session closed.
+15. 2026-12-12T14:55:56.046+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=8 (DALAM_MARKER) | PAM: Login session opened.
+16. 2026-12-12T14:56:06.331+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=8 (DALAM_MARKER) | PAM: Login session closed.
+17. 2026-12-12T15:00:22.915+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=9 (DALAM_MARKER) | PAM: Login session opened.
+18. 2026-12-12T15:00:35.148+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=9 (DALAM_MARKER) | PAM: Login session closed.
+19. 2026-12-12T15:04:55.201+0800 | ag=001 | rule=5501 | lvl=3 | mitre=['T1078'] | iter=10 (DALAM_MARKER) | PAM: Login session opened.
+20. 2026-12-12T15:05:03.346+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=10 (DALAM_MARKER) | PAM: Login session closed.
+21. 2026-12-12T15:05:13.814+0800 | ag=001 | rule=5502 | lvl=3 | mitre=[] | iter=10 (BUFFER_10S) | PAM: Login session closed.

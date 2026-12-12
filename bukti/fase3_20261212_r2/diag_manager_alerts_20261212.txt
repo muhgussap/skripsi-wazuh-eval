@@ -1,0 +1,95 @@
+=== DIAGNOSTIK MANAGER & ALERTS (BACA-SAJA) ===
+2026-12-12T13:47:19+08:00
+--- WAZUH-CONTROL STATUS ---
+wazuh-clusterd not running...
+wazuh-modulesd is running...
+wazuh-monitord is running...
+wazuh-logcollector is running...
+wazuh-remoted is running...
+wazuh-syscheckd is running...
+wazuh-analysisd is running...
+wazuh-maild not running...
+wazuh-execd is running...
+wazuh-db is running...
+wazuh-authd is running...
+wazuh-agentlessd not running...
+wazuh-integratord not running...
+wazuh-csyslogd not running...
+wazuh-apid is running...
+--- AGENT_CONTROL -L ---
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh-manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: target-server-01, IP: any, Disconnected
+
+List of agentless devices:
+
+--- RINGKASAN 27 BARIS alerts.json ---
+1 2026-12-12T01:40:31.006+0800 001 503 3 Wazuh agent started.
+2 2026-12-12T01:40:43.944+0800 000 502 3 Wazuh server started.
+3 2026-12-12T01:42:29.576+0800 000 5501 3 PAM: Login session opened.
+4 2026-12-12T01:42:29.576+0800 000 5715 3 sshd: authentication success.
+5 2026-12-12T01:43:59.813+0800 000 5501 3 PAM: Login session opened.
+6 2026-12-12T01:43:59.813+0800 000 5502 3 PAM: Login session closed.
+7 2026-12-12T01:43:59.814+0800 000 5502 3 PAM: Login session closed.
+8 2026-12-12T01:43:59.813+0800 000 5402 3 Successful sudo to ROOT executed.
+9 2026-12-12T01:43:59.814+0800 000 5501 3 PAM: Login session opened.
+10 2026-12-12T01:43:59.814+0800 000 5501 3 PAM: Login session opened.
+11 2026-12-12T01:43:59.814+0800 000 5501 3 PAM: Login session opened.
+12 2026-12-12T01:43:59.814+0800 000 5502 3 PAM: Login session closed.
+13 2026-12-12T01:43:59.814+0800 000 5502 3 PAM: Login session closed.
+14 2026-12-12T01:43:59.814+0800 000 5402 3 Successful sudo to ROOT executed.
+15 2026-12-12T01:43:59.814+0800 000 5402 3 Successful sudo to ROOT executed.
+16 2026-12-12T01:43:59.813+0800 000 5402 3 Successful sudo to ROOT executed.
+17 2026-12-12T03:14:52.687+0800 000 5502 3 PAM: Login session closed.
+18 2026-12-12T03:14:52.753+0800 001 5502 3 PAM: Login session closed.
+19 2026-12-12T03:18:56.787+0800 001 80711 10 Auditd: Process ended abnormally.
+20 2026-12-12T03:18:56.787+0800 001 80711 10 Auditd: Process ended abnormally.
+21 2026-12-12T03:18:56.788+0800 001 80711 10 Auditd: Process ended abnormally.
+22 2026-12-12T03:18:56.788+0800 001 80711 10 Auditd: Process ended abnormally.
+23 2026-12-12T03:18:56.872+0800 001 80705 3 Auditd: Configuration changed.
+24 2026-12-12T04:12:29.455+0800 001 40704 5 Systemd: Service exited due to a failure.
+25 2026-12-12T04:12:29.641+0800 001 80730 3 Auditd: SELinux permission check.
+26 2026-12-12T04:57:41.483+0800 001 80730 3 Auditd: SELinux permission check.
+27 2026-12-12T05:02:51.103+0800 001 80730 3 Auditd: SELinux permission check.
+--- TAIL 40 ossec.log ---
+2026/12/12 13:28:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:28:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:29:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:29:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:30:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:30:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:31:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:31:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:32:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:32:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:33:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:33:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:34:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:34:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:35:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:35:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:36:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:36:46 wazuh-authd: INFO: Received request for a new agent (target-server-01) from: 192.168.56.20
+2026/12/12 13:36:46 wazuh-authd: WARNING: Duplicate name 'target-server-01', rejecting enrollment. Agent '001' key already exists on the manager.
+2026/12/12 13:36:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:37:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:37:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:38:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:38:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:39:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:39:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:40:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:40:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:41:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:41:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:42:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:42:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:43:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:43:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:44:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:44:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:45:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:45:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:46:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+2026/12/12 13:46:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
