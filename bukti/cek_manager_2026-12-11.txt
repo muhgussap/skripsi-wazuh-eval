@@ -1,0 +1,24 @@
+=== 1. WAKTU & UPTIME MANAGER ===
+2026-12-12T01:43:57+08:00
+1797011037.600226829
+2026-12-12 01:39:32
+               Local time: Sat 2026-12-12 01:43:57 +08
+System clock synchronized: yes
+=== 2. VERSI WAZUH MANAGER ===
+WAZUH_VERSION="v4.14.11"
+WAZUH_REVISION="rc2"
+WAZUH_TYPE="server"
+=== 3. DIREKTORI & HASH LOCAL_RULES.XML ===
+total 12
+drwxrwx--- 2 root  wazuh 4096 Nov 30 15:04 .
+drwxrwx--- 7 wazuh wazuh 4096 Dec 11 05:47 ..
+-rw-rw---- 1 wazuh wazuh 1453 Nov 24 13:44 local_rules.xml.disabled
+TIDAK_ADA
+=== 4. STATUS AGEN DI MANAGER ===
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh-manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: target-server-01, IP: any, Active
+
+List of agentless devices:
+

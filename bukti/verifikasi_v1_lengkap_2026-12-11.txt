@@ -1,0 +1,131 @@
+=== 1. DAFTAR BERKAS T1059 ===
+total 52
+drwxrwxr-x  2 targetuser targetuser 4096 Nov 25 00:46 .
+drwxrwxr-x 11 targetuser targetuser 4096 Dec  9 09:44 ..
+-rw-rw-r--  1 targetuser targetuser 1754 Nov 26 17:20 eksekusi.log
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:20 iter10.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:17 iter1.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:17 iter2.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:18 iter3.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:18 iter4.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:18 iter5.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:19 iter6.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:19 iter7.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:19 iter8.out
+-rw-rw-r--  1 targetuser targetuser 2077 Nov 26 17:20 iter9.out
+=== 2. SEMUA BARIS 26 NOV DI EKSEKUSI.LOG ===
+2026-11-26T17:17:25+08:00 mode=art iter=1 START
+2026-11-26T17:17:39+08:00 mode=art iter=1 END rc=0
+2026-11-26T17:17:44+08:00 mode=art iter=2 START
+2026-11-26T17:17:59+08:00 mode=art iter=2 END rc=0
+2026-11-26T17:18:04+08:00 mode=art iter=3 START
+2026-11-26T17:18:19+08:00 mode=art iter=3 END rc=0
+2026-11-26T17:18:24+08:00 mode=art iter=4 START
+2026-11-26T17:18:40+08:00 mode=art iter=4 END rc=0
+2026-11-26T17:18:45+08:00 mode=art iter=5 START
+2026-11-26T17:18:58+08:00 mode=art iter=5 END rc=0
+2026-11-26T17:19:03+08:00 mode=art iter=6 START
+2026-11-26T17:19:19+08:00 mode=art iter=6 END rc=0
+2026-11-26T17:19:24+08:00 mode=art iter=7 START
+2026-11-26T17:19:39+08:00 mode=art iter=7 END rc=0
+2026-11-26T17:19:44+08:00 mode=art iter=8 START
+2026-11-26T17:19:59+08:00 mode=art iter=8 END rc=0
+2026-11-26T17:20:04+08:00 mode=art iter=9 START
+2026-11-26T17:20:19+08:00 mode=art iter=9 END rc=0
+2026-11-26T17:20:24+08:00 mode=art iter=10 START
+2026-11-26T17:20:39+08:00 mode=art iter=10 END rc=0
+=== 3. ISI PENUH ITER1.OUT ===
+PathToAtomicsFolder = /home/targetuser/AtomicRedTeam/atomics
+
+Executing test: T1059.004-1 Create and Execute Bash Shell Script
+Hello from the Atomic Red Team
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.060 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.062 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.092 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 4470ms
+rtt min/avg/max/mdev = 0.055/0.067/0.092/0.014 ms
+Exit code: 0
+Done executing test: T1059.004-1 Create and Execute Bash Shell Script
+PathToAtomicsFolder = /home/targetuser/AtomicRedTeam/atomics
+
+Executing test: T1059.004-5 New script file in the tmp directory
+uid=1001(targetuser) gid=1001(targetuser) groups=1001(targetuser),27(sudo)
+Exit code: 0
+Done executing test: T1059.004-5 New script file in the tmp directory
+Executing test: T1059.004-9 Obfuscated command line scripts
+WQ==aWQ=
+uid=1001(targetuser) gid=1001(targetuser) groups=1001(targetuser),27(sudo)
+Exit code: 0
+Done executing test: T1059.004-9 Obfuscated command line scripts
+Executing test: T1059.004-11 Environment variable scripts
+Atomic Red Team was here... T1059.004
+Exit code: 0
+Done executing test: T1059.004-11 Environment variable scripts
+PathToAtomicsFolder = /home/targetuser/AtomicRedTeam/atomics
+
+Executing cleanup for test: T1059.004-1 Create and Execute Bash Shell Script
+Done executing cleanup for test: T1059.004-1 Create and Execute Bash Shell Script
+Executing cleanup for test: T1059.004-5 New script file in the tmp directory
+rm: missing operand
+Try 'rm --help' for more information.
+Done executing cleanup for test: T1059.004-5 New script file in the tmp directory
+Executing cleanup for test: T1059.004-9 Obfuscated command line scripts
+Done executing cleanup for test: T1059.004-9 Obfuscated command line scripts
+Executing cleanup for test: T1059.004-11 Environment variable scripts
+Done executing cleanup for test: T1059.004-11 Environment variable scripts
+=== 4. CEK EXIT CODE & ERROR ITER1..10 ===
+/home/targetuser/hasil_eksperimen/t1059/iter10.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter10.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter10.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter10.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter1.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter1.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter1.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter1.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter2.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter2.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter2.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter2.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter3.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter3.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter3.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter3.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter4.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter4.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter4.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter4.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter5.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter5.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter5.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter5.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter6.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter6.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter6.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter6.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter7.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter7.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter7.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter7.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter8.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter8.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter8.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter8.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter9.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter9.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter9.out:Exit code: 0
+/home/targetuser/hasil_eksperimen/t1059/iter9.out:Exit code: 0
+=== 5. STATUS AUDIT & RULE EXECVE ===
+enabled 1
+failure 1
+pid 628
+rate_limit 0
+backlog_limit 8192
+-a always,exit -F arch=b64 -S execve -F key=exec_detection
+-a always,exit -F arch=b32 -S execve -F key=exec_detection
+-a always,exit -F arch=b64 -S execve -F exe=/bin/bash -F key=T1059_bash
+-a always,exit -F arch=b64 -S execve -F exe=/bin/sh -F key=T1059_sh
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/python3 -F key=T1059_python
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/perl -F key=T1059_perl

@@ -1,0 +1,135 @@
+=== 1. CEK FILE & PATH ===
+-rw-rw-r-- 1 targetuser targetuser 3578 Sep  8  2025 /home/targetuser/AtomicRedTeam/invoke-atomicredteam/Invoke-AtomicRedTeam.psd1
+-rw-rw-r-- 1 targetuser targetuser 1754 Nov 26 17:20 /home/targetuser/hasil_eksperimen/t1059/eksekusi.log
+-rw-rw-r-- 1 targetuser targetuser 2077 Nov 26 17:17 /home/targetuser/hasil_eksperimen/t1059/iter1.out
+=== 2. EKSEKUSI.LOG (HEAD & TAIL) ===
+2026-11-25T00:44:33+08:00 iter=1 START
+2026-11-25T00:44:45+08:00 iter=1 END
+2026-11-25T00:44:50+08:00 iter=2 START
+2026-11-25T00:45:00+08:00 iter=2 END
+2026-11-25T00:45:05+08:00 iter=3 START
+---
+2026-11-26T17:19:59+08:00 mode=art iter=8 END rc=0
+2026-11-26T17:20:04+08:00 mode=art iter=9 START
+2026-11-26T17:20:19+08:00 mode=art iter=9 END rc=0
+2026-11-26T17:20:24+08:00 mode=art iter=10 START
+2026-11-26T17:20:39+08:00 mode=art iter=10 END rc=0
+=== 3. ITER1.OUT (HEAD 25) ===
+PathToAtomicsFolder = /home/targetuser/AtomicRedTeam/atomics
+
+Executing test: T1059.004-1 Create and Execute Bash Shell Script
+Hello from the Atomic Red Team
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.060 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.062 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.092 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 4470ms
+rtt min/avg/max/mdev = 0.055/0.067/0.092/0.014 ms
+Exit code: 0
+Done executing test: T1059.004-1 Create and Execute Bash Shell Script
+PathToAtomicsFolder = /home/targetuser/AtomicRedTeam/atomics
+
+Executing test: T1059.004-5 New script file in the tmp directory
+uid=1001(targetuser) gid=1001(targetuser) groups=1001(targetuser),27(sudo)
+Exit code: 0
+Done executing test: T1059.004-5 New script file in the tmp directory
+Executing test: T1059.004-9 Obfuscated command line scripts
+WQ==aWQ=
+uid=1001(targetuser) gid=1001(targetuser) groups=1001(targetuser),27(sudo)
+Exit code: 0
+Done executing test: T1059.004-9 Obfuscated command line scripts
+=== 4. SHOWDETAILS SUB-TES 1,5,9,11 ===
+PathToAtomicsFolder = /home/targetuser/AtomicRedTeam/atomics
+
+[********BEGIN TEST*******]
+Technique: Command and Scripting Interpreter: Unix Shell T1059.004
+Atomic Test Name: Create and Execute Bash Shell Script
+Atomic Test Number: 1
+Atomic Test GUID: 7e7ac3ed-f795-4fa5-b711-09d6fbe9b873
+Description: Creates and executes a simple sh script.
+
+Attack Commands:
+Executor: sh
+ElevationRequired: False
+Command:
+sh -c "echo 'echo Hello from the Atomic Red Team' > #{script_path}"
+sh -c "echo 'ping -c 4 #{host}' >> #{script_path}"
+chmod +x #{script_path}
+sh #{script_path}
+Command (with inputs):
+sh -c "echo 'echo Hello from the Atomic Red Team' > /tmp/art.sh"
+sh -c "echo 'ping -c 4 8.8.8.8' >> /tmp/art.sh"
+chmod +x /tmp/art.sh
+sh /tmp/art.sh
+
+Cleanup Commands:
+Command:
+rm #{script_path}
+Command (with inputs):
+rm /tmp/art.sh
+[!!!!!!!!END TEST!!!!!!!]
+
+
+[********BEGIN TEST*******]
+Technique: Command and Scripting Interpreter: Unix Shell T1059.004
+Atomic Test Name: New script file in the tmp directory
+Atomic Test Number: 5
+Atomic Test GUID: 8cd1947b-4a54-41fb-b5ea-07d0ace04f81
+Description: An attacker may create script files in the /tmp directory using the mktemp utility and execute them. The following commands creates a temp file and places a pointer to it in the variable $TMPFILE, echos the string id into it, and then executes the file using bash, which results in the id command being executed.
+
+Attack Commands:
+Executor: sh
+ElevationRequired: False
+Command:
+TMPFILE=$(mktemp)
+echo "id" > $TMPFILE
+bash $TMPFILE
+
+Cleanup Commands:
+Command:
+rm $TMPFILE
+unset TMPFILE
+[!!!!!!!!END TEST!!!!!!!]
+
+
+[********BEGIN TEST*******]
+Technique: Command and Scripting Interpreter: Unix Shell T1059.004
+Atomic Test Name: Obfuscated command line scripts
+Atomic Test Number: 9
+Atomic Test GUID: 5bec4cc8-f41e-437b-b417-33ff60acf9af
+Description: An adversary may pre-compute the base64 representations of the terminal commands that they wish to execute in an attempt to avoid or frustrate detection. The following commands base64 encodes the text string id, then base64 decodes the string, then pipes it as a command to bash, which results in the id command being executed.
+
+Attack Commands:
+Executor: sh
+ElevationRequired: False
+Command:
+[ "$(uname)" = 'FreeBSD' ] && encodecmd="b64encode -r -" && decodecmd="b64decode -r" || encodecmd="base64 -w 0" && decodecmd="base64 -d"
+ART=$(echo -n "id" | $encodecmd)
+echo "\$ART=$ART"
+echo -n "$ART" | $decodecmd |/bin/bash
+unset ART
+[!!!!!!!!END TEST!!!!!!!]
+
+
+[********BEGIN TEST*******]
+Technique: Command and Scripting Interpreter: Unix Shell T1059.004
+Atomic Test Name: Environment variable scripts
+Atomic Test Number: 11
+Atomic Test GUID: bdaebd56-368b-4970-a523-f905ff4a8a51
+Description: An adversary may place scripts in an environment variable because they can't or don't wish to create script files on the host. The following test, in a bash shell, exports the ART variable containing an echo command, then pipes the variable to /bin/bash
+
+Attack Commands:
+Executor: sh
+ElevationRequired: False
+Command:
+export ART='echo "Atomic Red Team was here... T1059.004"'
+echo $ART |/bin/sh
+
+Cleanup Commands:
+Command:
+unset ART
+[!!!!!!!!END TEST!!!!!!!]
+
+
