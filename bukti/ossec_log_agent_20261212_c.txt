@@ -1,0 +1,13 @@
+waktu_mulai: 2026-12-13T09:04:16+08:00
+1327:2026/12/12 08:52:22 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/audit/audit.log'.
+2165:2026/12/13 06:45:43 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/audit/audit.log'.
+--- baris pertama dan start agen di ossec.log ---
+2026/12/12 00:00:10 wazuh-agentd: INFO: Starting new log after rotation.
+2026/12/12 00:00:12 wazuh-agentd: ERROR: (1208): Unable to connect to enrollment service at '[192.168.56.10]:1515'
+2026/12/12 00:00:22 wazuh-agentd: WARNING: (4101): Waiting for server reply (not started). Tried: '192.168.56.10'. Ensure that the manager version is 'v4.14.11' or higher.
+1:2026/12/12 00:00:10 wazuh-agentd: INFO: Starting new log after rotation.
+1290:2026/12/12 08:52:20 wazuh-agentd: INFO: Started (pid: 944).
+1328:2026/12/12 08:52:22 wazuh-logcollector: INFO: Started (pid: 1005).
+2126:2026/12/13 06:45:40 wazuh-agentd: INFO: Started (pid: 903).
+2166:2026/12/13 06:45:43 wazuh-logcollector: INFO: Started (pid: 979).
+waktu_selesai: 2026-12-13T09:04:16+08:00

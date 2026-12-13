@@ -1,0 +1,13 @@
+waktu_mulai: 2026-12-13T08:56:57+08:00
+ls: cannot access '/var/ossec/logs/ossec/2026/Dec/': No such file or directory
+-rw-rw---- 1 wazuh wazuh 237568 Dec 13 08:46 /var/ossec/logs/ossec.log
+--- baris audit.log, 12 Des 14:22-15:05 ---
+--- ERROR/WARNING, 12 Des 14:22-15:05 (maks 30) ---
+2026/12/12 14:22:16 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 14:22:16 wazuh-agentd: ERROR: (1208): Unable to connect to enrollment service at '[192.168.56.10]:1515'
+2026/12/12 14:22:26 wazuh-agentd: WARNING: (4101): Waiting for server reply (not started). Tried: '192.168.56.10'. Ensure that the manager version is 'v4.14.11' or higher.
+2026/12/12 14:22:26 wazuh-agentd: WARNING: Unable to connect to any server.
+2026/12/12 14:22:26 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 14:22:36 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 14:22:46 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+waktu_selesai: 2026-12-13T08:56:57+08:00

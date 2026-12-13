@@ -1,0 +1,25 @@
+waktu_mulai: 2026-12-13T08:57:44+08:00
+--- ossec.log agen, 12 Des 14:22:46-14:24:00 ---
+2026/12/12 14:22:46 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 14:22:46 wazuh-agentd: ERROR: (1216): Unable to connect to '[192.168.56.10]:1514/tcp': 'Transport endpoint is not connected'.
+2026/12/12 14:22:56 wazuh-agentd: INFO: Trying to connect to server ([192.168.56.10]:1514/tcp).
+2026/12/12 14:22:56 wazuh-agentd: INFO: (4102): Connected to the server ([192.168.56.10]:1514/tcp).
+2026/12/12 14:23:00 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu22-04.yml'
+2026/12/12 14:23:00 sca: INFO: Security Configuration Assessment scan finished. Duration: 19837 seconds.
+2026/12/12 14:23:01 rootcheck: INFO: Starting rootcheck scan.
+2026/12/12 14:23:01 wazuh-syscheckd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/12 14:23:01 wazuh-modulesd: INFO: Agent is now online. Process unlocked, continuing...
+2026/12/12 14:23:09 wazuh-syscheckd: INFO: (6009): File integrity monitoring scan ended.
+2026/12/12 14:23:09 wazuh-syscheckd: INFO: FIM sync module started.
+2026/12/12 14:23:28 rootcheck: INFO: Ending rootcheck scan.
+--- jumlah baris 'audit.log' di seluruh ossec.log ---
+2
+--- localfile audit di ossec.conf agen (hash tidak berubah) ---
+203-  </localfile>
+204-
+205-  <localfile>
+206:    <log_format>audit</log_format>
+207:    <location>/var/log/audit/audit.log</location>
+208-  </localfile>
+209-</ossec_config>
+waktu_selesai: 2026-12-13T08:57:44+08:00
