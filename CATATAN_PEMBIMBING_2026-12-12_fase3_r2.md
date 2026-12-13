@@ -215,6 +215,15 @@ Fitur yang **tidak tersedia**: isi perintah (`a2` heksadesimal tidak menjadi fie
 
 **Rekomendasi Pembimbing: field bawaan dulu.** Alasan: (a) tidak perlu mengubah decoder → risiko lebih kecil dan lebih mudah dipertahankan; (b) field tersedia sudah terverifikasi lewat logtest; (c) decoder kustom hanya mengekspos `a2` sebagai **hex**, bukan teks — Wazuh tidak melakukan konversi hex→ASCII di decoder, sehingga rule tetap harus mencocokkan pola hex, yang berisiko **overfitting** ke perintah ART tertentu. Konsekuensi yang harus diterima: kombinasi fitur bawaan mungkin **tidak** memisahkan 49 proses harness dari payload ART; bila design-set menunjukkan itu, hasil negatif tersebut **sah** dan menjadi dasar pra-registrasi untuk E0b-2 (decoder kustom) — bukan alasan menulis decoder sekarang.
 
+### 7.1 E0b-1 (13 Des) — rancangan diterima, belum menjadi hasil
+
+Commit `ead9288` memuat `skrip/kandidat_e0b_local_rules.xml` (sha256 `97f5ad18…c560`) dan `bukti/desain_e0b_20261213.txt` (`7fc63a41…f8e6`). Supervisor menerimanya **sebagai rancangan**.
+
+- Angka **“10/10 deteksi 100311”** = **kecocokan design-set** (ambang `frequency=8`/`timeframe=20` dikalibrasi pada r2 yang sama), **bukan recall, bukan hasil**. Jangan menulis “deteksi 100%” atau “terbukti”.
+- Margin tipis: latar belakang maksimum **6 kejadian / 20 dtk** vs ambang **8** (75%) — **risiko FP**; diukur per subkelas di H1.
+- Rule **belum dipasang** di manager; Langkah B menunggu pemeriksaan Supervisor (`CATATAN_PEMBIMBING_2026-12-13_langkahB_paket.md`).
+- Rincian: `CATATAN_PEMBIMBING_2026-12-13_e0b1_rancangan.md`.
+
 ---
 
 ## 8. Perintah baca-saja butir 4 — TERLAKSANA 13 Des (`a737ad4`)
