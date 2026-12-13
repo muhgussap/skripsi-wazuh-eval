@@ -80,7 +80,9 @@ Penjelasan kausal "alert dipromosikan ke rule anak berlevel lebih tinggi" adalah
 
 Isi sidecar: `97f5ad18…c560  e0b1_local_rules.xml` → `sha256sum -c` **OK**. Commit: `7b35c9a`.
 
-**Caveat integritas (wajib dibaca):** `git` menyimpan XML ini sebagai blob **LF** (`git cat-file -p HEAD:rules/e0b1_local_rules.xml` → sha256 `6509a066740988d4804b2f898ee7a364d441a97aab0f7c8ba0fcde34578805e0`), sedangkan berkas kerja ber-EOL campuran (1 baris CRLF + 22 baris LF; peringatan `w/mixed` dari `git add`). Hal yang sama sudah berlaku pada `skrip/kandidat_e0b_local_rules.xml` (blob `6509a066…`). Artinya: **hash `97f5ad…c560` sah untuk berkas kerja/arsip, bukan untuk blob git**; `git checkout` berikutnya dapat menulis ulang EOL dan mengubah hash kerja. Bila keutuhan byte di git diperlukan, usulkan `.gitattributes` berisi `rules/*.xml -text` dan `skrip/kandidat_e0b_local_rules.xml -text` — **belum diterapkan**, keputusan Supervisor. Jangan pakai `--renormalize`.
+**Caveat integritas — SELESAI 13 Des 2026 (`b5ceb38`).** Sebelumnya `git` menyimpan XML ini sebagai blob **LF** (`6509a066…05e0`) sementara berkas kerja ber-EOL campuran, sehingga `git checkout` berpotensi mengubah hash kerja. Supervisor menyetujui proteksi: `.gitattributes` di root kini memuat `rules/*.xml -text` dan `skrip/kandidat_e0b_local_rules.xml -text` (baris lama `skrip/art_manifest_fase3.txt -text` dipertahankan). Berkas di-`git add` ulang **tanpa** `--renormalize`, dan hasilnya diverifikasi: `git cat-file -p HEAD:rules/e0b1_local_rules.xml` maupun `HEAD:skrip/kandidat_e0b_local_rules.xml` ber-sha256 **`97f5ad18…c560`**, `cmp` identik dengan berkas kerja.
+
+**Checkpoint E — DITUTUP 13 Des 2026.** Modul E0b-1 beku dan byte-identik baik di berkas kerja **maupun** di dalam git: `rules/e0b1_local_rules.xml` = `97f5ad18…c560` (1217 byte) + sidecar `fc93df7b…fbd5`; sumber `skrip/kandidat_e0b_local_rules.xml` tidak diubah (`97f5ad18…c560`). Commit: `7b35c9a` (pembekuan), `b5ceb38` (proteksi EOL).
 
 ---
 
