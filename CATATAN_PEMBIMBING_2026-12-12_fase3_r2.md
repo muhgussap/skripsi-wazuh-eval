@@ -75,14 +75,28 @@ Selisih +15 pada **kedua** kolom; `execve_kerja` tetap 490. Penjelasan: `[FASE-S
 
 `alerts.json` (120 baris) memuat 5 alert level >= 5: 4× `80711` (03:18:56) dan 1× `40704` (04:12:29). Semuanya **di luar** jendela fase 14:24:40–15:05:05. Jendela fase tetap 0 level >= 5.
 
+### 2.6 Logtest r2 serial 5563 (12 Des, eksplorasi) — TERKUNCI (eksplorasi)
+
+Bukti: `bukti/wazuh_logtest_r2_20261212.txt` (sha256 `59641e3d…3f92`), masukan `bukti/logtest_input_r2_5563_20261212.txt` (sha256 `58c7e269…2161`), commit `e93c9d9`.
+
+- Masukan = 6 record (SYSCALL, EXECVE, CWD, 2× PATH, PROCTITLE) serial `5563`, disalin dari `audit.log` baris 1896–1901 pada `audit_backup_fase3_20261212_r2.tar.gz` (`f0f1f3d6…`).
+- Keenam baris dikenali decoder `auditd`; **semuanya** berhenti di rule **80700 level 0** ("Audit: Messages grouped.") pada ruleset default `v4.14.11-rc2`; `local_rules.xml` **TIDAK ADA**.
+- Decoder **tidak** mengekstrak isi perintah: EXECVE hanya menghasilkan `audit.execve.a0`, `a1`, `argc` (a2 heksadesimal tidak menjadi field); PROCTITLE hanya `audit.id`/`audit.type`. Field berguna ada di SYSCALL: `audit.key=exec_detection`, `audit.exe`, `audit.command`, `audit.auid`, `audit.syscall`.
+- **Batas klaim:** ini eksplorasi satu serial, satu baris per log. **Bukan** bukti jalur agen→manager pada r2, dan **bukan** bukti bahwa rule default tidak punya rule untuk key lain. Status: **TERKUNCI (eksplorasi)**; rantai r2 tetap **PENDING**.
+- Berkas ini sekaligus memuat `sha256sum /var/ossec/ruleset/rules/*.xml` (daftar hash ruleset default 12 Des). Itu **post-hoc**, bukan gate pra-ronde.
+
+### 2.7 Koreksi kesalahan Pembimbing
+
+Baris uji yang saya usulkan di balasan sebelumnya **diketik ulang dan salah**: `a2` diawali `73682D63` (= `sh-c`) dan seharusnya `7368202D63` (= `sh -c`). Peneliti menyalin ulang dari `audit.log` sehingga masukan yang diuji benar. Ini kesalahan redaksi saya; angka dan kesimpulan tidak berubah.
+
 ---
 
 ## 3. Status empat syarat Opsi A (usulan Reviewer)
 
 | # | Syarat | Status 12 Des |
 |---|---|---|
-| i | `wazuh-logtest` pada baris EXECVE **r2** | **BELUM** — tindakan berikutnya |
-| ii | hash ruleset default + `ossec.conf` dibekukan & dibandingkan | **BELUM** — dapat digabung di sesi yang sama |
+| i | `wazuh-logtest` pada baris EXECVE **r2** | **TERLAKSANA 12 Des** sebagai eksplorasi (`e93c9d9`): 6 baris → `auditd` → 80700 level 0. Bukan jalur agen→manager; rantai r2 tetap **PENDING** |
+| ii | hash ruleset default + `ossec.conf` dibekukan & dibandingkan | **SEBAGIAN**: daftar hash ruleset tercatat 12 Des (di berkas logtest), tetapi **post-hoc** dan belum dibandingkan dengan nilai beku |
 | iii | penjelasan 60 vs 49 | **TERKUNCI** (bagian 2.2) |
 | iv | verifikasi isi tar + `sha256sum -c` | **TERKUNCI** (bagian 2.4) |
 
@@ -90,15 +104,19 @@ Konsekuensi: **K-02 tetap `OPEN`**. Belum ada dasar untuk `CLOSED` maupun `DUGAA
 
 ---
 
-## 4. Usulan teks LEDGER (BELUM ditulis; menunggu keputusan Peneliti)
+## 4. Usulan teks LEDGER (BELUM ditulis; untuk Supervisor & Peneliti)
 
-Opsi 1 (minimal, tanpa ID baru):
+### 4.1 K-02 — usulan: tetap `OPEN`
 
-> **Status:** `OPEN`. **Bukti:** `bukti/fase3_20261212_r2/**`; `catatan/review_2026-12-12_fase3_r2.md`; `CATATAN_PEMBIMBING_2026-12-12_fase3_r2.md`. **Catatan 12 Des:** Opsi A terlaksana (Fase 3, default, 490 EXECVE kerja; 0 alert level >= 5; 0/10 strict-mitre; CI Wilson 95% 0–27,8%). Verifikasi **PENDING**: `wazuh-logtest` baris r2 dan hash ruleset beku. Opsi B (H0 vs H1) belum dijalankan.
+> **Status:** `OPEN`. **Bukti:** `bukti/fase3_20261212_r2/**`; `bukti/wazuh_logtest_r2_20261212.txt`; `bukti/logtest_input_r2_5563_20261212.txt`; `catatan/review_2026-12-12_fase3_r2.md`; `CATATAN_PEMBIMBING_2026-12-12_fase3_r2.md`. **Catatan 12 Des:** Opsi A terlaksana (Fase 3, ruleset default, 490 EXECVE kerja; 0 alert level >= 5; 0/10 strict-mitre; CI Wilson 95% 0–27,8%). Verifikasi: logtest serial 5563 → decoder `auditd` → rule 80700 level 0 (eksplorasi, bukan jalur agen→manager); 60 vs 49 terjelaskan; tar + hash terverifikasi. **Belum:** Opsi B (H0 vs H1), bukti jalur baca `audit.log` pada r2, dan ruleset hash pra-ronde yang dibandingkan. Rantai r2 tetap **PENDING**.
 
-Opsi 2 (pecah, bila Peneliti setuju): **K-02a** (Opsi A) calon `CLOSED` setelah dua syarat di atas; **K-02b** (Opsi B) tetap `OPEN`.
+Catatan: pecah menjadi **K-02a** (Opsi A) dan **K-02b** (Opsi B) hanya bila Peneliti setuju; jangan menaikkan seluruh K-02 ke `DUGAAN-KUAT`.
 
-Saya **belum** mengubah `LEDGER.md` pada 12 Des.
+### 4.2 K-11b — usulan: tetap `OPEN` (tambahan 12 Des)
+
+> **Tambahan 12 Des 2026:** 03:18:56 empat `ANOM_ABEND` (rule 80711 level 10) termasuk `systemd-journald`, disertai `CONFIG_CHANGE op=set audit_enabled=0 old=1` (rule 80705 level 3). Setelah itu record `AVC` **masih muncul** 04:12–05:02 (`location=/var/log/audit/audit.log`). Maka `enabled 0` saja **tidak** menjelaskan keheningan total; perilaku berbeda dari 26 Nov (satu AVC 16:20:31 lalu nol record sampai 23:33). **Penyebab dan kronologi tetap tidak diketahui**; dilarang menulis "penyebabnya `enabled 0`" sampai K-11 `CLOSED`. Status: `OPEN`.
+
+Saya **belum** mengubah `LEDGER.md` pada 13 Des.
 
 ---
 
@@ -115,8 +133,19 @@ Saya **belum** mengubah `LEDGER.md` pada 12 Des.
 
 ---
 
-## 6. Satu tindakan berikutnya
+## 6. Fakta sesi 12 Des 2026 (metode, bukan bukti)
 
-Jalankan **satu sesi verifikasi di manager** (read-only): `wazuh-logtest` pada satu baris `EXECVE` r2 + bekukan hash ruleset default. Perintah siap tempel ada di balasan Peneliti; simpan keluarannya sebagai `bukti/wazuh_logtest_r2_20261212.txt`.
+1. `wazuh-manager` macet saat boot (RAID6); dilakukan **Power Off paksa** lalu boot normal; setelah itu agen 001 `Active`.
+2. Laptop host restart otomatis (Windows Update); repo utuh (sebelum perubahan catatan ini, `git status` bersih).
+3. Target VM tersendat sekitar **9 menit** pada 08:52; `auditctl -s` tetap `enabled 1`.
+4. Password SSH/sudo salah beberapa kali karena keyboard: ke target (11 Des) dan ke manager (12 Des, sekali).
 
-Setelah itu: putuskan teks LEDGER (bagian 4), lalu lanjut ke desain E0b pada design-set r2 (bukan hold-out).
+Butir 1–4 adalah konteks metode. **Tidak** mengubah status data r2 dan **tidak** dipakai sebagai bukti.
+
+---
+
+## 7. Satu pertanyaan untuk Peneliti
+
+**Apakah r2 (design-set) mulai dipakai merancang rule E0b sekarang, atau menunggu keputusan K-02?**
+
+**Rekomendasi Pembimbing: tunggu keputusan K-02.** Alasan: (a) K-02 masih `OPEN` dan Supervisor belum membaca; (b) r2 masih berstatus *calon* design-set — jalur “agent membaca `audit.log` pada 14:24–15:05” belum terbukti, sehingga FN 0/10 belum boleh dijadikan dasar tunggal; (c) menunggu tidak menghilangkan apa pun: r2 tetap tidak boleh menjadi H0, dan H0/H1 tetap ronde baru. Bila Peneliti ingin maju sebelum keputusan, batasi pada **daftar fitur E0b di atas kertas** (dari field SYSCALL yang terlihat: `audit.key`, `audit.exe`, `audit.command`, `audit.auid`, `audit.syscall`) — **tanpa** menulis rule, tanpa logtest baru, tanpa ronde.
