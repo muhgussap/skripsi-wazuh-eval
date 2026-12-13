@@ -8,12 +8,12 @@
 
 ## 0. Verdict
 
-1. Data r2 **sah sebagai pengukuran jumlah alert**: 490 EXECVE kerja, 0 alert level >= 5 di jendela fase, 0 TP strict-mitre T1059.004, 0 alert tak teratribusi. Status: **TERKUNCI (pengukuran)**.
-2. **K-02a (Opsi A) dinaikkan ke `CLOSED` (SELESAI/TERKUNCI, lingkup pengukuran) atas keputusan Peneliti 13 Des**, setelah tiga bukti pemantauan agen (`a737ad4`) menunjukkan rantai operasional r2: `localfile` audit terpasang, `wazuh-logcollector` memantau `/var/log/audit/audit.log` sejak 12 Des 08:52:22 tanpa restart sampai 13 Des 06:45:43, dan 21 alert PAM agen 001 mengalir 14:24:41–15:05:13. **K-02b (Opsi B) tetap `OPEN`.**
+1. Data r2 **sah sebagai pengukuran jumlah alert**: 490 EXECVE kerja, 0 alert level >= 5 di jendela fase, 0 TP strict-mitre T1059.004, **0 alert level >= 5 tak teratribusi** (21 alert level 3: 20 di jendela + 1 di buffer +8 dtk). Status: **TERKUNCI (pengukuran)**.
+2. **K-02a (Opsi A) dinaikkan ke `CLOSED` (SELESAI/TERKUNCI, lingkup pengukuran) atas keputusan Peneliti 13 Des**, setelah tiga bukti pemantauan agen (`a737ad4`) menunjukkan **prasyarat** rantai operasional r2: `localfile` audit terpasang, `wazuh-logcollector` memantau `/var/log/audit/audit.log` sejak 12 Des 08:52:22 tanpa restart sampai 13 Des 06:45:43, dan 21 alert PAM agen 001 mengalir 14:24:41–15:05:13. **K-02b (Opsi B) tetap `OPEN`.**
 3. Angka **60 vs 49 = `DUGAAN-KUAT`** (bagian 2.2/2.2b): angka cocok, tetapi sebab tiap proses tambahan belum dikunci; menunggu Reviewer.
 4. Isi ketiga tar **sudah diperiksa di host**: hash cocok, tidak ada materi kunci. Ini menutup syarat tar/hash.
 5. Baris 26 Nov **tetap** `TERCEMAR-TELEMETRI`; r2 adalah **baris baru**, bukan replikasi dan bukan hold-out.
-6. **Batas klaim K-02a:** tiga berkas `ossec_log_agent_*` mengonfirmasi **rantai operasional** (konfigurasi + proses pemantauan + kanal alert hidup), **bukan** bukti pengiriman per-baris dari `audit.log` ke manager, karena `archives.json`/`logall_json` nonaktif dan `ossec.log` tidak mencatat setiap baris yang dibaca. Hash ruleset tercatat **post-hoc** (di berkas logtest), bukan gate pra-ronde. **Catatan tata kelola:** Reviewer belum meninjau `a737ad4`; penutupan K-02a adalah keputusan Peneliti, dan usul penutupan formal Reviewer menyusul. Bila Reviewer menolak, status dibuka kembali.
+6. **Batas klaim K-02a:** tiga berkas `ossec_log_agent_*` mengonfirmasi **prasyarat rantai operasional** (konfigurasi + proses pemantauan + kanal alert hidup), **bukan** bukti pengiriman per-baris dari `audit.log` ke manager, karena `archives.json`/`logall_json` nonaktif dan `ossec.log` tidak mencatat setiap baris yang dibaca. Bukti pendukung: kanal `audit.log`→manager terbukti hidup pada 12 Des **sebelum** restart agen 08:52:20 (4× `80711` level 10 + `80705`/`80730` level 3), **tidak** sesudahnya. Hash ruleset tercatat **post-hoc** (di berkas logtest), bukan gate pra-ronde. **Catatan tata kelola:** Reviewer meninjau 13 Des (`catatan/review_2026-12-13_k02a.md`) dan **mempertahankan `CLOSED`** untuk lingkup pengukuran dengan koreksi redaksi; syarat ii/iii tetap belum penuh. Penutupan tetap keputusan Peneliti.
 
 ---
 
@@ -43,7 +43,7 @@ Dari `audit_backup_fase3_20261212_r2.tar.gz` (5 berkas `audit.log*`):
 | 1–10 | lihat `jendela.tsv` | **49 masing-masing** |
 | total | 1797056680–1797059105 | **490** |
 
-Catatan metode: `SYSCALL` execve dengan `uid=1001` per iterasi = **52**; **3** di antaranya tidak memiliki record `EXECVE` pada jendela yang sama (proses pembungkus `runuser`), sehingga hasil predikat = **49**. Ini konsisten dengan laporan `fase_ringkas.tsv` dan bukan data hilang.
+Catatan metode: `SYSCALL` execve dengan `uid=1001` per iterasi = **52**; **3** di antaranya adalah execve `runuser` yang **gagal** (`success=no exit=-2`, ENOENT; serial 5553–5555, pid 6689/ppid 6688) dan ber-`uid=1001`, sehingga tidak menghasilkan record `EXECVE`; hasil predikat = **49**. Label lama “tanpa `EXECVE`” diganti “execve gagal” 13 Des. Ini konsisten dengan laporan `fase_ringkas.tsv` dan bukan data hilang.
 
 ### 2.1b Komposisi 49 EXECVE iterasi 1 — verifikasi 13 Des
 
@@ -53,7 +53,7 @@ Dihitung ulang dari jendela iterasi 1 (`1797056680–1797056696`, 12 Des 14:24:4
 |---|---|
 | `SYSCALL` execve `uid=1001` | **52** |
 | `EXECVE` yang serialnya juga `SYSCALL` `uid=1001` | **49** |
-| `runuser` tanpa `EXECVE` | **3** (serial 5553–5555) |
+| execve `runuser` gagal (`success=no exit=-2`) | **3** (serial 5553-5555) |
 | launcher `bash` + `pwsh` | **2** (serial 5556–5557; PID 3942 sama — `bash` lalu `exec` `pwsh`) |
 | proses uji/cleanup lainnya | **47** |
 | rincian `comm` 47 | `sh` 12, `hostname` 5, `id` 5, `cut` 4, `ip` 4, `sed` 4, `bash` 2, `whoami` 3, `base64` 2, `rm` 2, `chmod` 1, `mktemp` 1, `ping` 1, `uname` 1 |
@@ -121,7 +121,7 @@ Bukti: `bukti/wazuh_logtest_r2_20261212.txt` (sha256 `59641e3d…3f92`), masukan
 
 Baris uji yang saya usulkan di balasan sebelumnya **diketik ulang dan salah**: `a2` diawali `73682D63` (= `sh-c`) dan seharusnya `7368202D63` (= `sh -c`). Peneliti menyalin ulang dari `audit.log` sehingga masukan yang diuji benar. Ini kesalahan redaksi saya; angka dan kesimpulan tidak berubah.
 
-### 2.8 Tiga bukti pemantauan agen (`a737ad4`) — TERKUNCI (rantai operasional)
+### 2.8 Tiga bukti pemantauan agen (`a737ad4`) — TERKUNCI (prasyarat rantai operasional)
 
 Berkas dan hash (dihitung ulang di host, **cocok** dengan sidecar `.sha256`):
 
@@ -138,7 +138,7 @@ Fakta yang **terukur**:
 3. **Kanal alert hidup:** 21 alert PAM agen 001 pada 14:24:41–15:05:13 = 10× `5501` (10 sesi `runuser`) + 10× `5502` (penutupan sesi yang sama) + 1× `5502` penutupan shell `sudo` operator (15:05:13); semuanya level 3, `location=journald`. **PAM ini berasal dari `journald`, bukan `audit.log`** — karena itu ia membuktikan kanal agen, **bukan** pembacaan `audit.log` per baris. Tujuh PAM lain + 3× `5402` pada 14:24:33 berada **sebelum** fase (setup) dan tidak dihitung.
 4. **Gangguan yang tercatat:** `agentd` gagal konek 14:22:16–14:22:46 (manager restart); pulih 14:22:56, yaitu **sebelum** fase mulai 14:24:40. Tidak ada ERROR/WARN baca `audit.log` pada jendela fase.
 
-**Batas klaim (wajib dikutip di Bab IV):** ini konfirmasi **rantai operasional**, **bukan** bukti pengiriman per-baris. `archives.json`/`logall_json` nonaktif (Canon §3), sehingga tidak ada salinan event mentah di manager untuk mencocokkan setiap baris `audit.log`; `ossec.log` juga tidak mencatat tiap baris yang dibaca. Yang terbukti: berkas dipantau terus-menerus, agen aktif, dan alert dari agen mengalir pada jendela r2.
+**Batas klaim (wajib dikutip di Bab IV):** ini konfirmasi **prasyarat rantai operasional**, **bukan** bukti pengiriman per-baris. `archives.json`/`logall_json` nonaktif (Canon §3), sehingga tidak ada salinan event mentah di manager untuk mencocokkan setiap baris `audit.log`; `ossec.log` juga tidak mencatat tiap baris yang dibaca. Yang terbukti: berkas dipantau terus-menerus, agen aktif, dan alert dari agen mengalir pada jendela r2. Yang **tidak** terbukti: satu pun baris `audit.log` dibaca dan dikirim selama r2. Bukti pendukung (bukan per-baris): `audit.log`→manager hidup 03:18–05:02 pada 12 Des (`80711`/`80705`/`80730`), **sebelum** restart agen 08:52:20; sesudahnya nol.
 
 ---
 
@@ -150,9 +150,9 @@ Fakta yang **terukur**:
 | ii | hash ruleset default + `ossec.conf` dibekukan & dibandingkan | **SEBAGIAN**: daftar 168 hash ruleset tercatat 12 Des (di berkas logtest), tetapi **post-hoc**, bukan gate pra-ronde |
 | iii | penjelasan 60 vs 49 | **DUGAAN-KUAT** (bagian 2.2/2.2b; 11 proses terdaftar); sebab pasti menunggu Reviewer |
 | iv | verifikasi isi tar + `sha256sum -c` | **TERKUNCI** (bagian 2.4) |
-| v | bukti agen memantau `audit.log` pada r2 | **TERKUNCI (rantai operasional)** — `a737ad4`; lihat bagian 2.8. Bukan bukti per-baris |
+| v | bukti agen memantau `audit.log` pada r2 | **TERKUNCI (prasyarat rantai operasional)** — `a737ad4`; lihat bagian 2.8. Bukan bukti per-baris |
 
-Konsekuensi: **K-02a = `CLOSED`** atas keputusan Peneliti 13 Des (lingkup pengukuran Opsi A; batas klaim bagian 2.8 dan 0.6). **K-02b tetap `OPEN`**; Opsi B belum dijalankan. Penutupan ini **belum** ditinjau Reviewer (`a737ad4`); usul penutupan formal menyusul. **Deviasi tata kelola yang harus dicatat:** syarat ii (hash ruleset) baru **post-hoc** dan syarat iii (60 vs 49) baru **DUGAAN-KUAT**, jadi penutupan ini **bukan** pernyataan bahwa keempat syarat Reviewer sudah terpenuhi; ini keputusan Peneliti. Bila Reviewer menolak, status dibuka kembali.
+Konsekuensi: **K-02a = `CLOSED`** atas keputusan Peneliti 13 Des (lingkup pengukuran Opsi A; batas klaim bagian 2.8 dan 0.6). **K-02b tetap `OPEN`**; Opsi B belum dijalankan. Reviewer meninjau 13 Des (`catatan/review_2026-12-13_k02a.md`) dan **mempertahankan `CLOSED`** dengan empat koreksi redaksi (prasyarat, kualifikasi tak-teratribusi, erratum “No entries”, catatan self-hash). **Deviasi tata kelola yang harus dicatat:** syarat ii (hash ruleset) baru **post-hoc** dan syarat iii (60 vs 49) baru **DUGAAN-KUAT**, jadi penutupan ini **bukan** pernyataan bahwa keempat syarat Reviewer sudah terpenuhi; ini keputusan Peneliti. Bila ada dokumen yang menulis “pengiriman `audit.log` terbukti” atau “celah ruleset terbukti oleh 0/10”, status **dibuka kembali** (Reviewer §8).
 
 ---
 
@@ -160,7 +160,7 @@ Konsekuensi: **K-02a = `CLOSED`** atas keputusan Peneliti 13 Des (lingkup penguk
 
 ### 4.1 K-02a — `CLOSED`; K-02b — `OPEN`
 
-> **K-02a (Opsi A):** Terlaksana 12 Des (Fase 3, ruleset default, 490 EXECVE kerja; 0 alert level >= 5; 0/10 strict-mitre; CI Wilson 95% 0–27,8%). Rantai operasional terkonfirmasi 13 Des (`a737ad4`): `localfile` audit terpasang; `wazuh-logcollector` memantau `/var/log/audit/audit.log` 08:52:22–06:45:43 tanpa restart; 21 alert PAM agen 001 mengalir. Batas: konfirmasi rantai operasional, **bukan** per-baris (`archives.json` nonaktif); hash ruleset post-hoc. Logtest serial 5563 → `auditd` → 80700 level 0 (eksplorasi). 60 vs 49 = `DUGAAN-KUAT` (11 proses terdaftar). Ditutup atas keputusan Peneliti; Reviewer belum meninjau `a737ad4`.
+> **K-02a (Opsi A):** Terlaksana 12 Des (Fase 3, ruleset default, 490 EXECVE kerja; 0 alert level >= 5; 0/10 strict-mitre; CI Wilson 95% 0–27,8%). Prasyarat rantai operasional terkonfirmasi 13 Des (`a737ad4`): `localfile` audit terpasang; `wazuh-logcollector` memantau `/var/log/audit/audit.log` 08:52:22–06:45:43 tanpa restart; 21 alert PAM agen 001 mengalir (20 di jendela + 1 buffer). Batas: **prasyarat** rantai operasional, **bukan** per-baris (`archives.json` nonaktif); hash ruleset post-hoc. Logtest serial 5563 → `auditd` → 80700 level 0 (eksplorasi). 60 vs 49 = `DUGAAN-KUAT` (11 proses terdaftar). Ditutup atas keputusan Peneliti; Reviewer meninjau 13 Des dan mempertahankan `CLOSED` dengan koreksi redaksi.
 > **K-02b (Opsi B):** belum dijalankan; butuh rule hasil E0b dan ronde H0/H1 baru. r2 bukan H0.
 
 ### 4.2 K-11b — `OPEN` (tambahan 12 Des, sudah dikoreksi)
