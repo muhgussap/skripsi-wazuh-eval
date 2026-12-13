@@ -93,9 +93,10 @@ INSHA="/tmp/e0b1_16syscall.sha256"
 LIVE="/var/ossec/etc/rules/local_rules.xml"
 DIS="/var/ossec/etc/rules/local_rules.xml.disabled"
 BAK="/home/wazuhadmin/k01/local_rules.xml.e0b1_${TS}"
+INSTALLED=0
 
 restore() {
-  if [ -e "$LIVE" ]; then
+  if [ "$INSTALLED" -eq 1 ] && [ -e "$LIVE" ]; then
     sudo mkdir -p /home/wazuhadmin/k01
     sudo mv "$LIVE" "$BAK"
     echo "=== RECOVERY: dipindahkan ke $BAK ==="
@@ -125,6 +126,7 @@ sudo /var/ossec/bin/wazuh-analysisd -t || { echo "BATAL: analysisd -t baseline g
 
 # 1) Pasang (tanpa menyentuh .disabled)
 sudo install -o root -g wazuh -m 0640 "$KAND" "$LIVE" || { echo "BATAL: install gagal"; exit 1; }
+INSTALLED=1
 test "$(sudo sha256sum "$LIVE" | awk '{print $1}')" = "97f5ad185c7a8cb1d657e3ea1744859df042865378ed7845c4c6b2f69349c560"
 test "$(sudo sha256sum "$DIS" | awk '{print $1}')" = "6f775df46cbfd1adc63f1cc1e57f5e5fdadf1e7d5fb274b86f977995b82230db"
 
