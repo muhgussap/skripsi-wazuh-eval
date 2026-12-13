@@ -52,10 +52,10 @@ Sumber angka: `bukti/desain_e0b_20261213.txt` baris 11, yang sudah menulis “**
 ## 4. Batas status
 
 1. **Rancangan diterima**, bukan rule aktif. `local_rules.xml` di manager **belum** dipasang.
-2. **Belum ada `wazuh-logtest`** untuk rule ini; logtest hanya berjalan di manager (VM).
+2. **`wazuh-logtest` sudah dijalankan 13 Des 2026** (lihat `CATATAN_PEMBIMBING_2026-12-13_langkahB_hasil.md`): 100310 cocok **16/16** baris, 100311 menyala **2×**; hasilnya **uji unit rule**, bukan kinerja.
 3. **Belum ada ronde H1.** r2 adalah **design-set** (observasional + kandidat), **bukan H0**; H0 harus diukur ulang dengan skrip/kadens identik.
 4. **Angka 490 EXECVE / 0 alert level ≥ 5** pada r2 tetap milik K-02a; rancangan E0b tidak mengubahnya.
-5. Langkah B (pemasangan di manager) **belum diizinkan**; paket perintah menunggu pemeriksaan Supervisor (`CATATAN_PEMBIMBING_2026-12-13_langkahB_paket.md`).
+5. Langkah B **sudah dilaksanakan** 13 Des 2026 (`846243c`) dan **sudah dipulihkan**; rule **tidak** terpasang, manager kembali ke default. Ringkasan: `CATATAN_PEMBIMBING_2026-12-13_langkahB_hasil.md`.
 
 ---
 
@@ -71,7 +71,7 @@ Sumber angka: `bukti/desain_e0b_20261213.txt` baris 11, yang sudah menulis “**
 
 ## 6. Risiko terbuka (untuk dijawab di H1/logtest)
 
-1. **Logtest dan rule frekuensi:** perilaku `frequency` di `wazuh-logtest` belum dipastikan; bila 100311 tidak menyala di logtest, catat “tidak dapat diuji di logtest”, jangan mengubah ambang agar cocok.
+1. **~~Logtest dan rule frekuensi~~ — TERJAWAB 13 Des (`846243c`):** `frequency` **dimodelkan** di `wazuh-logtest`; 100311 menyala 2× (serial 5577, 5604) pada 16 baris berurutan dengan `frequency=8`, tanpa mengubah ambang. Dugaan awal saya bahwa state frekuensi tidak dimodelkan **salah** dan dikoreksi di `CATATAN_PEMBIMBING_2026-12-13_langkahB_hasil.md` §4. **Masih terbuka:** `ignore=60` tidak menahan tembakan kedua (jarak 2,06 dtk) → K-12/RF-01.
 2. **Field bawaan mungkin tidak memisahkan harness dari ART:** 100310 akan mengenai semua shell `exec_detection` pengguna, termasuk 49 proses harness/iterasi. Itu **diterima sebagai desain**; besarnya alert volume harus diukur.
 3. **`ignore=60`** dapat menelan burst kedua dalam satu menit; perlu diuji dengan B_near_miss dan iterasi berjeda.
 4. **Level 3 pada 100310** menambah alert level 3; pastikan tidak mengubah ambang `level ≥ 5` untuk evaluasi T1059.004 (100311 level 8 yang dinilai).

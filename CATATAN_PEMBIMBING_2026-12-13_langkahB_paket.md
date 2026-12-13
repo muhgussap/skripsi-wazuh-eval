@@ -1,7 +1,9 @@
 # CATATAN_PEMBIMBING_2026-12-13_langkahB_paket.md
 
 **Tanggal:** 13 Desember 2026
-**Status:** **DIIZINKAN (TANPA RESTART)** — izin tertulis Supervisor via Peneliti, 13 Des 2026, dengan tiga revisi wajib yang sudah diterapkan di dokumen ini.
+**Status:** **TERLAKSANA 13 Des 2026, 14:42–14:45+08:00** (commit bukti `846243c`) — **TANPA RESTART**. Hasil, verifikasi hash, dan dua deviasi: `CATATAN_PEMBIMBING_2026-12-13_langkahB_hasil.md`.
+**Riwayat izin:** izin tertulis Supervisor via Peneliti, 13 Des 2026, dengan tiga revisi wajib yang sudah diterapkan sebelum eksekusi.
+**Cacat yang terbukti saat eksekusi (deviasi D-01):** guard `[ -e "$LIVE" ]` di `restore()` berjalan tanpa `sudo` sehingga `mv` otomatis terlewat; pemulihan dilakukan manual `14:45:22` dengan hasil akhir benar. Perbaikan v2 (`sudo test -e`) tercatat di dokumen hasil §5 — **blok di bawah adalah versi yang dieksekusi (v1), sengaja tidak ditimpa**.
 **Objek:** pemasangan `skrip/kandidat_e0b_local_rules.xml` (E0b-1) ke manager sebagai `local_rules.xml`, **hanya untuk `wazuh-analysisd -t` dan `wazuh-logtest`**; daemon manager **tidak** direstart dan **tidak** memuat aturan uji.
 **Prinsip:** tanpa restart; tanpa menghapus; `local_rules.xml.disabled` tidak disentuh; setiap langkah dicatat sebagai **deviasi bertanggal**; pemulihan selalu dijalankan.
 
