@@ -1,2 +1,4 @@
 # Manifest perintah shell: wajib LF apa adanya (CR memecah argumen pwsh -Command).
 skrip/art_manifest_fase3.txt -text
+rules/*.xml -text
+skrip/kandidat_e0b_local_rules.xml -text
