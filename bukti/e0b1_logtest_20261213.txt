@@ -1,0 +1,634 @@
+Starting wazuh-logtest v4.14.11
+Type one log per line
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056680.372:5556): arch=c000003e syscall=59 success=yes exit=0 a0=7ffd3178f170 a1=7ffd3178f788 a2=7ffd3178f7a8 a3=5614bed793d0 items=2 ppid=6688 pid=6689 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="bash" exe="/usr/bin/bash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'bash'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/bash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5556'
+	audit.key: 'exec_detection'
+	audit.pid: '6689'
+	audit.ppid: '6688'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/bash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056680.380:5557): arch=c000003e syscall=59 success=yes exit=0 a0=560d6d394e50 a1=560d6d396530 a2=560d6d395730 a3=8 items=2 ppid=6688 pid=6689 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="pwsh" exe="/opt/microsoft/powershell/7/pwsh" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'pwsh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/opt/microsoft/powershell/7/pwsh'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5557'
+	audit.key: 'exec_detection'
+	audit.pid: '6689'
+	audit.ppid: '6688'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/opt/microsoft/powershell/7/pwsh, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '2'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056684.932:5563): arch=c000003e syscall=59 success=yes exit=0 a0=7f75727a1a30 a1=562736812bb0 a2=562736812be0 a3=8 items=2 ppid=6689 pid=6713 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5563'
+	audit.key: 'exec_detection'
+	audit.pid: '6713'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '3'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056684.932:5564): arch=c000003e syscall=59 success=yes exit=0 a0=56146e3eda38 a1=56146e3ed970 a2=56146e3ed990 a3=8 items=2 ppid=6713 pid=6715 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5564'
+	audit.key: 'exec_detection'
+	audit.pid: '6715'
+	audit.ppid: '6713'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '4'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056684.936:5565): arch=c000003e syscall=59 success=yes exit=0 a0=56146e3eda28 a1=56146e3ed960 a2=56146e3ed980 a3=8 items=2 ppid=6713 pid=6716 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5565'
+	audit.key: 'exec_detection'
+	audit.pid: '6716'
+	audit.ppid: '6713'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '5'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056684.968:5567): arch=c000003e syscall=59 success=yes exit=0 a0=56146e3ed9c0 a1=56146e3ed8e8 a2=56146e3ed918 a3=8 items=2 ppid=6713 pid=6718 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5567'
+	audit.key: 'exec_detection'
+	audit.pid: '6718'
+	audit.ppid: '6713'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '6'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056691.560:5575): arch=c000003e syscall=59 success=yes exit=0 a0=7f757279c180 a1=5627367bcee0 a2=56273681c9a0 a3=8 items=2 ppid=6689 pid=6728 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5575'
+	audit.key: 'exec_detection'
+	audit.pid: '6728'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '7'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056691.572:5577): arch=c000003e syscall=59 success=yes exit=0 a0=55b033c918f8 a1=55b033c91838 a2=55b033c91850 a3=8 items=2 ppid=6728 pid=6730 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="bash" exe="/usr/bin/bash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'bash'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/bash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5577'
+	audit.key: 'exec_detection'
+	audit.pid: '6730'
+	audit.ppid: '6728'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100311'
+	level: '8'
+	description: 'MITRE T1059.004: Burst eksekusi subshell berantai terdeteksi pada sesi auid=1001.'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '1'
+	frequency: '8'
+	mail: 'False'
+	mitre.id: '['T1059.004']'
+	mitre.tactic: '['Execution']'
+	mitre.technique: '['Unix Shell']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056691.860:5582): arch=c000003e syscall=59 success=yes exit=0 a0=7f757279c180 a1=5627366f23a0 a2=562736893670 a3=8 items=2 ppid=6689 pid=6735 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5582'
+	audit.key: 'exec_detection'
+	audit.pid: '6735'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '8'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056691.876:5585): arch=c000003e syscall=59 success=yes exit=0 a0=562d1feb9e68 a1=562d1feb9e90 a2=562d1feb9ea0 a3=a items=2 ppid=6735 pid=6742 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="bash" exe="/usr/bin/bash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'bash'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/bash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5585'
+	audit.key: 'exec_detection'
+	audit.pid: '6742'
+	audit.ppid: '6735'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/bash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '9'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056692.160:5591): arch=c000003e syscall=59 success=yes exit=0 a0=7f757279c180 a1=562736756c80 a2=56273671bc50 a3=8 items=2 ppid=6689 pid=6747 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5591'
+	audit.key: 'exec_detection'
+	audit.pid: '6747'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '10'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056692.160:5592): arch=c000003e syscall=59 success=yes exit=0 a0=562f5688e858 a1=562f640d5720 a2=562f640d5730 a3=8 items=2 ppid=6747 pid=6749 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5592'
+	audit.key: 'exec_detection'
+	audit.pid: '6749'
+	audit.ppid: '6747'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '11'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056692.728:5599): arch=c000003e syscall=59 success=yes exit=0 a0=7f757279c180 a1=562736760350 a2=56273671bc50 a3=8 items=2 ppid=6689 pid=6756 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5599'
+	audit.key: 'exec_detection'
+	audit.pid: '6756'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '12'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056692.924:5601): arch=c000003e syscall=59 success=yes exit=0 a0=7f757279c180 a1=562736756c80 a2=56273681e0c0 a3=8 items=2 ppid=6689 pid=6758 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5601'
+	audit.key: 'exec_detection'
+	audit.pid: '6758'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '13'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056693.140:5603): arch=c000003e syscall=59 success=yes exit=0 a0=7f757279c180 a1=56273674e3a0 a2=56273681e960 a3=8 items=2 ppid=6689 pid=6760 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5603'
+	audit.key: 'exec_detection'
+	audit.pid: '6760'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100310'
+	level: '3'
+	description: 'Auditd: Eksekusi interpreter shell ruang pengguna (/usr/bin/dash, uid=1001, auid=1001).'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '14'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'type=SYSCALL msg=audit(1797056693.632:5604): arch=c000003e syscall=59 success=yes exit=0 a0=7f757279c0a0 a1=56273671bc50 a2=56273681ea10 a3=8 items=2 ppid=6689 pid=6761 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm="sh" exe="/usr/bin/dash" subj=unconfined key="exec_detection"'
+
+**Phase 2: Completed decoding.
+	name: 'auditd'
+	parent: 'auditd'
+	audit.arch: 'c000003e'
+	audit.auid: '1001'
+	audit.command: 'sh'
+	audit.egid: '1001'
+	audit.euid: '1001'
+	audit.exe: '/usr/bin/dash'
+	audit.exit: '0'
+	audit.fsgid: '1001'
+	audit.fsuid: '1001'
+	audit.gid: '1001'
+	audit.id: '5604'
+	audit.key: 'exec_detection'
+	audit.pid: '6761'
+	audit.ppid: '6689'
+	audit.session: '14'
+	audit.sgid: '1001'
+	audit.success: 'yes'
+	audit.suid: '1001'
+	audit.syscall: '59'
+	audit.tty: 'pts1'
+	audit.type: 'SYSCALL'
+	audit.uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '100311'
+	level: '8'
+	description: 'MITRE T1059.004: Burst eksekusi subshell berantai terdeteksi pada sesi auid=1001.'
+	groups: '['audit', 't1059_004']'
+	firedtimes: '2'
+	frequency: '8'
+	mail: 'False'
+	mitre.id: '['T1059.004']'
+	mitre.tactic: '['Execution']'
+	mitre.technique: '['Unix Shell']'
+
