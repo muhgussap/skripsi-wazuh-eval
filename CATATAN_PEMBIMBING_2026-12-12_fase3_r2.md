@@ -45,6 +45,23 @@ Dari `audit_backup_fase3_20261212_r2.tar.gz` (5 berkas `audit.log*`):
 
 Catatan metode: `SYSCALL` execve dengan `uid=1001` per iterasi = **52**; **3** di antaranya tidak memiliki record `EXECVE` pada jendela yang sama (proses pembungkus `runuser`), sehingga hasil predikat = **49**. Ini konsisten dengan laporan `fase_ringkas.tsv` dan bukan data hilang.
 
+### 2.1b Komposisi 49 EXECVE iterasi 1 — verifikasi 13 Des
+
+Dihitung ulang dari jendela iterasi 1 (`1797056680–1797056696`, 12 Des 14:24:40–14:24:56):
+
+| metrik | hasil |
+|---|---|
+| `SYSCALL` execve `uid=1001` | **52** |
+| `EXECVE` yang serialnya juga `SYSCALL` `uid=1001` | **49** |
+| `runuser` tanpa `EXECVE` | **3** (serial 5553–5555) |
+| launcher `bash` + `pwsh` | **2** (serial 5556–5557; PID 3942 sama — `bash` lalu `exec` `pwsh`) |
+| proses uji/cleanup lainnya | **47** |
+| rincian `comm` 47 | `sh` 12, `hostname` 5, `id` 5, `cut` 4, `ip` 4, `sed` 4, `bash` 2, `whoami` 3, `base64` 2, `rm` 2, `chmod` 1, `mktemp` 1, `ping` 1, `uname` 1 |
+
+**Catatan:** pembagian yang disebut “23 discovery + 2 launcher + 24 sub-tes & cleanup” **tidak dapat direproduksi** dari artefak yang dikomit: klasifikasi discovery vs sub-tes membutuhkan pemetaan serial-per-serial ke sumber atomics. Pengelompokan berbasis blok memberi 20 discovery + 27 payload/cleanup; berbasis `comm` memberi 25 discovery-like + 22 lainnya. Karena itu angka 23/24 berstatus `[VERIFIKASI]` sampai ada lampiran serial-level. Yang **TERKUNCI** hanya total 52/49/3 dan 2 launcher.
+
+**Batas 60 vs 49:** komposisi 52/49 ini menjelaskan **49 core per iterasi**, bukan **11 proses tambahan** di jendela uji manifest (60). Selisih 60−49 tetap dijelaskan oleh 11 proses §2.2b; status tetap **DUGAAN-KUAT**.
+
 ### 2.2 60 vs 49 — **DUGAAN-KUAT** (angka cocok; sebab pasti PENDING)
 
 Jendela uji manifest 13 dtk (`1797050347`–`1797050360`) dihitung ulang dengan predikat yang sama:
@@ -118,7 +135,7 @@ Fakta yang **terukur**:
 
 1. **Konfigurasi:** agent `target-server-01` memuat `<log_format>audit</log_format>` + `<location>/var/log/audit/audit.log</location>`. Berkas `_b` menyatakan “hash tidak berubah”, tetapi **nilai hash tidak dicetak** di berkas itu → klaim “tidak berubah” berstatus `[VERIFIKASI]`, bukan angka.
 2. **Pemantauan:** `wazuh-logcollector` mulai 12 Des **08:52:22** dan berikutnya tercatat 13 Des **06:45:43**; hanya dua baris `1950` di seluruh `ossec.log`. Jendela r2 (14:24:40–15:05:05) berada di antara keduanya → **tidak ada restart logcollector** selama r2.
-3. **Kanal alert hidup:** 21 alert PAM agen 001 pada 14:24:41–15:05:13 = 10× `5501` (10 sesi `runuser`) + 10× `5502` (penutupan sesi yang sama) + 1× `5502` penutupan shell `sudo` operator (15:05:13); semuanya level 3, `location=journald`. Tujuh PAM lain + 3× `5402` pada 14:24:33 berada **sebelum** fase (setup) dan tidak dihitung.
+3. **Kanal alert hidup:** 21 alert PAM agen 001 pada 14:24:41–15:05:13 = 10× `5501` (10 sesi `runuser`) + 10× `5502` (penutupan sesi yang sama) + 1× `5502` penutupan shell `sudo` operator (15:05:13); semuanya level 3, `location=journald`. **PAM ini berasal dari `journald`, bukan `audit.log`** — karena itu ia membuktikan kanal agen, **bukan** pembacaan `audit.log` per baris. Tujuh PAM lain + 3× `5402` pada 14:24:33 berada **sebelum** fase (setup) dan tidak dihitung.
 4. **Gangguan yang tercatat:** `agentd` gagal konek 14:22:16–14:22:46 (manager restart); pulih 14:22:56, yaitu **sebelum** fase mulai 14:24:40. Tidak ada ERROR/WARN baca `audit.log` pada jendela fase.
 
 **Batas klaim (wajib dikutip di Bab IV):** ini konfirmasi **rantai operasional**, **bukan** bukti pengiriman per-baris. `archives.json`/`logall_json` nonaktif (Canon §3), sehingga tidak ada salinan event mentah di manager untuk mencocokkan setiap baris `audit.log`; `ossec.log` juga tidak mencatat tiap baris yang dibaca. Yang terbukti: berkas dipantau terus-menerus, agen aktif, dan alert dari agen mengalir pada jendela r2.
