@@ -1,0 +1,18 @@
+=== DOKUMEN RANCANGAN & SIMULASI OFFLINE E0b-1 (T1059.004) ===
+Tanggal: 2026-12-13 | Sumber design-set: bukti/fase3_20261212_r2/audit_backup_fase3_20261212_r2.tar.gz
+
+1. KEPUTUSAN ARSITEKTUR
+   - Menggunakan field SYSCALL bawaan decoder auditd (audit.type, audit.key, audit.success, audit.exe, audit.uid, audit.auid) tanpa mengubah decoder bawaan dan tanpa hardcode pola hex a2.
+   - Struktur dua tingkat (mengikuti pola idiomatik PROJECT_CANON.md §3):
+     * Rule 100310 (level 3, if_sid 80700): eksekusi interpreter shell ruang pengguna (uid != 0, auid != 4294967295, key=exec_detection, success=yes).
+     * Rule 100311 (level 8, frequency=8, timeframe=20, ignore=60, same_field=audit.auid, MITRE T1059.004): deteksi burst subshell berantai.
+
+2. HASIL SIMULASI OFFLINE PADA DESIGN-SET (r2) & NON-SERANGAN
+   - Fase 3 r2 (Iterasi 01..10): tepat 16 kejadian cocok Rule 100310 per iterasi dalam rentang 8.84 - 13.26 detik (prediksi deteksi 100311 = 10/10 iterasi).
+   - Non-serangan di arsip r2 (17 klaster latar belakang/interaktif di luar uji manifest & ronde 1): maksimal 6 kejadian dalam jendela 20 detik (Klaster 05 = 8 kejadian tersebar 73.68 detik).
+   - Workload BENIGN di skrip/ronde_v3.sh:
+     * B_murni (iter 1..5): 5 perintah utilitas tunggal (ls, df, cat, id, whoami) -> <= 5 pemanggilan shell.
+     * B_near_miss (iter 6..10): 2 subshell (sh -c + bash -c) diisolasi NEAR_MISS_JEDA=45 detik -> tidak mencapai ambang frequency=8 dalam 20 detik.
+
+3. LANGKAH VALIDASI BERIKUTNYA
+   - Uji sintaks wazuh-analysisd -t dan simulasi wazuh-logtest pada Manager VM sebelum membekukan local_rules.xml.

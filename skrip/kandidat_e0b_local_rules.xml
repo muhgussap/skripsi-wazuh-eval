@@ -1,0 +1,23 @@
+<!-- Kandidat E0b-1: Deteksi Burst Eksekusi Subshell (MITRE ATT&CK T1059.004) -->
+<!-- Berbasis field SYSCALL bawaan decoder auditd Wazuh v4.14.11 (tanpa custom decoder) -->
+<group name="audit,t1059_004,">
+  <rule id="100310" level="3">
+    <if_sid>80700</if_sid>
+    <field name="audit.type" type="pcre2">^SYSCALL$</field>
+    <field name="audit.key" type="pcre2">^exec_detection$</field>
+    <field name="audit.success" type="pcre2">^yes$</field>
+    <field name="audit.exe" type="pcre2">^(/usr/bin/dash|/usr/bin/bash|/bin/sh|/bin/bash|/opt/microsoft/powershell/7/pwsh)$</field>
+    <field name="audit.uid" negate="yes" type="pcre2">^0$</field>
+    <field name="audit.auid" negate="yes" type="pcre2">^4294967295$</field>
+    <description>Auditd: Eksekusi interpreter shell ruang pengguna ($(audit.exe), uid=$(audit.uid), auid=$(audit.auid)).</description>
+  </rule>
+
+  <rule id="100311" level="8" frequency="8" timeframe="20" ignore="60">
+    <if_matched_sid>100310</if_matched_sid>
+    <same_field>audit.auid</same_field>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+    <description>MITRE T1059.004: Burst eksekusi subshell berantai terdeteksi pada sesi auid=$(audit.auid).</description>
+  </rule>
+</group>
