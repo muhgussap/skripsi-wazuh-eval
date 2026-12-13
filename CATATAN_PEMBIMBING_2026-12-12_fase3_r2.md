@@ -9,8 +9,8 @@
 ## 0. Verdict
 
 1. Data r2 **sah sebagai pengukuran jumlah alert**: 490 EXECVE kerja, 0 alert level >= 5 di jendela fase, 0 TP strict-mitre T1059.004, 0 alert tak teratribusi. Status: **TERKUNCI (pengukuran)**.
-2. **K-02 belum boleh ditutup.** Opsi B (H0 vs H1) belum dijalankan; dua syarat Opsi A juga belum: `wazuh-logtest` pada baris r2 dan hash ruleset default yang dibekukan. Status K-02: **tetap OPEN**.
-3. Angka **60 vs 49 sudah dapat dijelaskan** dari data mentah (bagian 2.2). Ini menutup satu dari empat syarat yang diminta Reviewer.
+2. **K-02 dipecah (keputusan Peneliti, 13 Des) menjadi K-02a (Opsi A) dan K-02b (Opsi B); keduanya tetap `OPEN`.** Opsi B belum dijalankan; Opsi A belum menutup bukti agen membaca `audit.log` pada 14:22–15:05 dan hash ruleset pra-ronde.
+3. Angka **60 vs 49 = `DUGAAN-KUAT`** (bagian 2.2/2.2b): angka cocok, tetapi sebab tiap proses tambahan belum dikunci; menunggu Reviewer. Ini **belum** menutup syarat iii.
 4. Isi ketiga tar **sudah diperiksa di host**: hash cocok, tidak ada materi kunci. Ini menutup syarat tar/hash.
 5. Baris 26 Nov **tetap** `TERCEMAR-TELEMETRI`; r2 adalah **baris baru**, bukan replikasi dan bukan hold-out.
 
@@ -44,7 +44,7 @@ Dari `audit_backup_fase3_20261212_r2.tar.gz` (5 berkas `audit.log*`):
 
 Catatan metode: `SYSCALL` execve dengan `uid=1001` per iterasi = **52**; **3** di antaranya tidak memiliki record `EXECVE` pada jendela yang sama (proses pembungkus `runuser`), sehingga hasil predikat = **49**. Ini konsisten dengan laporan `fase_ringkas.tsv` dan bukan data hilang.
 
-### 2.2 60 vs 49 — TERKUNCI (bukan kontradiksi)
+### 2.2 60 vs 49 — **DUGAAN-KUAT** (angka cocok; sebab pasti PENDING)
 
 Jendela uji manifest 13 dtk (`1797050347`–`1797050360`) dihitung ulang dengan predikat yang sama:
 
@@ -55,7 +55,21 @@ Jendela uji manifest 13 dtk (`1797050347`–`1797050360`) dihitung ulang dengan 
 | `SYSCALL` `uid=1001` | 63 | — |
 | `execve_kerja` (irisan) | **60** | **60** |
 
-Jadi 60 **bukan** ekspektasi per iterasi. Selisih 60 vs 49 = **11 execve `uid=1001` tambahan** di jendela uji di luar ronde; `date`, `timeout`, `sudo`, `head`, `sleep` hanya muncul di jendela itu, tidak di iterasi fase yang dijalankan lewat pembungkus `runuser`. Tiga serial pembungkus tanpa `EXECVE` ada di kedua jendela (63−60 = 3; 52−49 = 3).
+Jadi 60 **bukan** ekspektasi per iterasi. Inti **49** proses yang sama muncul di semua 10 iterasi fase ("core"); jendela uji memuat **49 core + 11 tambahan = 60**. Tiga serial pembungkus tanpa `EXECVE` ada di kedua jendela (63−60 = 3; 52−49 = 3). Status: **DUGAAN-KUAT**, bukan TERKUNCI — sebab tiap proses tambahan belum dikunci; menunggu Reviewer menerima daftar §2.2b.
+
+### 2.2b Daftar 11 proses `uid=1001` tambahan (jendela uji minus core)
+
+| # | comm | exe | jumlah | serial (contoh) |
+|---|---|---|---|---|
+| 1 | `awk` | `/usr/bin/gawk` | 1 | 3505 |
+| 2–5 | `date` | `/usr/bin/date` | 4 | 3507, 3508, 3563, 3564 |
+| 6 | `timeout` | `/usr/bin/timeout` | 1 | 3509 (dari 4 SYSCALL; 3 tanpa `EXECVE`) |
+| 7 | `sleep` | `/usr/bin/sleep` | 1 | 3562 |
+| 8 | `head` | `/usr/bin/head` | 1 | 3566 |
+| 9–10 | `sudo` | `/usr/bin/sudo` | 2 | 3565, 3574 |
+| 11 | `sed` | `/usr/bin/sed` | 1 | 3537 (satu dari 5; 4 lainnya = core) |
+
+Total = **11**. Semua ber-`tty=pts0`, `auid=1001`, dan berasal dari jendela uji di luar ronde; tidak ada di 10 iterasi fase. Daftar ini yang dikirim ke Reviewer untuk mengunci sebab.
 
 ### 2.3 959/1009 vs 944/994 — TERKUNCI (penjelasan Reviewer)
 
@@ -97,26 +111,25 @@ Baris uji yang saya usulkan di balasan sebelumnya **diketik ulang dan salah**: `
 |---|---|---|
 | i | `wazuh-logtest` pada baris EXECVE **r2** | **TERLAKSANA 12 Des** sebagai eksplorasi (`e93c9d9`): 6 baris → `auditd` → 80700 level 0. Bukan jalur agen→manager; rantai r2 tetap **PENDING** |
 | ii | hash ruleset default + `ossec.conf` dibekukan & dibandingkan | **SEBAGIAN**: daftar hash ruleset tercatat 12 Des (di berkas logtest), tetapi **post-hoc** dan belum dibandingkan dengan nilai beku |
-| iii | penjelasan 60 vs 49 | **TERKUNCI** (bagian 2.2) |
+| iii | penjelasan 60 vs 49 | **DUGAAN-KUAT** (bagian 2.2/2.2b; 11 proses terdaftar); sebab pasti menunggu Reviewer |
 | iv | verifikasi isi tar + `sha256sum -c` | **TERKUNCI** (bagian 2.4) |
 
-Konsekuensi: **K-02 tetap `OPEN`**. Belum ada dasar untuk `CLOSED` maupun `DUGAAN-KUAT` untuk keseluruhan K-02.
+Konsekuensi: **K-02a dan K-02b tetap `OPEN`** (keputusan Peneliti, 13 Des). Belum ada dasar untuk `CLOSED`.
 
 ---
 
-## 4. Usulan teks LEDGER (BELUM ditulis; untuk Supervisor & Peneliti)
+## 4. Teks LEDGER yang sudah ditulis (13 Des; status tidak dinaikkan)
 
-### 4.1 K-02 — usulan: tetap `OPEN`
+### 4.1 K-02a / K-02b — `OPEN`
 
-> **Status:** `OPEN`. **Bukti:** `bukti/fase3_20261212_r2/**`; `bukti/wazuh_logtest_r2_20261212.txt`; `bukti/logtest_input_r2_5563_20261212.txt`; `catatan/review_2026-12-12_fase3_r2.md`; `CATATAN_PEMBIMBING_2026-12-12_fase3_r2.md`. **Catatan 12 Des:** Opsi A terlaksana (Fase 3, ruleset default, 490 EXECVE kerja; 0 alert level >= 5; 0/10 strict-mitre; CI Wilson 95% 0–27,8%). Verifikasi: logtest serial 5563 → decoder `auditd` → rule 80700 level 0 (eksplorasi, bukan jalur agen→manager); 60 vs 49 terjelaskan; tar + hash terverifikasi. **Belum:** Opsi B (H0 vs H1), bukti jalur baca `audit.log` pada r2, dan ruleset hash pra-ronde yang dibandingkan. Rantai r2 tetap **PENDING**.
+> **K-02a (Opsi A):** Opsi A terlaksana 12 Des (Fase 3, ruleset default, 490 EXECVE kerja; 0 alert level >= 5; 0/10 strict-mitre; CI Wilson 95% 0–27,8%). Logtest serial 5563 → `auditd` → 80700 level 0 (eksplorasi; bukan jalur agen→manager). 60 vs 49 = `DUGAAN-KUAT` (11 proses terdaftar; sebab pasti menunggu Reviewer). Belum: bukti agen membaca `audit.log` 14:22–15:05; hash ruleset pra-ronde.
+> **K-02b (Opsi B):** belum dijalankan; butuh rule hasil E0b dan ronde H0/H1 baru. r2 bukan H0.
 
-Catatan: pecah menjadi **K-02a** (Opsi A) dan **K-02b** (Opsi B) hanya bila Peneliti setuju; jangan menaikkan seluruh K-02 ke `DUGAAN-KUAT`.
+### 4.2 K-11b — `OPEN` (tambahan 12 Des, sudah dikoreksi)
 
-### 4.2 K-11b — usulan: tetap `OPEN` (tambahan 12 Des)
+> **Tambahan 12 Des 2026:** 03:18:56 empat `ANOM_ABEND` (80711 level 10) termasuk `systemd-journald`, disertai `CONFIG_CHANGE op=set audit_enabled=0 old=1` (80705 level 3); sesudahnya `AVC` masih muncul 04:12–05:02. Polanya **sama** dengan 26 Nov, yang juga memuat `AVC` `20224`–`20227` saat `enabled 0`. Maka yang hilang adalah **keheningan EXECVE/SYSCALL**, bukan keheningan semua tipe record. **Penyebab dan kronologi tetap tidak diketahui**; dilarang menulis "penyebabnya `enabled 0`" sampai K-11 `CLOSED`.
 
-> **Tambahan 12 Des 2026:** 03:18:56 empat `ANOM_ABEND` (rule 80711 level 10) termasuk `systemd-journald`, disertai `CONFIG_CHANGE op=set audit_enabled=0 old=1` (rule 80705 level 3). Setelah itu record `AVC` **masih muncul** 04:12–05:02 (`location=/var/log/audit/audit.log`). Maka `enabled 0` saja **tidak** menjelaskan keheningan total; perilaku berbeda dari 26 Nov (satu AVC 16:20:31 lalu nol record sampai 23:33). **Penyebab dan kronologi tetap tidak diketahui**; dilarang menulis "penyebabnya `enabled 0`" sampai K-11 `CLOSED`. Status: `OPEN`.
-
-Saya **belum** mengubah `LEDGER.md` pada 13 Des.
+`LEDGER.md` **sudah diperbarui 13 Des** (K-02a/K-02b dan K-11b); **status tidak dinaikkan** — keduanya tetap `OPEN`.
 
 ---
 
@@ -126,10 +139,10 @@ Saya **belum** mengubah `LEDGER.md` pada 13 Des.
 2. Jangan menggabungkan/menjumlahkan 26 Nov dan 12 Des; kadens (5 dtk vs 250 dtk) dan versi (`v4.14.10-rc2` vs `v4.14.11-rc2`) berbeda.
 3. Redaksi hasil: "0 dari 10 iterasi memiliki alert level >= 5 strict-mitre T1059.004 (CI Wilson 95% 0–27,8%)"; bukan "0 alert" (ada 21 alert level 3) dan bukan "celah terbukti".
 4. 21 alert = artefak harness/operator, **bukan** TP dan **bukan** aktivitas ART.
-5. Angka 60 adalah hasil uji manifest 13 dtk di luar ronde, **bukan** ekspektasi per iterasi; angka fase = 490 (49×10).
+5. Angka 60 adalah hasil uji manifest 13 dtk di luar ronde, **bukan** ekspektasi per iterasi; angka fase = 490 (49×10). Selisih 60 vs 49 = **DUGAAN-KUAT** (11 proses di §2.2b), bukan TERKUNCI.
 6. Catat deviasi lingkungan: restart manager ~14:22; outage 13:28–13:48; kernel 5.15.0-208 (baseline 203); versi 4.14.11-rc2; SSH key target→manager; `manage_agents -e 001`; `rm: missing operand` di `f3_iter*.out` (bukan "nol error").
 7. Gate untuk ronde H0/H1: tambah `agent_control -l` sisi manager, hash ruleset gagal-tertutup, dan bukti `audit.log` dibaca (logtest + `ossec.log` agent) — sebagai **usulan**, skrip beku tidak diubah.
-8. K-11b tetap `OPEN`: kejadian 03:18 (journald + `audit_enabled=0`, AVC masih muncul 04:12–05:02) **tidak** boleh ditulis sebagai penyebab.
+8. K-11b tetap `OPEN`: kejadian 03:18 (journald + `audit_enabled=0`, AVC masih muncul 04:12–05:02) **tidak** boleh ditulis sebagai penyebab. Koreksi redaksi: yang hilang = **keheningan EXECVE/SYSCALL**; pola 26 Nov **sama** (AVC `20224`–`20227` juga ada saat `enabled 0`), bukan berbeda.
 
 ---
 
@@ -144,8 +157,40 @@ Butir 1–4 adalah konteks metode. **Tidak** mengubah status data r2 dan **tidak
 
 ---
 
-## 7. Satu pertanyaan untuk Peneliti
+## 7. E0b di atas kertas (belum menulis rule)
 
-**Apakah r2 (design-set) mulai dipakai merancang rule E0b sekarang, atau menunggu keputusan K-02?**
+**Keputusan Peneliti 13 Des:** E0b mulai dirancang **di atas kertas**; **tidak** menulis rule dan **tidak** logtest baru sebelum bukti butir 8 selesai.
 
-**Rekomendasi Pembimbing: tunggu keputusan K-02.** Alasan: (a) K-02 masih `OPEN` dan Supervisor belum membaca; (b) r2 masih berstatus *calon* design-set — jalur “agent membaca `audit.log` pada 14:24–15:05” belum terbukti, sehingga FN 0/10 belum boleh dijadikan dasar tunggal; (c) menunggu tidak menghilangkan apa pun: r2 tetap tidak boleh menjadi H0, dan H0/H1 tetap ronde baru. Bila Peneliti ingin maju sebelum keputusan, batasi pada **daftar fitur E0b di atas kertas** (dari field SYSCALL yang terlihat: `audit.key`, `audit.exe`, `audit.command`, `audit.auid`, `audit.syscall`) — **tanpa** menulis rule, tanpa logtest baru, tanpa ronde.
+Fitur yang **tersedia** di decoder `auditd` (dari logtest serial 5563):
+
+| fitur | sumber | contoh | catatan |
+|---|---|---|---|
+| `audit.key` | SYSCALL | `exec_detection` | pembeda utama, tersedia |
+| `audit.exe` | SYSCALL | `/usr/bin/dash`, `/opt/microsoft/powershell/7/pwsh` | path biner |
+| `audit.command` | SYSCALL | `sh`, `pwsh` | `comm`, bukan isi perintah |
+| `audit.auid` | SYSCALL | `1001` | targetuser |
+| `audit.syscall` | SYSCALL | `59` | execve |
+
+Fitur yang **tidak tersedia**: isi perintah (`a2` heksadesimal tidak menjadi field) dan isi `PROCTITLE` (hanya `audit.id`/`audit.type`). **Konsekuensi:** rule yang hanya memakai `audit.key=exec_detection` akan mengenai **semua** proses ber-key itu — termasuk 49 proses harness per iterasi (sh, hostname, id, sed, ip, cut, base64, rm, …). Pertanyaan desain yang harus dijawab sebelum menulis rule: apakah E0b perlu ekstraksi `a2`/decoder tambahan, atau korelasi dengan fitur lain. **Belum diputuskan.**
+
+---
+
+## 8. Perintah baca-saja untuk butir 4 (SIAP; BELUM DIJALANKAN — kirim ke Supervisor dulu)
+
+Dijalankan di **target-server-01** (agent), setelah disetujui Supervisor. Membaca `ossec.log` agent dan berkas rotasinya; tidak menulis apa pun.
+
+```bash
+sudo bash -c '
+echo "=== berkas ossec.log ==="
+ls -l /var/ossec/logs/ossec.log* 2>&1
+echo "=== audit.log / Monitoring / ERROR pada 2026-12-12 14:22-15:05 ==="
+for f in /var/ossec/logs/ossec.log*; do
+  case "$f" in
+    *.gz) zgrep -HnE "audit\.log|Monitoring|ERROR|WARN" "$f" 2>/dev/null ;;
+    *)    grep -HnE "audit\.log|Monitoring|ERROR|WARN" "$f" 2>/dev/null ;;
+  esac
+done | grep -E "2026/12/12 (14:2[2-9]|14:[3-5][0-9]|15:0[0-5])"
+'
+```
+
+Yang dicari: baris `Monitoring ... /var/log/audit/audit.log` dan ketiadaan `ERROR`/`WARN` baca pada jendela itu. Keluaran disimpan ke `bukti/ossec_log_agent_20261212.txt` setelah disetujui.
