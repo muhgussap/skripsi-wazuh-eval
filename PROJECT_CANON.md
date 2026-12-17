@@ -32,7 +32,7 @@ Alur: Reviewer atau Teknis mencatat temuan -> Teknis memverifikasi dengan data -
 
 ## 3. Fakta terkunci (diverifikasi dari data)
 
-**Lab:** `wazuh-manager` 192.168.56.10 (user `wazuhadmin`, Wazuh v4.14.10-rc2, `logall_json` nonaktif; **pembaruan bertanggal 14 Des 2026:** versi manager yang terukur adalah **`v4.14.11` (`rc2`)** menurut `bukti/cek_manager_etc_20261212.txt` — angka lama `v4.14.10-rc2` **dipertahankan** sebagai catatan, tidak ditimpa); `target-server-01` 192.168.56.20 (user `targetuser`, agent ID 001, Ubuntu 22.04, auditd, iptables LOG, `pwsh` + Atomic Red Team, `hydra`, `nmap`). Zona waktu UTC+8. Penyerang = mesin target sendiri (`srcip=127.0.0.1` pada 90 alert T1110; scan ke IP sendiri).
+**Lab:** `wazuh-manager` 192.168.56.10 (user `wazuhadmin`, Wazuh v4.14.10-rc2, `logall_json` nonaktif; **pembaruan bertanggal 17 Des 2026** (label "14 Des" pada entri sebelumnya keliru): versi manager yang terukur adalah **`v4.14.11` (`rc2`)** menurut `bukti/cek_manager_etc_20261212.txt` — angka lama `v4.14.10-rc2` **dipertahankan** sebagai catatan, tidak ditimpa; **`logall_json` nonaktif** berlaku untuk **baseline 26 Nov**; untuk H0+H1 diaktifkan sesuai amandemen §4.4 bertanggal 17 Des 2026); `target-server-01` 192.168.56.20 (user `targetuser`, agent ID 001, Ubuntu 22.04, auditd, iptables LOG, `pwsh` + Atomic Red Team, `hydra`, `nmap`). Zona waktu UTC+8. Penyerang = mesin target sendiri (`srcip=127.0.0.1` pada 90 alert T1110; scan ke IP sendiri).
 
 **Protokol:** 10 iterasi x 4 skenario = 40 unit; marker `logger`; ambang `level >= 5` + `--strict-mitre`; *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase; satu hari kalender; selisih jam VM < 2 dtk; `Alert tak teratribusi = 0`.
 
@@ -86,6 +86,11 @@ Komposisi alert (384 total = 184 pra/post + 63 di bawah ambang + 137 teratribusi
 - **Syarat mengikat:** tidak ada tuning (E0a/E0b/E2) sebelum A selesai; **skrip v3 dengan pre-flight gagal-keras wajib ada lebih dulu**; K-11 tetap terpisah dan `OPEN`.
 - **Keterbandingan:** pasangan yang dibandingkan adalah default vs tuned yang diukur dengan **skrip dan kadens identik**; yang dikorbankan adalah keseragaman tanggal, dan itu dicatat sebagai keterbatasan.
 
+#### Amandemen bertanggal 17 Des 2026 (disetujui Supervisor; tidak menimpa angka/ketentuan lama)
+
+1. **Cakupan H1:** "H1 dapat dibatasi pada fase yang disentuh rule yang diuji; perbandingan H0 vs H1 dilakukan pada subset unit yang sama dan sel lainnya ditandai `TIDAK DIUKUR`." **Syarat tertulis:** (a) pembatasan fase ditulis **sebelum** ronde; (b) T1110.001 dan T1046 **tidak dijalankan** pada H1; (c) **tidak ada** perubahan rule setelah hasil H1 dilihat.
+2. **`logall_json` selama H0+H1:** `logall_json` **diaktifkan selama H0 dan H1** (identik di keduanya, tanpa toggling di tengah), dengan syarat **`df -h` manager dicek lebih dulu** dan **hash `ossec.conf` sebelum/sesudah dicatat sebagai pembanding baru**. Angka `logall_json` **nonaktif** pada §3 tetap berlaku untuk **baseline 26 Nov**; perbedaan perlakuan baseline vs H0/H1 dicatat sebagai keterbatasan.
+
 ## 5. Ledger item
 Dipindahkan ke **`LEDGER.md`** (sering berubah; dibaca sesuai kebutuhan). Aturan status tidak berubah: `OPEN` -> `DUGAAN-KUAT` -> `CLOSED`, dan naik status hanya dengan keluaran mentah.
 
@@ -95,8 +100,8 @@ Dipindahkan ke **`LEDGER.md`** (sering berubah; dibaca sesuai kebutuhan). Aturan
 2. **(Opsi A K-02 — DIPUTUSKAN 1 Des 2026)** ulang baseline Fase 3 pada default ruleset (`local_rules.xml` tidak aktif) dengan protokol v3; dicatat sebagai **deviasi protokol** (satu fase, hari berbeda).
 3. **Desain rule di design-set:** E0a (T1046), E0b (T1059.004, berbasis fitur semantik, bukan EXECVE generik), E2 (turunkan 5760/5503 ke level 4 + rule korelasi kompensasi, K-07). Uji `wazuh-analysisd -t` dan `wazuh-logtest`; ablasi satu perubahan per langkah. **Bekukan** (`sha256sum` + timestamp).
 4. **R1/R2** (design-set, berlabel bias optimistis).
-5. **R3 hold-out:** H0 (default) dan H1 (tuned), skrip v3 identik, satu hari kalender masing-masing.
-6. **Evaluasi akhir:** tabel Bab IV `Baseline | R1 | R2 | H0 | H1` dengan recall per teknik + CI Wilson 95%, FPR per subkelas, rata-rata alert per iterasi benign, sensitivitas ambang.
+5. **R3 hold-out:** H0 (default) dan H1 (tuned), skrip v3 identik, satu hari kalender masing-masing. **(Amandemen bertanggal 17 Des 2026: H1 dapat dibatasi pada fase yang disentuh rule yang diuji; perbandingan H0 vs H1 pada subset unit yang sama dan sel lainnya `TIDAK DIUKUR` — lihat §4.4.)**
+6. **Evaluasi akhir:** tabel Bab IV `Baseline | R1 | R2 | H0 | H1` dengan recall per teknik + CI Wilson 95%, FPR per subkelas, rata-rata alert per iterasi benign, sensitivitas ambang. **(Untuk H1 yang dibatasi: hanya teknik pada fase yang dijalankan; sel lain `TIDAK DIUKUR` — lihat §4.4.)**
 
 ## 7. Guardrails (berlaku untuk semua)
 1. Dilarang `truncate` log. Pemisahan data via `--since/--until`, marker, dan *flush state*.

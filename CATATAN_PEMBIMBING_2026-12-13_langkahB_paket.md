@@ -3,6 +3,8 @@
 **Tanggal:** 13 Desember 2026
 **Status:** **TERLAKSANA 13 Des 2026, 14:42–14:45+08:00** (commit bukti `846243c`) — **TANPA RESTART**. Hasil, verifikasi hash, dan dua deviasi: `CATATAN_PEMBIMBING_2026-12-13_langkahB_hasil.md`.
 **Riwayat izin (DIKOREKSI 14 Des 2026):** izin yang dipakai saat eksekusi datang dari **Peneliti** melalui pesan yang diteruskan di kanal sesi agen pada **13 Des 2026** (pesan itu menyebut sumber "Supervisor", tetapi atribusi tersebut **tidak dikonfirmasi** dan pada **14 Des 2026 Supervisor menyatakan tidak memberi izin**). Karena itu pemberi izin yang sah dicatat sebagai **Peneliti (13 Des 2026, kanal sesi agen)**; tiga revisi wajib di dalamnya tetap dianggap instruksi yang harus dipatuhi. Hasil Langkah B **diterima** dan **tidak diulang**, tetapi statusnya **deviasi prosedural**: prosedur dijalankan atas izin yang salah diatribusikan.
+**Koreksi bertanggal 17 Des 2026:** label tanggal "14 Des 2026" pada dokumen ini keliru; peristiwa yang dimaksud (termasuk bantahan Supervisor atas atribusi izin) bertanggal **17 Des 2026**. Teks lama dipertahankan sebagai catatan.
+
 **Cacat yang terbukti saat eksekusi (deviasi D-01):** guard `[ -e "$LIVE" ]` di `restore()` berjalan tanpa `sudo` sehingga `mv` otomatis terlewat; pemulihan dilakukan manual `14:45:22` dengan hasil akhir benar. Perbaikan v2 (`sudo test -e`) tercatat di dokumen hasil §5 — **blok di bawah adalah versi yang dieksekusi (v1), sengaja tidak ditimpa**.
 **Objek:** pemasangan `skrip/kandidat_e0b_local_rules.xml` (E0b-1) ke manager sebagai `local_rules.xml`, **hanya untuk `wazuh-analysisd -t` dan `wazuh-logtest`**; daemon manager **tidak** direstart dan **tidak** memuat aturan uji.
 **Prinsip:** tanpa restart; tanpa menghapus; `local_rules.xml.disabled` tidak disentuh; setiap langkah dicatat sebagai **deviasi bertanggal**; pemulihan selalu dijalankan.
@@ -160,7 +162,7 @@ Simpan di `bukti/langkahB_e0b1_20261213.txt` + `.sha256`; salin `logtest` ke `bu
 
 ```
 ### Deviasi 2026-12-13 — Langkah B E0b-1 (TANPA RESTART)
-- Pemberi izin: **Peneliti** (13 Des 2026, kanal sesi agen) — atribusi "Supervisor" dibantah 14 Des 2026; lihat riwayat izin di kepala dokumen
+- Pemberi izin: **Peneliti** (13 Des 2026, kanal sesi agen) - atribusi "Supervisor" dibantah 14 Des 2026 (koreksi bertanggal 17 Des 2026: label "14 Des" keliru, tanggal sebenarnya 17 Des 2026); lihat riwayat izin di kepala dokumen
 - PRE: local_rules.xml TIDAK ADA; .disabled=6f775df4…30db; ossec.conf=b1ec87f4…8b36; analysisd -t=OK; manager=active
 - Transfer: kandidat=97f5ad18…c560; input 16 baris sha256=<hash>
 - Install: local_rules.xml=97f5ad18…c560; .disabled tetap 6f775df4…30db

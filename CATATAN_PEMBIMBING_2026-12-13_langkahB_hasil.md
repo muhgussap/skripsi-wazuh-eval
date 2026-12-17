@@ -121,7 +121,7 @@ Saya mereproduksi blok Host §2 dari `bukti/fase3_20261212_r2/audit_backup_fase3
 3. Hasil ini **bukan** H0 dan **bukan** H1; ia adalah uji unit rule di `wazuh-logtest` dengan masukan arsip.
 4. Angka “10/10 design-set” tetap **kecocokan design-set** (lihat `CATATAN_PEMBIMBING_2026-12-13_e0b1_rancangan.md` §1); angka logtest ini juga **tidak boleh** masuk tabel recall.
 5. K-02a **tidak dibuka**; status baris 26 Nov tetap `TIDAK TERUKUR/TERCEMAR-TELEMETRI`.
-6. **Deviasi prosedural (koreksi 14 Des 2026):** izin Langkah B dicatat sebagai pemberian **Peneliti** (13 Des, kanal sesi agen); atribusi "Supervisor" **dibantah** pada 14 Des. Hasil tetap diterima dan tidak diulang, tetapi Bab IV/keterbatasan wajib menyebut bahwa prosedur dijalankan atas izin yang salah diatribusikan.
+6. **Deviasi prosedural (koreksi 14 Des 2026 — koreksi bertanggal 17 Des 2026: label "14 Des" keliru, kedua peristiwa bertanggal 17 Des 2026):** izin Langkah B dicatat sebagai pemberian **Peneliti** (13 Des, kanal sesi agen); atribusi "Supervisor" **dibantah** pada 14 Des (tanggal sebenarnya 17 Des 2026). Hasil tetap diterima dan tidak diulang, tetapi Bab IV/keterbatasan wajib menyebut bahwa prosedur dijalankan atas izin yang salah diatribusikan.
 
 ---
 
