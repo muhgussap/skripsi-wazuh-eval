@@ -9,7 +9,7 @@
 
 ## 1. Verifikasi hash (mandiri, dari repo)
 
-| artefak | sha256 terukur | cocok dengan klaim Supervisor |
+| artefak | sha256 terukur | cocok dengan klaim yang diteruskan Peneliti (13 Des 2026) |
 |---|---|---|
 | `bukti/langkahB_e0b1_20261213.txt` | `05c577948bee954a3b81f1ab011b8e9971f96a9e9ee2b6bb3bd435801498ff67` | **ya** (`05c57794…8ff67`); = isi sidecar |
 | `bukti/e0b1_logtest_20261213.txt` | `31168920611213b00a257694e2a40cd8b983e926b967c7e6c31ea74f4cc04402` | **ya** (`31168920…04402`); = isi sidecar |
@@ -121,6 +121,7 @@ Saya mereproduksi blok Host §2 dari `bukti/fase3_20261212_r2/audit_backup_fase3
 3. Hasil ini **bukan** H0 dan **bukan** H1; ia adalah uji unit rule di `wazuh-logtest` dengan masukan arsip.
 4. Angka “10/10 design-set” tetap **kecocokan design-set** (lihat `CATATAN_PEMBIMBING_2026-12-13_e0b1_rancangan.md` §1); angka logtest ini juga **tidak boleh** masuk tabel recall.
 5. K-02a **tidak dibuka**; status baris 26 Nov tetap `TIDAK TERUKUR/TERCEMAR-TELEMETRI`.
+6. **Deviasi prosedural (koreksi 14 Des 2026):** izin Langkah B dicatat sebagai pemberian **Peneliti** (13 Des, kanal sesi agen); atribusi "Supervisor" **dibantah** pada 14 Des. Hasil tetap diterima dan tidak diulang, tetapi Bab IV/keterbatasan wajib menyebut bahwa prosedur dijalankan atas izin yang salah diatribusikan.
 
 ---
 

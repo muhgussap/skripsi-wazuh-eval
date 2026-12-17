@@ -32,7 +32,7 @@ Alur: Reviewer atau Teknis mencatat temuan -> Teknis memverifikasi dengan data -
 
 ## 3. Fakta terkunci (diverifikasi dari data)
 
-**Lab:** `wazuh-manager` 192.168.56.10 (user `wazuhadmin`, Wazuh v4.14.10-rc2, `logall_json` nonaktif); `target-server-01` 192.168.56.20 (user `targetuser`, agent ID 001, Ubuntu 22.04, auditd, iptables LOG, `pwsh` + Atomic Red Team, `hydra`, `nmap`). Zona waktu UTC+8. Penyerang = mesin target sendiri (`srcip=127.0.0.1` pada 90 alert T1110; scan ke IP sendiri).
+**Lab:** `wazuh-manager` 192.168.56.10 (user `wazuhadmin`, Wazuh v4.14.10-rc2, `logall_json` nonaktif; **pembaruan bertanggal 14 Des 2026:** versi manager yang terukur adalah **`v4.14.11` (`rc2`)** menurut `bukti/cek_manager_etc_20261212.txt` — angka lama `v4.14.10-rc2` **dipertahankan** sebagai catatan, tidak ditimpa); `target-server-01` 192.168.56.20 (user `targetuser`, agent ID 001, Ubuntu 22.04, auditd, iptables LOG, `pwsh` + Atomic Red Team, `hydra`, `nmap`). Zona waktu UTC+8. Penyerang = mesin target sendiri (`srcip=127.0.0.1` pada 90 alert T1110; scan ke IP sendiri).
 
 **Protokol:** 10 iterasi x 4 skenario = 40 unit; marker `logger`; ambang `level >= 5` + `--strict-mitre`; *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase; satu hari kalender; selisih jam VM < 2 dtk; `Alert tak teratribusi = 0`.
 
