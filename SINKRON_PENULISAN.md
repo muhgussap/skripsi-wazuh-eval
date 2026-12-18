@@ -3,7 +3,7 @@
 **Fungsi:** berkas penghubung antara eksperimen dan penulisan skripsi; dipakai asisten penulis di chat AI lain.
 **Sinkron terakhir:** 18 Desember 2026 · **Commit acuan (HEAD saat sinkron disusun):** `7f9333a5abf01fb2d2b5b0bc4cdf1fce0aa1e737` (17 Des 2026) · **Commit terakhir yang menyentuh `LEDGER.md`:** `7f9333a` (17 Des 2026) · **Commit berkas ini** dibuat di atas `7f9333a` pada 18 Des 2026 (hash: `git log -- SINKRON_PENULISAN.md`)
 **Sumber status:** `LEDGER.md` (dibaca 18 Des 2026). **Aturan pemeliharaan:** berkas ini diperbarui pada commit yang sama setiap kali `LEDGER.md` berubah.
-**Catatan lokasi:** diminta sebagai `catatan/SINKRON_PENULISAN.md`; ditempatkan di **root** karena `PROJECT_CANON.md` §9 menetapkan `catatan/` = Reviewer saja. Bila Peneliti memutuskan lain, berkas dipindah.
+**Catatan lokasi:** diminta sebagai `catatan/SINKRON_PENULISAN.md`; ditempatkan di **root** karena `PROJECT_CANON.md` §9 menetapkan `catatan/` = Reviewer saja. **Dikonfirmasi Peneliti 18 Des 2026: tetap di root.**
 **Larangan:** jangan menulis angka H0/H1/E0a/E2 (belum ada); jangan mengubah status; jangan mengarang.
 
 ---
@@ -14,7 +14,7 @@
 |---|---|---|
 | C-01 | **CLOSED** (historis) | Rantai bukti tautan 3 & 4 lewat `wazuh-logtest`: kernel → rule 4100 level 0; auditd → rule 80700 level 0. **Laten**, bukan run live. |
 | C-02 | **CLOSED** (historis) | `srcip` T1110 = 127.0.0.1; ambang 5551/5763; 5503 = 18× karena 5551 menggantikan di BENIGN iterasi 4 dan 8; rincian 184 alert pra/post. |
-| K-01 | **CLOSED** (3 Des 2026) | **Pengukuran saja:** nol record audit tipe apa pun pada epoch `1795681232–1795707239` (16:20:32–23:33:59); run T1059.004 `17:17:25–17:20:42` juga nol EXECVE. |
+| K-01 | **CLOSED** (3 Des 2026) | **Pengukuran saja:** nol record audit tipe apa pun pada epoch `1795681232–1795707239` (16:20:32–23:33:59); run T1059.004 `17:17:25–17:20:39` (markers.txt) dan batas skrip `17:20:42` — **keduanya nol** EXECVE. |
 | K-02a | **CLOSED** (13 Des 2026) | Ulang Fase 3 pada ruleset default 12 Des (protokol v3): 490 EXECVE kerja, 0 alert level ≥ 5, 0/10 strict-mitre, 0 alert level ≥ 5 tak teratribusi; CI Wilson 95% 0–27,8%. Satu fase, hari berbeda = **deviasi protokol**; bukan H0. |
 | K-02b | **OPEN** | H0/H1 belum dijalankan; E0b-1 baru **rancangan**; Langkah B = uji unit `wazuh-logtest`, bukan recall/FP. Cakupan H1 = Opsi 1 (Fase 3 + BENIGN), keputusan 17 Des 2026. |
 | K-03 | **OPEN** | Alert per `agent.name` pada rentang evaluasi ("63 dari target" kurang akurat; 3 adalah rule 502 dari manager). |
@@ -28,8 +28,10 @@
 | K-11 | **OPEN** (payung) | Mekanisme penyebab celah 26 Nov; dipecah menjadi K-11a/K-11b. |
 | K-11a | **CLOSED** (3 Des 2026) | Perilaku terukur: `restart systemd-journald` pada VM ini menetapkan `audit_enabled=0` (satu uji bersih; prediksi *self-attested*; dua kejadian lain saat *freeze* bukan replikasi independen). **Bukan sebab.** |
 | K-11b | **OPEN** | Penyebab & kronologi celah 26 Nov; `AVC` AppArmor `20224–20227` belum dijelaskan; tidak ada record transisi `0→1`. |
-| K-12 | **OPEN** | Detail teknis E0b-1: (a) `ignore=60` di `analysisd` live `[VERIFIKASI]`; (b) hash input `7f5f4c9b…15e39` selesai; (c) `firedtimes` 16/16 selesai. |
+| K-12 | **OPEN** | Detail teknis E0b-1: (a) `ignore=60` di `analysisd` live `[VERIFIKASI]`; (b) hash input `7f5f4c9b…15e39` selesai; (c) **terukur:** 16 blok, 14×100310 + 2×100311, `firedtimes` 100310 `1…14` (8 pada serial `5582`, bukan 9) → **100310 cocok 16/16**. **Terpisah:** semantik substitusi alert/`firedtimes` (7→8) tetap `[VERIFIKASI]`, bukan bagian dari fakta 16/16. |
 | *(non-item)* Baseline 26 Nov | **TERKUNCI as-observed** | TP=10, FN=20, FP=10, TN=0; Recall 33,33%; FPR 100%; Precision 50%; F1 40%; baris T1059.004 **TERCEMAR-TELEMETRI**. Bukan item ledger; sumber `PROJECT_CANON.md` §3. |
+
+**CI Wilson 95% gabungan 10/30 = 19,2–51,2%:** **as-observed, memuat baris T1059.004 tercemar; pelengkap, bukan metrik utama.**
 
 ---
 
@@ -39,7 +41,7 @@
 |---|---|---|---|
 | C-01 | `wazuh-logtest` menunjukkan kernel → rule 4100 level 0 dan auditd → rule 80700 level 0, sehingga celah cakupan ruleset **laten** terbukti di tingkat unit. | Uji unit `wazuh-logtest`; **bukan** bukti event nyata terjadi atau sampai ke manager pada run live. Jangan menulis "celah cakupan teramati". | **Tidak ada** `bukti/`/`catatan/` — pengecualian historis aturan dua jalur; `PROJECT_CANON.md` §3 |
 | C-02 | `srcip` T1110 = `127.0.0.1`; ambang 5551/5763; 5503 = 18× karena 5551 menggantikan di BENIGN iterasi 4 dan 8; rincian 184 alert pra/post. | Hanya baseline 26 Nov; bukan sebab FP; tidak menjelaskan T1059.004. | `PROJECT_CANON.md` §3; `data/hasil_default_resmi/classification_audit.csv` (data/, bukan `bukti/`) |
-| K-01 | Nol record audit tipe apa pun pada epoch `1795681232–1795707239` (16:20:32–23:33:59); run T1059.004 `17:17:25–17:20:42` juga nol EXECVE. | **Pengukuran saja.** Tidak membuktikan `enabled 0` sepanjang jeda; P4 = `TIDAK DIUKUR`; P1 tidak menguji titik mati; **bukan** penyebab; dilarang menulis "penyebabnya `enabled 0`"; baris T1059.004 tetap TERCEMAR-TELEMETRI. | `bukti/K-01_2026-12-01.txt`; `bukti/K-01_tambahan_2026-12-01.txt`; `bukti/K-01_diagnostik_2026-12-01.txt`; `bukti/K-01_journal_boot-2_2026-12-01.txt`; `bukti/K-01_pengamatan2b_2026-12-03.txt`; `bukti/K-01_journal_26nov_0558_2026-12-03.txt`; `catatan/review_2026-12-01_k01_data.md`; `catatan/review_2026-12-03_k01_k11.md` §5.1 |
+| K-01 | Nol record audit tipe apa pun pada epoch `1795681232–1795707239` (16:20:32–23:33:59); run T1059.004 `17:17:25–17:20:39` (markers.txt) dan batas skrip `17:20:42` — **keduanya nol** EXECVE. | **Pengukuran saja.** Tidak membuktikan `enabled 0` sepanjang jeda; P4 = `TIDAK DIUKUR`; P1 tidak menguji titik mati; **bukan** penyebab; dilarang menulis "penyebabnya `enabled 0`"; baris T1059.004 tetap TERCEMAR-TELEMETRI. | `bukti/K-01_2026-12-01.txt`; `bukti/K-01_tambahan_2026-12-01.txt`; `bukti/K-01_diagnostik_2026-12-01.txt`; `bukti/K-01_journal_boot-2_2026-12-01.txt`; `bukti/K-01_pengamatan2b_2026-12-03.txt`; `bukti/K-01_journal_26nov_0558_2026-12-03.txt`; `catatan/review_2026-12-01_k01_data.md`; `catatan/review_2026-12-03_k01_k11.md` §5.1 |
 | K-02a | Ulang Fase 3 pada ruleset default 12 Des: 490 EXECVE kerja (49×10), 0 alert level ≥ 5, 0/10 strict-mitre, 0 alert level ≥ 5 tak teratribusi; CI Wilson 95% 0–27,8%. | Satu fase, hari berbeda = **deviasi protokol**; baris 26 Nov tetap `TIDAK TERUKUR/TERCEMAR`; prasyarat rantai operasional terkonfirmasi, **bukan** bukti pengiriman per-baris (`archives.json` nonaktif); 60 vs 49 = `DUGAAN-KUAT`; hash ruleset post-hoc; **bukan** H0/H1. | `bukti/fase3_20261212_r2/**`; `bukti/wazuh_logtest_r2_20261212.txt`; `bukti/logtest_input_r2_5563_20261212.txt`; `bukti/ossec_log_agent_20261212.txt`; `bukti/ossec_log_agent_20261212_b.txt`; `bukti/ossec_log_agent_20261212_c.txt`; `catatan/review_2026-12-12_fase3_r2.md`; `catatan/review_2026-12-13_k02a.md` |
 | K-11a | `restart systemd-journald` pada VM ini menetapkan `audit_enabled=0` (uji bersih 3 Des 19:23, `serial 2497`, n bersih = 1). | **Perilaku terukur, bukan sebab** celah 26 Nov; prediksi *self-attested*; dua kejadian lain saat *freeze* bukan replikasi independen. | `bukti/K-01_uji_restart_journald_2026-12-03.txt`; `bukti/K-01_journal_26nov_0558_2026-12-03.txt`; `bukti/K-01_pengamatan2b_2026-12-03.txt`; `catatan/review_2026-12-03_k01_k11.md` §5.2 |
 
@@ -51,7 +53,7 @@
 
 | Item | Status | Catatan |
 |---|---|---|
-| H0 | **belum ada** | Belum dijalankan; pre-flight (`df -h`, hash `ossec.conf`, `logall_json`, `agent_control -l`) belum ada. |
+| H0 | **belum ada** | Belum dijalankan; cakupan H0 **belum diputuskan** (lihat catatan di bawah). Pre-flight belum ada; usulan: `USULAN_PREFLIGHT_H0_2026-12-18.md` (belum dijalankan). |
 | H1 (Fase 3 + BENIGN) | **belum ada** | Hold-out temporal; manifest sama; endpoint utama FP BENIGN. |
 | H1 T1110.001 / T1046 | **TIDAK DIUKUR** | Keputusan 17 Des 2026; **bukan 0**, bukan FN. |
 | E0a (T1046) | **belum ada** | Rancangan belum; hold-out baru. |
@@ -64,13 +66,15 @@
 | K-10 | **belum ada** | Revisi dokumen belum selesai. |
 | FP BENIGN H1, alert 100311/iterasi H1, recall H1 | **belum ada** | Jangan isi 0. |
 
+**Ditanyakan ke Peneliti 18 Des 2026 (belum diputuskan):** H0 dijalankan **hanya Fase 3 + BENIGN** (sama dengan H1; rekomendasi Pembimbing) atau **semua fase lalu diskor ulang pada subset**. Jangan mengasumsikan salah satu di draf.
+
 ---
 
 ## 4. Pemetaan istilah
 
 | Istilah di Canon/ledger/catatan | Arti di skripsi |
 |---|---|
-| "Bab IV" | **Bab 3 Hasil dan Pembahasan** (menunggu konfirmasi Peneliti) |
+| "Bab IV" | **Bab 3 Hasil dan Pembahasan** (dikonfirmasi Peneliti 18 Des 2026) |
 | "unit" | Satu iterasi; 10 iterasi per fase |
 | "ronde" | Satu hari kalender eksekusi |
 | "B12" / "R1/R2" / "H0/H1" | B12 = baseline ulang 12 Des (Fase 3 saja); R1/R2 = design-set; H0/H1 = hold-out. Nama lama "r2" tidak dipakai. |

@@ -88,7 +88,7 @@ Catatan wajib di tabel: R1/R2 = **bias optimistis** (design-set); H0/H1 = hold-o
 | **100311** (rule kandidat E0b-1) | 8 | **0** | 0/10 — rule **tidak aktif** di baseline | **n/a** (bukan bukti nol FP; diukur di H1) |
 | **total** | | **47** | **10/10** | **72,2–100,0%** |
 
-**CI Wilson 95% untuk recall (Baseline 26 Nov, n=10 per teknik):** T1110.001 10/10 → 72,2–100,0%; T1059.004 0/10 (**TERCEMAR-TELEMETRI**) → 0–27,8%; T1046 0/10 → 0–27,8%; gabungan 10/30 = 33,3% → 19,2–51,2%.
+**CI Wilson 95% untuk recall (Baseline 26 Nov, n=10 per teknik):** T1110.001 10/10 → 72,2–100,0%; T1059.004 0/10 (**TERCEMAR-TELEMETRI**) → 0–27,8%; T1046 0/10 → 0–27,8%; gabungan 10/30 = 33,3% → 19,2–51,2% (**as-observed, memuat baris T1059.004 tercemar; pelengkap, bukan metrik utama**).
 
 ---
 
