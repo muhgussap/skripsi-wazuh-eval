@@ -2,3 +2,8 @@
 skrip/art_manifest_fase3.txt -text
 rules/*.xml -text
 skrip/kandidat_e0b_local_rules.xml -text
+
+# Arsip bukti H0: simpan byte-identik agar cocok dengan sidecar .sha256.
+H0_arsip_20261218/*.tar.gz binary
+H0_arsip_20261218/*.sha256 -text
+H0_arsip_20261218/eval_H0_lengkap_20261219.txt -text
