@@ -108,7 +108,9 @@ Catatan wajib di tabel: R1/R2 = **bias optimistis** (design-set); H0/H1 = hold-o
 
 ## 7. Yang belum ada (jangan diisi)
 
-1. H0 belum dijalankan (data B12 — nama lama "r2" — **bukan** H0 dan **bukan** ronde R1/R2; B12 = baseline ulang Fase 3, observasi design-set/kandidat).
+**Pembaruan 18 Des 2026:** Keputusan Peneliti — **H0 = hanya Fase 3 (T1059.004) + BENIGN**, sama dengan H1; urutan **Fase 2 (BENIGN) lalu Fase 3**; skor subset dan urutan ditulis sebelum H0 di `PRAREGISTRASI_H0_2026-12-18.md`. Pre-flight usulan direvisi (`USULAN_PREFLIGHT_H0_2026-12-18.md`) dan paket ronde (`USULAN_RONDE_H0_2026-12-18.md`); keduanya **belum disetujui/dijalankan**.
+
+1. H0 belum dijalankan (data B12 - nama lama "r2" - **bukan** H0 dan **bukan** ronde R1/R2; B12 = baseline ulang Fase 3, observasi design-set/kandidat).
 2. H1 belum dijalankan; belum ada `alerts.json` H1, belum ada angka FP/recall.
 3. K-12(a) (`ignore=60` di analysisd live) masih `[VERIFIKASI]`; H1 adalah satu-satunya cara mengukurnya.
 4. Kanari `logall_json` **disetujui 17 Des 2026** (aktif sekali selama H0+H1, tanpa toggling; syarat `df -h` manager lebih dulu + hash `ossec.conf` sebelum/sesudah; amandemen `PROJECT_CANON.md` §4.4) dan gate `agent_control -l` setelah tiap restart manager (pre-flight manual; `ronde_v3.sh` beku). **Belum dijalankan.**

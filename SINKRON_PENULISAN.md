@@ -1,7 +1,7 @@
 # SINKRON_PENULISAN.md
 
 **Fungsi:** berkas penghubung antara eksperimen dan penulisan skripsi; dipakai asisten penulis di chat AI lain.
-**Sinkron terakhir:** 18 Desember 2026 · **Commit acuan (HEAD saat sinkron disusun):** `7f9333a5abf01fb2d2b5b0bc4cdf1fce0aa1e737` (17 Des 2026) · **Commit terakhir yang menyentuh `LEDGER.md`:** `7f9333a` (17 Des 2026) · **Commit berkas ini** dibuat di atas `7f9333a` pada 18 Des 2026 (hash: `git log -- SINKRON_PENULISAN.md`)
+**Sinkron terakhir:** 18 Desember 2026 · **Commit acuan (sebelum commit ini):** `2e05d27` (18 Des 2026) · **Commit yang menyentuh `LEDGER.md` sebelum commit ini:** `7f9333a` (17 Des 2026) · **commit ini** menyentuh `LEDGER.md` (deskripsi K-02b; status tidak diubah) dan `SINKRON_PENULISAN.md` bersama (hash: `git log -- SINKRON_PENULISAN.md`)
 **Sumber status:** `LEDGER.md` (dibaca 18 Des 2026). **Aturan pemeliharaan:** berkas ini diperbarui pada commit yang sama setiap kali `LEDGER.md` berubah.
 **Catatan lokasi:** diminta sebagai `catatan/SINKRON_PENULISAN.md`; ditempatkan di **root** karena `PROJECT_CANON.md` §9 menetapkan `catatan/` = Reviewer saja. **Dikonfirmasi Peneliti 18 Des 2026: tetap di root.**
 **Larangan:** jangan menulis angka H0/H1/E0a/E2 (belum ada); jangan mengubah status; jangan mengarang.
@@ -16,7 +16,7 @@
 | C-02 | **CLOSED** (historis) | `srcip` T1110 = 127.0.0.1; ambang 5551/5763; 5503 = 18× karena 5551 menggantikan di BENIGN iterasi 4 dan 8; rincian 184 alert pra/post. |
 | K-01 | **CLOSED** (3 Des 2026) | **Pengukuran saja:** nol record audit tipe apa pun pada epoch `1795681232–1795707239` (16:20:32–23:33:59); run T1059.004 `17:17:25–17:20:39` (markers.txt) dan batas skrip `17:20:42` — **keduanya nol** EXECVE. |
 | K-02a | **CLOSED** (13 Des 2026) | Ulang Fase 3 pada ruleset default 12 Des (protokol v3): 490 EXECVE kerja, 0 alert level ≥ 5, 0/10 strict-mitre, 0 alert level ≥ 5 tak teratribusi; CI Wilson 95% 0–27,8%. Satu fase, hari berbeda = **deviasi protokol**; bukan H0. |
-| K-02b | **OPEN** | H0/H1 belum dijalankan; E0b-1 baru **rancangan**; Langkah B = uji unit `wazuh-logtest`, bukan recall/FP. Cakupan H1 = Opsi 1 (Fase 3 + BENIGN), keputusan 17 Des 2026. |
+| K-02b | **OPEN** | H0/H1 belum dijalankan; E0b-1 baru **rancangan**; Langkah B = uji unit `wazuh-logtest`, bukan recall/FP. Cakupan H1 = Opsi 1 (Fase 3 + BENIGN), keputusan 17 Des 2026. **Keputusan Peneliti 18 Des 2026:** cakupan **H0 = sama dengan H1, hanya Fase 3 (T1059.004) + BENIGN**; urutan **Fase 2 (BENIGN) lalu Fase 3**; skor subset + urutan ditulis sebelum H0 di `PRAREGISTRASI_H0_2026-12-18.md`; T1110.001/T1046 = `TIDAK DIUKUR`. |
 | K-03 | **OPEN** | Alert per `agent.name` pada rentang evaluasi ("63 dari target" kurang akurat; 3 adalah rule 502 dari manager). |
 | K-04 | **OPEN** | Jumlah `IPT-SCAN-IN` per jendela iterasi. |
 | K-05 | **OPEN** | Sumber rule 5715 di jendela BENIGN. |
@@ -53,7 +53,7 @@
 
 | Item | Status | Catatan |
 |---|---|---|
-| H0 | **belum ada** | Belum dijalankan; cakupan H0 **belum diputuskan** (lihat catatan di bawah). Pre-flight belum ada; usulan: `USULAN_PREFLIGHT_H0_2026-12-18.md` (belum dijalankan). |
+| H0 | **belum ada** | Belum dijalankan; **diputuskan 18 Des 2026: cakupan = Fase 2 (BENIGN) + Fase 3 (T1059.004) saja, sama dengan H1**; urutan & skor subset di `PRAREGISTRASI_H0_2026-12-18.md`. Pre-flight usulan direvisi 18 Des (`USULAN_PREFLIGHT_H0_2026-12-18.md`), **belum disetujui/dijalankan**; paket ronde usulan: `USULAN_RONDE_H0_2026-12-18.md`. |
 | H1 (Fase 3 + BENIGN) | **belum ada** | Hold-out temporal; manifest sama; endpoint utama FP BENIGN. |
 | H1 T1110.001 / T1046 | **TIDAK DIUKUR** | Keputusan 17 Des 2026; **bukan 0**, bukan FN. |
 | E0a (T1046) | **belum ada** | Rancangan belum; hold-out baru. |
@@ -66,7 +66,7 @@
 | K-10 | **belum ada** | Revisi dokumen belum selesai. |
 | FP BENIGN H1, alert 100311/iterasi H1, recall H1 | **belum ada** | Jangan isi 0. |
 
-**Ditanyakan ke Peneliti 18 Des 2026 (belum diputuskan):** H0 dijalankan **hanya Fase 3 + BENIGN** (sama dengan H1; rekomendasi Pembimbing) atau **semua fase lalu diskor ulang pada subset**. Jangan mengasumsikan salah satu di draf.
+**Keputusan Peneliti 18 Des 2026:** H0 dijalankan **hanya Fase 3 + BENIGN** (sama dengan H1), **bukan** semua fase; skor subset dan urutan fase (Fase 2 BENIGN lalu Fase 3 T1059.004) ditulis **sebelum** H0 di `PRAREGISTRASI_H0_2026-12-18.md`.
 
 ---
 
