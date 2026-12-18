@@ -85,7 +85,9 @@
 
 1. **E-FP-311** = jumlah iterasi BENIGN (dari 10) yang memuat **≥ 1 alert rule `100311`** (level 8, kandidat rule korelasi near-miss), dilaporkan **per subkelas** (B_murni x/5, B_near_miss x/5) dengan **CI Wilson 95%**, ditambah **volume** alert 100311 per iterasi.
 2. **H0 = 0 secara konstruksi** karena `100311` tidak ada pada ruleset default. Angka 0 itu **bukan bukti** apa pun; ia hanya pembanding nol, dan wajib ditulis begitu.
-3. Untuk H1, E-FP-311 **tidak otomatis berarti "lebih baik"**: bila 5760/5503 diturunkan ke level 4 (E2), alert 100311 dapat muncul sebagai pengganti, sehingga unit FP bisa tetap 5/5. Yang dilaporkan bersamaan: unit FP, volume per `rule_id`/level, dan E-FP-311.
+3. Untuk H1, E-FP-311 **tidak otomatis berarti "lebih baik"**: rule `100311` adalah **promosi dari `100310` pada kecocokan ke-8** (bukan pengganti 5760); selama rule default aktif, **5760/5503 tetap menyala dari hydra B_near_miss** dan itulah sumber efek langit-langit. Untuk H1, bila 5760/5503 diturunkan ke level 4 (E2) tetapi alert `100311` (level 8) muncul pada iterasi B_near_miss, unit FP bisa tetap 5/5. Yang dilaporkan bersamaan: unit FP, volume per `rule_id`/level, dan E-FP-311 (dipisah dari derau `100310` level 3).
+
+> **Koreksi bertanggal 18 Des 2026 (sebelum H0):** kalimat sebelumnya ("100311 dapat muncul sebagai pengganti 5760/5503") **salah mekanisme** dan dikoreksi di atas: `100311` dipromosikan dari `100310` pada kecocokan ke-8; ia **tidak** menggantikan 5760/5503. Efek langit-langit FPR BENIGN berasal dari rule **default** (5760/5503 level 5) yang tetap dipicu hydra B_near_miss. Definisi endpoint E-FP-311 (§5.2) tidak berubah.
 
 ### 5.3 Aturan interpretasi (mengikat, ditetapkan sebelum data)
 

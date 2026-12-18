@@ -56,8 +56,20 @@ sudo sha256sum /var/ossec/etc/ossec.conf
 
 | # | Perintah | Kriteria lulus | Bukti |
 |---|---|---|---|
-| M7 | `sudo systemctl restart wazuh-manager` | **Hanya setelah izin tertulis Supervisor pada hari-H, setelah hasil M1–M6 ditempelkan** (belum diberikan sekarang); tanpa izin: STOP. Dijalankan **sekali** sebelum H0; waktu (UTC+8) dicatat; bersama M6 dicatat sebagai **deviasi bertanggal** (perubahan konfigurasi + restart). | `bukti/preflight_H0_<tgl>_manager.txt` |
+| M7 | `sudo systemctl restart wazuh-manager` | **Hanya setelah izin tertulis Supervisor pada hari-H, setelah hasil M1–M6 ditempelkan** (belum diberikan sekarang); tanpa izin: STOP dan **pulihkan** (lihat di bawah). Dijalankan **sekali** sebelum H0; waktu (UTC+8) dicatat; bersama M6 dicatat sebagai **deviasi bertanggal** (perubahan konfigurasi + restart). | `bukti/preflight_H0_<tgl>_manager.txt` |
 | M8 | `sudo sha256sum /var/ossec/etc/ossec.conf; sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf; echo "RC_DIFF=$?"` | Hash sesudah restart sama dengan hash hasil M6 (dan berbeda dari M2); `RC_DIFF=1` dan diff terhadap cadangan tepat satu baris. Dicatat sebagai pembanding baru. | sama |
+
+**Bila izin M7 TIDAK diberikan setelah M6 (18 Des 2026):** pulihkan `ossec.conf` dari cadangan dan catat hash kembali ke `b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36` **sebelum menutup sesi**; tanpa M7 proses manager belum memuat perubahan (keadaan disk = keadaan berjalan) — [VERIFIKASI] setelah pemulihan.
+
+```bash
+sudo cp -a /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf
+sudo sha256sum /var/ossec/etc/ossec.conf   # harus b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36
+sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf; echo "RC_DIFF=$?"   # harus 0
+```
+
+- Simpan keluaran pemulihan di `bukti/preflight_H0_<tgl>_manager.txt` + sidecar `.sha256`; catat sebagai **M6 dibatalkan** (deviasi prosedural), bukan ronde.
+- Bila hash hasil pemulihan **tidak** `b1ec87f4…8b36` → STOP, jangan menutup sesi, laporkan ke Supervisor.
+- Sesi ditutup tanpa ronde; H0 dijadwalkan ulang.
 
 ---
 
@@ -156,5 +168,5 @@ sudo sha256sum /var/ossec/etc/ossec.conf
 
 ## 8. Yang belum diputuskan
 
-1. **M7:** izin tertulis Supervisor **pada hari-H setelah hasil M1–M6 ditempelkan**; belum diberikan sekarang (arahan 18 Des 2026). Tanpa itu: STOP sebelum M7.
+1. **M7:** izin tertulis Supervisor **pada hari-H setelah hasil M1–M6 ditempelkan**; belum diberikan sekarang (arahan 18 Des 2026). Tanpa itu: STOP sebelum M7 dan pulihkan `ossec.conf` (hash kembali `b1ec87f4…8b36`) sebelum menutup sesi (§2).
 2. **Flush state sebelum Fase 3:** Canon §3 menyebut *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. Ini restart manager kedua di luar M7; izinnya mengikuti mekanisme yang sama (tertulis, hari-H, setelah M1–M6; belum sekarang). Bila tidak disetujui, Fase 3 tidak boleh dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda yang tidak diputuskan tertulis.

@@ -10,7 +10,7 @@
 ## 1. Prasyarat (wajib lulus sebelum ronde dimulai)
 
 1. Semua gate pre-flight lulus: M1–M11 manager, T1–T4/T7 target, dan **kanari K1** (`USULAN_PREFLIGHT_H0_2026-12-18.md`).
-2. **M7** (restart manager setelah `logall_json` diubah) sudah mendapat **persetujuan tertulis Supervisor pada hari pelaksanaan**, **setelah hasil M1–M6 ditempelkan** ke Supervisor. Izin itu **belum diberikan sekarang**; tanpa izin tertulis hari-H → STOP sebelum M7.
+2. **M7** (restart manager setelah `logall_json` diubah) sudah mendapat **persetujuan tertulis Supervisor pada hari pelaksanaan**, **setelah hasil M1–M6 ditempelkan** ke Supervisor. Izin itu **belum diberikan sekarang**; tanpa izin tertulis hari-H → STOP sebelum M7, lalu **pulihkan `ossec.conf`** dari cadangan dan catat hash kembali `b1ec87f4…8b36` sebelum menutup sesi (`USULAN_PREFLIGHT_H0_2026-12-18.md` §2).
 3. Hash skrip dan manifest di target diperiksa (read-only):
 
 ```bash
@@ -42,6 +42,8 @@ export RONDE_MANAGER_RULES_CMD="ssh -o BatchMode=yes -o ConnectTimeout=4 wazuhad
 ```
 
   (variabel ini punya prioritas di baris 589; keberhasilan `sudo` non-interaktif lewat ssh **wajib diverifikasi** sebelum H1, [VERIFIKASI]). Semua perintah skrip tetap dijalankan lewat `sudo env ...` (lihat §3/§5), karena `sudo VAR=...` tidak meneruskan variabel.
+
+- **Uji sudo non-interaktif untuk H1 (pre-flight H1, 18 Des 2026):** sebelum H1, jalankan `ssh -o BatchMode=yes wazuhadmin@192.168.56.10 'sudo -n true; echo $?'` → harus tercetak **`0`**. Bila bukan 0 → **STOP**, jangan menjalankan H1, **jangan mengubah `/etc/sudoers` atau grup tanpa persetujuan Peneliti**; laporkan. Keluaran disimpan di `bukti/` + sidecar `.sha256`.
 
 ---
 

@@ -70,6 +70,18 @@
 
 **Amandemen 18 Des 2026 (kedua, arahan Supervisor; sebelum H0):** `PRAREGISTRASI_H0_2026-12-18.md` §5 — B_near_miss menjalankan hydra 2 percobaan + probe `/dev/tcp` (near-miss), sehingga FPR BENIGN default diperkirakan **langit-langit** dan tidak diskriminatif; endpoint tambahan **jumlah iterasi BENIGN dengan alert rule 100311** per subkelas + CI Wilson (H0 = 0 secara konstruksi, **bukan** bukti); **semua deskriptif**, tanpa klaim "lebih baik" bila CI Wilson 95% tumpang tindih. Perbaikan teknis di usulan: `sudo` untuk `grep`/`diff` M6 + kode keluar `diff` (harus 1), kanari `sh -c ":$KANARI_ID"` + satu `grep -a -F "$KANARI_ID"` (status `[VERIFIKASI]`), `sudo env RONDE_V3_HARAP_RULES_SHA=...` (variabel tidak diteruskan lewat `sudo VAR=...`), dan catatan gate `ruleset_manager` (ssh tanpa sudo) untuk H0/H1; logistik hari-H ditambahkan.
 
+**Amandemen 18 Des 2026 (ketiga, arahan Supervisor; sebelum H0):** koreksi mekanisme di `PRAREGISTRASI` §5.3 butir 3 — rule `100311` adalah **promosi dari `100310` pada kecocokan ke-8**, **bukan** pengganti 5760/5503; 5760/5503 tetap menyala dari hydra B_near_miss (rule default = sumber langit-langit). Pre-flight H1: `ssh wazuhadmin@192.168.56.10 'sudo -n true; echo $?'` harus `0` (jangan ubah sudoers tanpa persetujuan Peneliti). Bila izin M7 tidak diberikan setelah M6: pulihkan `ossec.conf` dari cadangan dan catat hash kembali `b1ec87f4…8b36` sebelum menutup sesi.
+
+### 3.1 Hash dokumen acuan H0 (versi final 18 Des 2026; dihitung dari berkas di commit ini)
+
+| Berkas | sha256 | Status |
+|---|---|---|
+| `PRAREGISTRASI_H0_2026-12-18.md` | `4f728669e3d1a1d0ce0c4019779c2d0b1137e790727f87fdbf6ef7738a387ce1` | amandemen kedua + ketiga; belum ada angka H0 |
+| `USULAN_PREFLIGHT_H0_2026-12-18.md` | `3376402359364f97167a8c426803344b19afc35587e644f0580ef35677d22b60` | usulan; **belum disetujui/dijalankan** |
+| `USULAN_RONDE_H0_2026-12-18.md` | `d925a95a8dcc44f88e96eb6de28f860a011caee3125b7c54441d49a36a37c9ed` | usulan; **belum disetujui/dijalankan** |
+
+Catatan: hash ini berlaku untuk versi berkas sesudah commit ini; bila berkas diubah lagi (amandemen bertanggal), hash baru dicatat di commit perubahan itu. Skrip `skrip/ronde_v3.sh` sha256 `8061705f…690e7` dan manifest `skrip/art_manifest_fase3.txt` sha256 `9768c9a4…b90f1` tidak berubah.
+
 ---
 
 ## 4. Pemetaan istilah
