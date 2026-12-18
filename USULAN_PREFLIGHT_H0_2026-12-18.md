@@ -1,6 +1,6 @@
 # USULAN_PREFLIGHT_H0_2026-12-18.md
 
-**Status:** **USULAN DIREVISI 18 Desember 2026 — BELUM DISETUJUI, BELUM DIJALANKAN.** Tidak ada VM yang disentuh dan tidak ada perintah di bawah ini yang dijalankan. Revisi mengikuti arahan Supervisor 18 Des 2026 butir 2–4; izin eksekusi belum ada.
+**Status:** **USULAN DIREVISI 18 Desember 2026 — BELUM DISETUJUI, BELUM DIJALANKAN.** Tidak ada VM yang disentuh dan tidak ada perintah di bawah ini yang dijalankan. Revisi mengikuti arahan Supervisor 18 Des 2026 butir 2–4 (revisi kedua: `sudo` untuk M6 + kode keluar `diff`, kanari `sh -c ":$KANARI_ID"`, izin M7/flush hanya pada hari-H setelah M1–M6 ditempel); izin eksekusi belum ada.
 **Tanggal:** 18 Desember 2026
 **Sumber kewenangan:** `PROJECT_CANON.md` §4.4 amandemen bertanggal 17 Des 2026; keputusan Peneliti 18 Des 2026 (H0 = Fase 3 + BENIGN); arahan Supervisor 18 Des 2026.
 **Sifat:** gate **manual** tambahan sebelum ronde H0. `skrip/ronde_v3.sh` **beku** — tidak diubah. Semua keluaran disimpan Peneliti sebagai berkas `bukti/` + sidecar `.sha256` dan diringkas di `bukti/preflight_H0_<tgl>_ringkas.tsv`.
@@ -14,7 +14,7 @@
 2. **Tanpa pelanggaran Canon §7.8:** tidak ada `apt`/`snap` upgrade, tidak ada `restart`/`reload` `systemd-journald` atau `auditd`, tidak ada reboot/shutdown/pause.
 3. **Urutan keseluruhan:** Manager M1–M5 → M6 (edit `ossec.conf` saja) → **M7 (hanya setelah persetujuan tertulis Supervisor/Peneliti pada hari pelaksanaan)** → M8–M11 → Target T1–T4, T7 → Kanari K1 → ronde (Fase 2 lalu Fase 3; lihat `USULAN_RONDE_H0_2026-12-18.md`).
 4. **Keputusan Peneliti 18 Des 2026:** H0 = **hanya Fase 3 (T1059.004) + BENIGN**, sama dengan H1; **urutan: Fase 2 (BENIGN) lalu Fase 3**; skor subset dan urutan ditulis **sebelum** H0 di `PRAREGISTRASI_H0_2026-12-18.md`. T1110.001 dan T1046 **tidak dijalankan** pada H0/H1 (`TIDAK DIUKUR`, bukan 0).
-5. **Restart manager M7 hanya setelah persetujuan tertulis Supervisor/Peneliti pada hari pelaksanaan.** Tanpa persetujuan itu: berhenti sebelum M7; jangan menjalankannya. Restart manager untuk *flush state* sebelum Fase 3 (bila disetujui; lihat paket ronde) juga memerlukan persetujuan tertulis pada hari pelaksanaan.
+5. **Restart manager M7 hanya setelah izin tertulis Supervisor pada hari-H, diberikan setelah hasil M1–M6 ditempelkan** (arahan 18 Des 2026; belum diberikan sekarang). Tanpa izin itu: berhenti sebelum M7; jangan menjalankannya. Restart manager untuk *flush state* sebelum Fase 3 (bila disetujui; lihat paket ronde) mengikuti mekanisme izin yang sama.
 
 ---
 
@@ -32,32 +32,32 @@
 
 ## 2. Aktivasi `logall_json` (sekali untuk H0+H1)
 
-**M6 — perintah persis (BELUM DIJALANKAN):**
+**M6 — perintah persis (BELUM DIJALANKAN).** `ossec.conf` milik `root:wazuh` mode 640 → **semua** `grep`/`diff` memakai `sudo`; kode keluar `diff` dicatat (bukan `|| true`).
 
 ```bash
 TS=$(date +%Y%m%dT%H%M%S)
 sudo cp -a /var/ossec/etc/ossec.conf /home/wazuhadmin/ossec.conf.bak_H0_$TS
 sudo sha256sum /var/ossec/etc/ossec.conf /home/wazuhadmin/ossec.conf.bak_H0_$TS
-grep -n 'logall_json' /var/ossec/etc/ossec.conf
+sudo grep -n 'logall_json' /var/ossec/etc/ossec.conf
 sudo cp -a /var/ossec/etc/ossec.conf /tmp/ossec.conf.H0.sebelum
 sudo sed -i 's#<logall_json>no</logall_json>#<logall_json>yes</logall_json>#' /var/ossec/etc/ossec.conf
-diff -u /tmp/ossec.conf.H0.sebelum /var/ossec/etc/ossec.conf || true
-sudo /var/ossec/bin/wazuh-analysisd -t
+sudo diff -u /tmp/ossec.conf.H0.sebelum /var/ossec/etc/ossec.conf; RC_DIFF=$?; echo "RC_DIFF=$RC_DIFF"
+sudo /var/ossec/bin/wazuh-analysisd -t; RC_ANALYSISD=$?; echo "RC_ANALYSISD=$RC_ANALYSISD"
 sudo sha256sum /var/ossec/etc/ossec.conf
 ```
 
 **Kriteria M6 (semua wajib):**
 
 1. Berkas cadangan ada; hash cadangan = hash M2.
-2. `grep -n 'logall_json'` menunjukkan **tepat 1 baris**, dan baris itu `<logall_json>no</logall_json>`. Bila tidak → STOP sebelum mengedit.
-3. `diff -u` hanya memuat **tepat satu baris berubah** (satu baris `-` dan satu baris `+` untuk baris yang sama: `no` → `yes`), tanpa hunk lain. Bila tidak → pulihkan dari cadangan (`sudo cp -a /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf`), lalu STOP dan lapor.
-4. `wazuh-analysisd -t` kode keluar 0. Bila gagal → pulihkan cadangan, STOP, lapor.
+2. `sudo grep -n 'logall_json'` menunjukkan **tepat 1 baris**, dan baris itu `<logall_json>no</logall_json>`. Bila tidak → STOP sebelum mengedit.
+3. `sudo diff -u` dengan **`RC_DIFF` harus `1`** (1 = ada beda; `0` = tidak ada perubahan → `sed` gagal → STOP; `2` = galat diff → STOP). Isi diff hanya **tepat satu baris berubah** (satu baris `-` dan satu baris `+` untuk baris yang sama: `no` → `yes`), tanpa hunk lain. Bila tidak → pulihkan dari cadangan (`sudo cp -a /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf`), lalu STOP dan lapor.
+4. `sudo /var/ossec/bin/wazuh-analysisd -t` dengan **`RC_ANALYSISD=0`**. Bila gagal → pulihkan cadangan, STOP, lapor.
 5. Hash `ossec.conf` sesudah edit dicatat sebagai **pembanding baru** (berbeda dari M2 hanya karena satu baris `logall_json`).
 
 | # | Perintah | Kriteria lulus | Bukti |
 |---|---|---|---|
-| M7 | `sudo systemctl restart wazuh-manager` | **Hanya setelah persetujuan tertulis Supervisor/Peneliti pada hari pelaksanaan.** Dijalankan **sekali** sebelum H0; waktu (UTC+8) dicatat; bersama M6 dicatat sebagai **deviasi bertanggal** (perubahan konfigurasi + restart). Tanpa persetujuan tertulis: STOP. | `bukti/preflight_H0_<tgl>_manager.txt` |
-| M8 | `sudo sha256sum /var/ossec/etc/ossec.conf; sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf \|\| true` | Hash sesudah restart sama dengan hash hasil M6 (dan berbeda dari M2); diff terhadap cadangan tepat satu baris. Dicatat sebagai pembanding baru. | sama |
+| M7 | `sudo systemctl restart wazuh-manager` | **Hanya setelah izin tertulis Supervisor pada hari-H, setelah hasil M1–M6 ditempelkan** (belum diberikan sekarang); tanpa izin: STOP. Dijalankan **sekali** sebelum H0; waktu (UTC+8) dicatat; bersama M6 dicatat sebagai **deviasi bertanggal** (perubahan konfigurasi + restart). | `bukti/preflight_H0_<tgl>_manager.txt` |
+| M8 | `sudo sha256sum /var/ossec/etc/ossec.conf; sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf; echo "RC_DIFF=$?"` | Hash sesudah restart sama dengan hash hasil M6 (dan berbeda dari M2); `RC_DIFF=1` dan diff terhadap cadangan tepat satu baris. Dicatat sebagai pembanding baru. | sama |
 
 ---
 
@@ -99,27 +99,31 @@ KANARI_ID="KANARI_H0_$(date -u +%Y%m%dT%H%M%SZ)"
 date -Is
 echo "$KANARI_ID"
 logger -t kanari_H0 "$KANARI_ID"
-sh -c "echo $KANARI_ID"
+sh -c ":$KANARI_ID"
 echo "KANARI_ID=$KANARI_ID T0=$T0"
 ```
 
-**Kriteria lulus (keduanya terlihat di manager `archives.json` dalam ≤ 60 dtk dari `T0`):**
+**Perubahan 18 Des 2026:** perintah shell kanari diganti `sh -c ":$KANARI_ID"` (tanpa spasi) — argumen yang memuat spasi dicatat auditd dalam bentuk heksadesimal, sehingga tidak cocok dengan `grep` string biasa. `:` adalah *builtin* shell, jadi yang terekam adalah EXECVE `sh -c ":KANARI_..."` (a3 memuat `KANARI_ID` apa adanya).
 
-1. Ada record **SYSCALL baru (timestamp ≥ `T0`) dengan `key` = `exec_detection`** (hasil salah satu perintah di atas) yang sampai ke manager (`archives.json` memuat `exec_detection`/`audit.key`); dan
-2. Ada **baris `logger -t kanari_H0` baru** (memuat `kanari_H0`/`KANARI_ID`) di `/var/ossec/logs/archives/archives.json` manager.
+**Kriteria lulus (terlihat di manager `archives.json` dalam ≤ 60 dtk dari `T0`) — status [VERIFIKASI] sampai teramati:**
 
-Pemeriksaan yang dicatat (read-only; contoh):
+1. **Satu** `grep -a -F "$KANARI_ID"` pada `/var/ossec/logs/archives/archives.json` memuat **kedua** jenis baris: **(a) baris logger** (`kanari_H0` + `KANARI_ID`), dan **(b) record EXECVE** hasil `sh -c ":$KANARI_ID"` (argumen memuat `:$KANARI_ID`); keduanya bertimestamp ≥ `T0`; dan
+2. Ada record **SYSCALL baru dengan `key` = `exec_detection`** (epoch ≥ `T0`) yang sampai ke manager (`archives.json` memuat `exec_detection`).
+
+Pemeriksaan yang dicatat (read-only):
 
 ```bash
-# manager
-sudo grep -a -E 'kanari_H0|KANARI_H0' /var/ossec/logs/archives/archives.json | tail -n 5
-sudo grep -a -E 'exec_detection|KANARI_H0' /var/ossec/logs/archives/archives.json | tail -n 5
-# target (korroborasi)
-sudo grep -aE 'type=SYSCALL.*key="exec_detection"' /var/log/audit/audit.log | tail -n 5
+# manager — satu pencarian memuat baris logger DAN record EXECVE
+sudo grep -a -F "$KANARI_ID" /var/ossec/logs/archives/archives.json | tail -n 10
+# manager — SYSCALL exec_detection dengan epoch >= T0 (periksa manual epoch pada baris)
+sudo grep -a -F 'exec_detection' /var/ossec/logs/archives/archives.json | tail -n 10
+# target (korroborasi; argumen kanari)
+sudo grep -aF "$KANARI_ID" /var/log/audit/audit.log | tail -n 5
 ```
 
 - Waktu target `T0` dan waktu pertama kali terlihat di manager dicatat; selisih harus **≤ 60 dtk**.
 - Bila salah satu tidak muncul dalam 60 dtk → **gate FAIL; ronde H0 tidak dimulai**; laporkan (jangan mulai dengan asumsi kanal hidup).
+- **Status [VERIFIKASI]:** apakah `logger -t` (syslog) benar-benar dikumpulkan agen target ke manager belum terbukti di repo (bukti `ossec.conf` target yang ada hanya menunjukkan `localfile` audit). Bila baris logger tidak muncul tetapi EXECVE muncul, gate tetap **FAIL** dan dilaporkan sebagai temuan (kanal syslog tidak terbukti) — bukan diabaikan.
 - Simpan keluaran sebagai `bukti/kanari_H0_<tgl>.txt` + sidecar `.sha256`; catat `KANARI_ID`, serial SYSCALL/EXECVE, waktu.
 - Kanari dilakukan **sebelum marker START** ronde; karena berada di luar jendela ukur (skrip menghitung dari `mulai_epoch`/marker tiap fase), kanari tidak dihitung ke metrik. Bila ada restart manager sebelum Fase 3 (bila disetujui), kanari diulang setelah M9–M11.
 
@@ -152,5 +156,5 @@ sudo sha256sum /var/ossec/etc/ossec.conf
 
 ## 8. Yang belum diputuskan
 
-1. **M7:** persetujuan tertulis Supervisor/Peneliti pada hari pelaksanaan (syarat mutlak; belum ada).
-2. **Flush state sebelum Fase 3:** Canon §3 menyebut *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. Ini adalah restart manager kedua di luar M7; paket ronde memasukkannya sebagai langkah yang juga menunggu persetujuan tertulis hari-H. Bila tidak disetujui, Fase 3 tidak boleh dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda yang tidak diputuskan tertulis.
+1. **M7:** izin tertulis Supervisor **pada hari-H setelah hasil M1–M6 ditempelkan**; belum diberikan sekarang (arahan 18 Des 2026). Tanpa itu: STOP sebelum M7.
+2. **Flush state sebelum Fase 3:** Canon §3 menyebut *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. Ini restart manager kedua di luar M7; izinnya mengikuti mekanisme yang sama (tertulis, hari-H, setelah M1–M6; belum sekarang). Bila tidak disetujui, Fase 3 tidak boleh dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda yang tidak diputuskan tertulis.

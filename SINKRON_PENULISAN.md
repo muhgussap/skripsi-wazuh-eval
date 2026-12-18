@@ -1,7 +1,7 @@
 # SINKRON_PENULISAN.md
 
 **Fungsi:** berkas penghubung antara eksperimen dan penulisan skripsi; dipakai asisten penulis di chat AI lain.
-**Sinkron terakhir:** 18 Desember 2026 · **Commit acuan (sebelum commit ini):** `2e05d27` (18 Des 2026) · **Commit yang menyentuh `LEDGER.md` sebelum commit ini:** `7f9333a` (17 Des 2026) · **commit ini** menyentuh `LEDGER.md` (deskripsi K-02b; status tidak diubah) dan `SINKRON_PENULISAN.md` bersama (hash: `git log -- SINKRON_PENULISAN.md`)
+**Sinkron terakhir:** 18 Desember 2026 · **Commit acuan (sebelum commit ini):** `799b627` (18 Des 2026) · **Commit terakhir yang menyentuh `LEDGER.md`:** `799b627` (18 Des 2026; deskripsi K-02b, status tidak berubah) · **Commit ini** hanya memperbarui dokumen usulan/pra-registrasi (amandemen kedua 18 Des) dan `SINKRON_PENULISAN.md`; `LEDGER.md`, skrip, manifest, rule beku tidak diubah (hash: `git log -- SINKRON_PENULISAN.md`)
 **Sumber status:** `LEDGER.md` (dibaca 18 Des 2026). **Aturan pemeliharaan:** berkas ini diperbarui pada commit yang sama setiap kali `LEDGER.md` berubah.
 **Catatan lokasi:** diminta sebagai `catatan/SINKRON_PENULISAN.md`; ditempatkan di **root** karena `PROJECT_CANON.md` §9 menetapkan `catatan/` = Reviewer saja. **Dikonfirmasi Peneliti 18 Des 2026: tetap di root.**
 **Larangan:** jangan menulis angka H0/H1/E0a/E2 (belum ada); jangan mengubah status; jangan mengarang.
@@ -53,7 +53,7 @@
 
 | Item | Status | Catatan |
 |---|---|---|
-| H0 | **belum ada** | Belum dijalankan; **diputuskan 18 Des 2026: cakupan = Fase 2 (BENIGN) + Fase 3 (T1059.004) saja, sama dengan H1**; urutan & skor subset di `PRAREGISTRASI_H0_2026-12-18.md`. Pre-flight usulan direvisi 18 Des (`USULAN_PREFLIGHT_H0_2026-12-18.md`), **belum disetujui/dijalankan**; paket ronde usulan: `USULAN_RONDE_H0_2026-12-18.md`. |
+| H0 | **belum ada** | Belum dijalankan; **diputuskan 18 Des 2026: cakupan = Fase 2 (BENIGN) + Fase 3 (T1059.004) saja, sama dengan H1**; urutan & skor subset di `PRAREGISTRASI_H0_2026-12-18.md` (**amandemen bertanggal 18 Des 2026, kedua**: endpoint FP rule `100311` per subkelas + CI Wilson; H0 = 0 secara konstruksi, bukan bukti; tanpa klaim "lebih baik" bila CI tumpang tindih; FPR BENIGN default diperkirakan di langit-langit). Pre-flight usulan direvisi (`USULAN_PREFLIGHT_H0_2026-12-18.md`, **belum disetujui/dijalankan**); paket ronde usulan: `USULAN_RONDE_H0_2026-12-18.md` (memuat logistik hari-H; izin M7 & flush Fase 3 diberikan tertulis pada hari-H setelah M1–M6 ditempelkan, **belum sekarang**). |
 | H1 (Fase 3 + BENIGN) | **belum ada** | Hold-out temporal; manifest sama; endpoint utama FP BENIGN. |
 | H1 T1110.001 / T1046 | **TIDAK DIUKUR** | Keputusan 17 Des 2026; **bukan 0**, bukan FN. |
 | E0a (T1046) | **belum ada** | Rancangan belum; hold-out baru. |
@@ -67,6 +67,8 @@
 | FP BENIGN H1, alert 100311/iterasi H1, recall H1 | **belum ada** | Jangan isi 0. |
 
 **Keputusan Peneliti 18 Des 2026:** H0 dijalankan **hanya Fase 3 + BENIGN** (sama dengan H1), **bukan** semua fase; skor subset dan urutan fase (Fase 2 BENIGN lalu Fase 3 T1059.004) ditulis **sebelum** H0 di `PRAREGISTRASI_H0_2026-12-18.md`.
+
+**Amandemen 18 Des 2026 (kedua, arahan Supervisor; sebelum H0):** `PRAREGISTRASI_H0_2026-12-18.md` §5 — B_near_miss menjalankan hydra 2 percobaan + probe `/dev/tcp` (near-miss), sehingga FPR BENIGN default diperkirakan **langit-langit** dan tidak diskriminatif; endpoint tambahan **jumlah iterasi BENIGN dengan alert rule 100311** per subkelas + CI Wilson (H0 = 0 secara konstruksi, **bukan** bukti); **semua deskriptif**, tanpa klaim "lebih baik" bila CI Wilson 95% tumpang tindih. Perbaikan teknis di usulan: `sudo` untuk `grep`/`diff` M6 + kode keluar `diff` (harus 1), kanari `sh -c ":$KANARI_ID"` + satu `grep -a -F "$KANARI_ID"` (status `[VERIFIKASI]`), `sudo env RONDE_V3_HARAP_RULES_SHA=...` (variabel tidak diteruskan lewat `sudo VAR=...`), dan catatan gate `ruleset_manager` (ssh tanpa sudo) untuk H0/H1; logistik hari-H ditambahkan.
 
 ---
 

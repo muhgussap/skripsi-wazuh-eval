@@ -10,7 +10,7 @@
 ## 1. Prasyarat (wajib lulus sebelum ronde dimulai)
 
 1. Semua gate pre-flight lulus: M1–M11 manager, T1–T4/T7 target, dan **kanari K1** (`USULAN_PREFLIGHT_H0_2026-12-18.md`).
-2. **M7** (restart manager setelah `logall_json` diubah) sudah mendapat **persetujuan tertulis Supervisor/Peneliti pada hari pelaksanaan**.
+2. **M7** (restart manager setelah `logall_json` diubah) sudah mendapat **persetujuan tertulis Supervisor pada hari pelaksanaan**, **setelah hasil M1–M6 ditempelkan** ke Supervisor. Izin itu **belum diberikan sekarang**; tanpa izin tertulis hari-H → STOP sebelum M7.
 3. Hash skrip dan manifest di target diperiksa (read-only):
 
 ```bash
@@ -35,13 +35,20 @@ Hash berbeda → **STOP** (jangan ronde).
 - T1110.001 (Fase 1) dan T1046 (Fase 4) **tidak dijalankan**; statusnya `TIDAK DIUKUR` (bukan 0).
 - `logall_json` aktif identik selama H0 (dari pre-flight; tidak diubah-ubah di tengah).
 - Gate ruleset: **`RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA`**; preflight skrip harus mencetak `ruleset_manager OK ... harap=TIDAK_ADA`. Bila `LEWAT`/`FAIL` → **ronde tidak sah**, jangan lanjut.
+- **Catatan gate ruleset (18 Des 2026):** gate di `ronde_v3.sh` baris 589 membaca `/var/ossec/etc/rules/local_rules.xml` lewat ssh **tanpa sudo**; berkas `root:wazuh` mode 640 → pembacaan sebagai `wazuhadmin` dapat gagal dan mengeluarkan `TIDAK_ADA`. Untuk **H0** itu **kebetulan cocok** dengan nilai harapan, sehingga gate bisa **lulus palsu** — karena itu ketiadaan `local_rules.xml` wajib dibuktikan gate **M4** (`ls -la /var/ossec/etc/rules/`, dengan `sudo`). Untuk **H1** (hash rule terpasang), gate tanpa sudo akan **gagal palsu**; siapkan:
+
+```bash
+export RONDE_MANAGER_RULES_CMD="ssh -o BatchMode=yes -o ConnectTimeout=4 wazuhadmin@192.168.56.10 'sudo sha256sum /var/ossec/etc/rules/local_rules.xml 2>/dev/null || echo TIDAK_ADA'"
+```
+
+  (variabel ini punya prioritas di baris 589; keberhasilan `sudo` non-interaktif lewat ssh **wajib diverifikasi** sebelum H1, [VERIFIKASI]). Semua perintah skrip tetap dijalankan lewat `sudo env ...` (lihat §3/§5), karena `sudo VAR=...` tidak meneruskan variabel.
 
 ---
 
 ## 3. Fase 2 (BENIGN) — dijalankan di TARGET
 
 ```bash
-sudo RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
+sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
   --fase 2 --iterasi 10 --jeda 250 \
   --user targetuser --target-user targetuser \
   --out /home/targetuser/hasil_eksperimen/H0_fase2_<YYYYMMDD>
@@ -56,7 +63,7 @@ Kriteria selesai:
 
 ## 4. Flush state sebelum Fase 3 (Canon §3; butuh persetujuan tertulis)
 
-Canon §3: *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. Karena ini restart manager **kedua** di luar M7, perintah di bawah **hanya boleh dijalankan setelah persetujuan tertulis Supervisor/Peneliti pada hari pelaksanaan**. Bila tidak disetujui, Fase 3 tidak dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda lebih pendek. Bila disetujui, jalankan di MANAGER:
+Canon §3: *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. Karena ini restart manager **kedua** di luar M7, perintah di bawah **hanya boleh dijalankan setelah izin tertulis Supervisor pada hari-H**, yang menurut arahan 18 Des 2026 diberikan **setelah hasil M1–M6 ditempelkan** — **belum diberikan sekarang**. Bila tidak disetujui, Fase 3 tidak dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda lebih pendek. Bila disetujui, jalankan di MANAGER:
 
 ```bash
 sudo systemctl restart wazuh-manager
@@ -75,7 +82,7 @@ pgrep -af wazuh-analysisd
 ## 5. Fase 3 (T1059.004) — dijalankan di TARGET
 
 ```bash
-sudo RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
+sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
   --fase 3 --iterasi 10 --jeda 250 \
   --art-manifest /home/targetuser/v3/art_manifest_fase3.txt \
   --user targetuser --target-user targetuser \
@@ -95,3 +102,19 @@ Kriteria selesai:
 2. Salin tarball artefak H0 ke luar VM; jangan `truncate` log.
 3. Analisis di manager: `analyze_wazuh_eval.py ... --strict-mitre`; ambang `level >= 5`; atribusi via `markers_v3.tsv`; syarat `Alert tak teratribusi = 0`. Skor subset mengikuti `PRAREGISTRASI_H0_2026-12-18.md`.
 4. Jangan mengubah rule/skrip/manifest dst. berdasarkan hasil H0 sebelum H1 (Canon §7.4).
+
+---
+
+## 7. Logistik hari-H (daftar periksa, 18 Des 2026)
+
+**Perkiraan lama:** **1,5–2 jam** (Fase 2 ≈ 10 × 250 dtk ≈ 42 mnt + overhead; Fase 3 ≈ 10 × 250 dtk ≈ 42 mnt + overhead ART; sisa untuk pre-flight, kanari, flush/restart manager + 60 dtk, dan penyalinan bukti).
+
+**Sebelum mulai (wajib):**
+- [ ] Laptop **tercolok ke listrik** (bukan baterai).
+- [ ] **Mode tidur/hibernate dimatikan** (Windows: *Sleep = Never*, tutup layar = *Do nothing*), *screensaver* tidak mengunci sesi VM.
+- [ ] **Windows Update ditunda** (tunda pembaruan + jam aktif; jangan restart).
+- [ ] **VM tidak di-pause/suspend**; VMware/VirtualBox tetap berjalan di latar, tidak ada *snapshot* di tengah ronde.
+- [ ] Tidak ada pekerjaan berat lain di laptop (kompilasi, unduhan besar) dan tidak ada ronde/eksperimen lain di VM.
+- [ ] Jam manager–target sudah dicek lewat gate `jam_manager` skrip (≤ 2000 ms).
+
+**Bila laptop tidur/restart atau VM di-pause di tengah ronde:** ronde **dibatalkan**; dicatat sebagai **deviasi** (tanggal, fase, iterasi terakhir yang selesai); jangan dilanjutkan dari titik terakhir dan jangan diulang di hari yang sama tanpa keputusan Supervisor. Log yang sudah ada tidak di-`truncate`; simpan sebagai bukti kegagalan/deviasi.
