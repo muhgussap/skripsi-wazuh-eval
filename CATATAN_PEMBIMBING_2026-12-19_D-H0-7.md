@@ -30,7 +30,7 @@
 
 1. **D-H0-7 (bertanggal 19 Des 2026):** Fase 3 H0 18 Des **TIDAK SAH sebagai H0** — melanggar `PRAREGISTRASI_H0_2026-12-18.md` §1 (manifest `art_manifest_fase3.txt`, sha256 `9768c9a4…b90f1`) dan `USULAN_RONDE_H0_2026-12-18.md` §5.
 2. Klaim **"terbukti blindspot"** untuk T1059.004 dan klaim **"H0 SAH"** dari laporan 18 Des **ditarik**.
-3. **Fase 2 H0 (BENIGN) valid sebagai pengukuran fase (bersyarat)** — cakupan dan invokasi sesuai pra-registrasi; tidak memerlukan manifest; syarat bukti tambahan (M4 dengan `sudo`, kanari K1, salinan `eval_H0_lengkap` + baris alert, `[TELEMETRI]`) dicatat di `catatan/review_2026-12-19_bukti_D-H0-7.md` §3. Ini **bukan** "ronde H0 sah".
+3. **Fase 2 H0 (BENIGN) 18 Des — hanya jejak forensik; TIDAK dipakai untuk skor/Bab 3** bila H0' dijalankan penuh (label "valid sebagai pengukuran fase BENIGN (bersyarat)" ditarik untuk pemakaian skor; lihat §5 butir 3).
 4. Temuan **`audit.key=exec_detection`** dan **aturan `T1059_*` tertutup** (dari seluruh `archives.json`) **tetap berlaku** — tidak bergantung pada sumber sub-tes Fase 3.
 5. Hasil 18 Des disimpan sebagai **"H0 percobaan pertama (cacat)"**; **tidak dipakai untuk skor H0/H1** dan angka Fase 3 18 Des **tidak dicatat sebagai hasil H0** di `SINKRON_PENULISAN.md`/`LEDGER.md`.
 6. Seluruh metrik gabungan N=20 dari evaluasi 18 Des (TP/FN/FP/TN, recall, precision, FPR, akurasi, F1) hanya boleh dilaporkan sebagai **"pelengkap, post-hoc, tidak dipra-registrasi"** — dan status itu menunggu penilaian Reviewer; bukan metrik utama H0.
@@ -50,7 +50,17 @@
 
 ## 4. Belum selesai
 
-- Penilaian Reviewer (`catatan/review_2026-12-19_D-H0-7.md`) — diminta 19 Des 2026.
-- Penutupan D-H0-7 di `LEDGER.md` (oleh Pembimbing) setelah review; status ledger saat ini tidak diubah.
-- Ronde H0 ulang belum dijadwalkan dan belum diizinkan.
+- Penilaian Reviewer (`catatan/review_2026-12-19_D-H0-7.md`, `catatan/review_2026-12-19_bukti_D-H0-7.md`) — diterima 19 Des 2026.
+- **D-H0-7 ditutup `CLOSED` di `LEDGER.md` 19 Des 2026** (baris ditambahkan; K-02b tetap `OPEN`; `PRAREGISTRASI_H0_2026-12-18.md` tidak diubah).
+- Ronde H0 ulang (H0') belum dijadwalkan dan belum diizinkan; jalur minimum §5 butir 5 belum dikerjakan.
 - Pemeriksaan riwayat perintah shell target (opsional; bukti audit sudah cukup).
+
+---
+
+## 5. Entri bertanggal 19 Desember 2026 (revisi 4; bukan amandemen `PRAREGISTRASI_H0`)
+
+1. **Koreksi epoch `audit.log.1`:** `1797425481` = **2026-12-16 20:51:21 +08:00** (16 Des), bukan "sekitar 17 Des" yang tertulis di `catatan/review_2026-12-19_bukti_D-H0-7.md` §5 #9; catatan review lama **tidak disunting**.
+2. **RB19-11 — pelaporan endpoint pra-registrasi §5.2 (bukan amandemen):** E-FP-311 pada `B_murni` **0/5** dan `B_near_miss` **0/5**, CI Wilson 95% per subkelas (n=5) **0,0–43,4%**; label wajib: "**0 secara konstruksi** karena rule `100311` tidak ada pada ruleset default; **bukan bukti peningkatan**". CI Wilson 95% **FPR Fase 2** per subkelas: `B_murni` 0/5 = **0,0–43,4%**; `B_near_miss` 5/5 = **56,6–100,0%**.
+3. **Koreksi label Fase 2 18 Des (06/07/08):** **TIDAK dipakai untuk skor atau Bab 3** bila H0' dijalankan penuh; dipertahankan hanya sebagai **jejak forensik** (kalimat "valid sebagai pengukuran fase BENIGN (bersyarat)" ditarik untuk pemakaian skor). Bukti arsip: K1 `KANARI_H0_20261218T122532Z` latensi **0,623 dtk**; 10/10 `[TELEMETRI]` OK (`[SELESAI] kode=0`). Namun bukti ruleset pra-ronde (M3/M4/M8) **tidak utuh** — hanya korroborasi `post_f3_mgr_20261218.txt` (`LOCAL_RULES_TIDAK_ADA`, mtime `/var/ossec/etc/rules` Dec 13 14:45, PID 6845) → **bukan bukti K-02a (a)**.
+4. **Koreksi label kanari pra-Fase 3 18 Des:** status = **GERBANG TIDAK TERBUKTI** (bukan "minor non-pemutus"). Fakta: `kanari_H0_f3_target` (`KANARI_H0F3_20261218T133705Z`, 21:37:05) tidak cocok dengan `kanari_H0_f3_manager` (`KANARI_H0F3_20261218T133305Z`, 21:33:05, di tengah restart 21:32:46–21:33:42); `kanari_H0_f3b_manager` (`KANARI_H0F3B_20261218T133805Z`, 21:38:05) tanpa pasangan target di arsip. **Syarat wajib H0' & H1:** 1 ID unik per pasangan, bukti target & manager tertaut ID sama, lulus **sebelum** marker START. **Dicatat terpisah tanpa menebak sebab:** disk manager 31G→34G (+6,42 MB log) dan call trace `native_safe_halt` 18:49:03 di T3 (K-11b `OPEN`).
+5. **Jalur minimum sebelum H0' (tanpa RB19 baru):** (i) tutup D-H0-7 — selesai 19 Des 2026 di `LEDGER.md`, K-02b tetap `OPEN`; (ii) satu skrip parser langkah-2 **ber-hash** (RB19-09; deklarasi 8 butir dalam satu berkas; 18 Des = post-hoc); (iii) perbaiki label RB19-10 (`start-1s..end+5s` vs `start..end`); (iv) gate `subtes_sumber=art_manifest` + sha256 `9768c9a47f37c5c36e8240a0f8acaed03e4edf591639e068fc65b7c80e2b90f1` + cek `[AMBANG-V3]` ≈490; (v) kanari berpasangan tertaut ID **sebelum START**.

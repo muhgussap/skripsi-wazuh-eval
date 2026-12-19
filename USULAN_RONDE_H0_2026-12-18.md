@@ -138,7 +138,7 @@ stop_ronde() {
 }
 
 L=""
-for k in $(seq 1 300); do
+for k in $(seq 1 120); do
   L=$(sudo grep -a -m1 -E '^\[FASE\] subtes_sumber=' "$OUT/bukti_ronde_v3.txt" 2>/dev/null)
   [ -n "$L" ] && break
   sleep 1
@@ -170,10 +170,12 @@ esac
 wait "$BG"
 ```
 
+> **Batas waktu tunggu diseragamkan 19 Des 2026: SATU angka — 120 dtk** untuk kedua loop §5a.1 (`[FASE] subtes_sumber=` dan `f3_iter1.cmd`), menggantikan 300 dtk pada loop pertama (revisi 19 Des sebelumnya). **Alasan teknis:** (i) `ronde_v3.sh` menjalankan `preflight` (baris 951) dan `buat_wordlist` (952) **sebelum** `mulai` (955) dicatat di baris 956; baris `[FASE] subtes_sumber=` dicetak oleh `case` baris 963–968, hanya 4 panggilan `log` (957–960) sesudahnya, dan **sebelum** loop iterasi (976). (ii) Pada run 18 Des, invokasi `EXECVE 3624` epoch `1797601543.892` → `[FASE] fase=3 mulai=2026-12-18T21:45:53+08:00` epoch `1797601553` = **≈9 dtk** untuk preflight+wordlist, lalu baris sumber muncul ≤1 dtk sesudahnya. (iii) `f3_iter1.cmd` ditulis baris **869** segera setelah `marker START` baris 979 → `kerja` baris 981 → `kerja_t1059`; **tidak ada `sleep`** sebelum iterasi 1; eksekusi baru mulai baris 870 (`jalankan` → 798–800). Maka 120 dtk (polling 1 dtk) memberi margin >10× atas ≈10 dtk terukur, sedangkan 300 dtk tidak menambah keamanan dan hanya memperpanjang fase salah sebelum dihentikan. **Konsekuensi:** loop kedua (`.cmd`, maks 120 dtk) tetap; loop pertama kini juga **120 dtk**.
+
 > **Catatan eksekusi (19 Des 2026, read-only `skrip/ronde_v3.sh` sha256 `8061705f…690e7`):** baris `[FASE] subtes_sumber=` dicetak **sebelum** loop iterasi (baris 963–968); `f3_iter1.cmd` ditulis di `kerja_t1059` baris **869** lalu perintah dijalankan `jalankan` baris **870** (eksekusi `timeout 200 … bash -c "$cmd"` baris 798–800), dipanggil dari `kerja` baris 981 setelah `marker START` baris 979. **Konsekuensi:** cek `f3_iter1.cmd` dilakukan **sebelum** iterasi 1 selesai (dalam detik pertama fase, jauh sebelum jeda 250 dtk). **Alternatif aman:** jalankan perintah tanpa `&` di foreground lalu tekan **Ctrl+C** (SIGINT) di terminal yang sama saat gate gagal.
 
 **Aturan 5a.1:**
-1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, path persis `/home/targetuser/v3/art_manifest_fase3.txt`, sha256 `9768c9a4…b90f1`; jangan menambal `EXP`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **300 dtk** → **hentikan fase saat itu juga** dengan `stop_ronde` (SIGINT ke PID `ronde_v3.sh` yang memakai `--out "$OUT"`; **bukan** `pkill -f` berpola luas), catat **deviasi** (tanggal, iterasi terakhir, berkas), simpan bukti, jangan skor.
+1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, path persis `/home/targetuser/v3/art_manifest_fase3.txt`, sha256 `9768c9a4…b90f1`; jangan menambal `EXP`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **120 dtk** → **hentikan fase saat itu juga** dengan `stop_ronde` (SIGINT ke PID `ronde_v3.sh` yang memakai `--out "$OUT"`; **bukan** `pkill -f` berpola luas), catat **deviasi** (tanggal, iterasi terakhir, berkas), simpan bukti, jangan skor.
 2. `f3_iter1.cmd` **wajib** memuat `Invoke-AtomicTest` (bukan `bash -c 'printf ART-T1059-004-1'`); bila tidak → hentikan fase (aturan 1). Bila setelah `stop_ronde` masih ada anak `timeout 200`/`pwsh` dari PID yang sama, biarkan selesai (maks 200 dtk) atau `sudo kill -TERM <pid anak spesifik>`; jangan pakai pola luas.
 3. **Bedakan waktu gagal (review 19 Des):** bila gagal **sebelum** marker `START iter=1` (belum ada pengukuran) → fase belum mengukur; pengulangan di hari yang sama hanya dengan **izin tertulis Peneliti (setelah tinjauan Supervisor)**. Bila **sesudah** iterasi berjalan → deviasi; **jangan** ulang di hari yang sama dan jangan skor.
 4. **Khusus H1:** selain gate manifest, gate `ruleset_manager` wajib `OK` dengan `RONDE_V3_HARAP_RULES_SHA` = sha256 rule tuned yang dibekukan dan `ssh ... 'sudo -n true; echo $?'` = `0`; `LEWAT`/`FAIL` → jangan jalankan H1.
