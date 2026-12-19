@@ -12,9 +12,9 @@
 
 1. **Gagal-keras:** setiap gate wajib lulus. Bila satu gate gagal/tidak bisa dibuktikan, ronde H0 **tidak boleh dimulai**; kejadian dicatat sebagai deviasi, bukan diteruskan. Jangan mengakali gate dengan menonaktifkan pemeriksaan.
 2. **Tanpa pelanggaran Canon §7.8:** tidak ada `apt`/`snap` upgrade, tidak ada `restart`/`reload` `systemd-journald` atau `auditd`, tidak ada reboot/shutdown/pause.
-3. **Urutan keseluruhan:** Manager M1–M5 → M6 (edit `ossec.conf` saja) → **M7 (hanya setelah persetujuan tertulis Supervisor/Peneliti pada hari pelaksanaan)** → M8–M11 → Target T1–T4, T7 → Kanari K1 → ronde (Fase 2 lalu Fase 3; lihat `USULAN_RONDE_H0_2026-12-18.md`).
+3. **Urutan keseluruhan:** Manager M1–M5 → M6 (edit `ossec.conf` saja) → **M7 (hanya setelah izin tertulis Peneliti, setelah tinjauan Supervisor, pada hari pelaksanaan)** → M8–M11 → Target T1–T4, T7 → Kanari K1 → ronde (Fase 2 lalu Fase 3; lihat `USULAN_RONDE_H0_2026-12-18.md`).
 4. **Keputusan Peneliti 18 Des 2026:** H0 = **hanya Fase 3 (T1059.004) + BENIGN**, sama dengan H1; **urutan: Fase 2 (BENIGN) lalu Fase 3**; skor subset dan urutan ditulis **sebelum** H0 di `PRAREGISTRASI_H0_2026-12-18.md`. T1110.001 dan T1046 **tidak dijalankan** pada H0/H1 (`TIDAK DIUKUR`, bukan 0).
-5. **Restart manager M7 hanya setelah izin tertulis Supervisor pada hari-H, diberikan setelah hasil M1–M6 ditempelkan** (arahan 18 Des 2026; belum diberikan sekarang). Tanpa izin itu: berhenti sebelum M7; jangan menjalankannya. Restart manager untuk *flush state* sebelum Fase 3 (bila disetujui; lihat paket ronde) mengikuti mekanisme izin yang sama.
+5. **Restart manager M7 hanya setelah izin tertulis Peneliti (setelah tinjauan Supervisor) pada hari-H, diberikan setelah hasil M1–M6 ditempelkan** (belum diberikan sekarang). Tanpa izin itu: berhenti sebelum M7; jangan menjalankannya. Restart manager untuk *flush state* sebelum Fase 3 (bila disetujui; lihat paket ronde) mengikuti mekanisme izin yang sama.
 
 ---
 
@@ -56,7 +56,7 @@ sudo sha256sum /var/ossec/etc/ossec.conf
 
 | # | Perintah | Kriteria lulus | Bukti |
 |---|---|---|---|
-| M7 | `sudo systemctl restart wazuh-manager` | **Hanya setelah izin tertulis Supervisor pada hari-H, setelah hasil M1–M6 ditempelkan** (belum diberikan sekarang); tanpa izin: STOP dan **pulihkan** (lihat di bawah). Dijalankan **sekali** sebelum H0; waktu (UTC+8) dicatat; bersama M6 dicatat sebagai **deviasi bertanggal** (perubahan konfigurasi + restart). | `bukti/preflight_H0_<tgl>_manager.txt` |
+| M7 | `sudo systemctl restart wazuh-manager` | **Hanya setelah izin tertulis Peneliti (setelah tinjauan Supervisor) pada hari-H, setelah hasil M1–M6 ditempelkan** (belum diberikan sekarang); tanpa izin: STOP dan **pulihkan** (lihat di bawah). Dijalankan **sekali** sebelum H0; waktu (UTC+8) dicatat; bersama M6 dicatat sebagai **deviasi bertanggal** (perubahan konfigurasi + restart). | `bukti/preflight_H0_<tgl>_manager.txt` |
 | M8 | `sudo sha256sum /var/ossec/etc/ossec.conf; sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf; echo "RC_DIFF=$?"` | Hash sesudah restart sama dengan hash hasil M6 (dan berbeda dari M2); `RC_DIFF=1` dan diff terhadap cadangan tepat satu baris. Dicatat sebagai pembanding baru. | sama |
 
 **Bila izin M7 TIDAK diberikan setelah M6 (18 Des 2026):** pulihkan `ossec.conf` dari cadangan dan catat hash kembali ke `b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36` **sebelum menutup sesi**; tanpa M7 proses manager belum memuat perubahan (keadaan disk = keadaan berjalan) — [VERIFIKASI] setelah pemulihan.
@@ -168,5 +168,5 @@ sudo sha256sum /var/ossec/etc/ossec.conf
 
 ## 8. Yang belum diputuskan
 
-1. **M7:** izin tertulis Supervisor **pada hari-H setelah hasil M1–M6 ditempelkan**; belum diberikan sekarang (arahan 18 Des 2026). Tanpa itu: STOP sebelum M7 dan pulihkan `ossec.conf` (hash kembali `b1ec87f4…8b36`) sebelum menutup sesi (§2).
+1. **M7:** izin tertulis Peneliti (setelah tinjauan Supervisor) **pada hari-H setelah hasil M1–M6 ditempelkan**; belum diberikan sekarang. Tanpa itu: STOP sebelum M7 dan pulihkan `ossec.conf` (hash kembali `b1ec87f4…8b36`) sebelum menutup sesi (§2).
 2. **Flush state sebelum Fase 3:** Canon §3 menyebut *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. Ini restart manager kedua di luar M7; izinnya mengikuti mekanisme yang sama (tertulis, hari-H, setelah M1–M6; belum sekarang). Bila tidak disetujui, Fase 3 tidak boleh dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda yang tidak diputuskan tertulis.

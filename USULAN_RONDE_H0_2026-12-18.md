@@ -11,7 +11,7 @@
 ## 1. Prasyarat (wajib lulus sebelum ronde dimulai)
 
 1. Semua gate pre-flight lulus: M1–M11 manager, T1–T4/T7 target, dan **kanari K1** (`USULAN_PREFLIGHT_H0_2026-12-18.md`).
-2. **M7** (restart manager setelah `logall_json` diubah) sudah mendapat **persetujuan tertulis Supervisor pada hari pelaksanaan**, **setelah hasil M1–M6 ditempelkan** ke Supervisor. Izin itu **belum diberikan sekarang**; tanpa izin tertulis hari-H → STOP sebelum M7, lalu **pulihkan `ossec.conf`** dari cadangan dan catat hash kembali `b1ec87f4…8b36` sebelum menutup sesi (`USULAN_PREFLIGHT_H0_2026-12-18.md` §2).
+2. **M7** (restart manager setelah `logall_json` diubah) sudah mendapat **izin tertulis Peneliti (setelah tinjauan Supervisor) pada hari pelaksanaan**, **setelah hasil M1–M6 ditempelkan**. Izin itu **belum diberikan sekarang**; tanpa izin tertulis hari-H → STOP sebelum M7, lalu **pulihkan `ossec.conf`** dari cadangan dan catat hash kembali `b1ec87f4…8b36` sebelum menutup sesi (`USULAN_PREFLIGHT_H0_2026-12-18.md` §2).
 3. Hash skrip dan manifest di target diperiksa (read-only):
 
 ```bash
@@ -25,7 +25,7 @@ sha256sum /home/targetuser/v3/ronde_v3.sh /home/targetuser/v3/art_manifest_fase3
 
 Hash berbeda → **STOP** (jangan ronde).
 
-4. `--out` **baru** (belum ada) untuk tiap fase. Jangan memakai ulang direktori B12/r2 dan jangan memakai `--tambahkan`.
+4. `--out` **baru** (belum ada) untuk tiap fase. Jangan memakai ulang direktori B12 (label lama "r2") dan jangan memakai `--tambahkan`.
 
 ---
 
@@ -35,6 +35,8 @@ Hash berbeda → **STOP** (jangan ronde).
 - Masing-masing `--iterasi 10 --jeda 250`; selisih jam manager–target < 2 dtk (gate `jam_manager` skrip).
 - T1110.001 (Fase 1) dan T1046 (Fase 4) **tidak dijalankan**; statusnya `TIDAK DIUKUR` (bukan 0).
 - `logall_json` aktif identik selama H0 (dari pre-flight; tidak diubah-ubah di tengah).
+- **JANGAN rollback `logall_json` di antara H0 ulang dan H1** (Canon §4.4 amandemen 17 Des 2026): aktifkan sebelum H0 ulang, pertahankan `yes` sampai H1 selesai; rollback hanya setelah H1 dan dicatat sebagai deviasi bertanggal.
+- **Flush+restart sebelum tiap fase:** sebelum Fase 2 (= **M7** setelah `logall_json` diubah) dan sebelum Fase 3 (§4). Tanpa flush/restart yang sah, fase tidak dijalankan.
 - Gate ruleset: **`RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA`**; preflight skrip harus mencetak `ruleset_manager OK ... harap=TIDAK_ADA`. Bila `LEWAT`/`FAIL` → **ronde tidak sah**, jangan lanjut.
 - **Catatan gate ruleset (18 Des 2026):** gate di `ronde_v3.sh` baris 589 membaca `/var/ossec/etc/rules/local_rules.xml` lewat ssh **tanpa sudo**; berkas `root:wazuh` mode 640 → pembacaan sebagai `wazuhadmin` dapat gagal dan mengeluarkan `TIDAK_ADA`. Untuk **H0** itu **kebetulan cocok** dengan nilai harapan, sehingga gate bisa **lulus palsu** — karena itu ketiadaan `local_rules.xml` wajib dibuktikan gate **M4** (`ls -la /var/ossec/etc/rules/`, dengan `sudo`). Untuk **H1** (hash rule terpasang), gate tanpa sudo akan **gagal palsu**; siapkan:
 
@@ -64,9 +66,9 @@ Kriteria selesai:
 
 ---
 
-## 4. Flush state sebelum Fase 3 (Canon §3; butuh persetujuan tertulis)
+## 4. Flush state sebelum Fase 3 (dan sebelum Fase 2 = M7) — Canon §3
 
-Canon §3: *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. Karena ini restart manager **kedua** di luar M7, perintah di bawah **hanya boleh dijalankan setelah izin tertulis Supervisor pada hari-H**, yang menurut arahan 18 Des 2026 diberikan **setelah hasil M1–M6 ditempelkan** — **belum diberikan sekarang**. Bila tidak disetujui, Fase 3 tidak dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda lebih pendek. Bila disetujui, jalankan di MANAGER:
+Canon §3: *flush state* (`restart wazuh-manager` + 60 dtk) sebelum tiap fase. **Sebelum Fase 2**, flush ini adalah **M7** (restart setelah `logall_json` diubah). **Sebelum Fase 3**, ini restart manager kedua. Keduanya **hanya boleh dijalankan setelah izin tertulis Peneliti (setelah tinjauan Supervisor) pada hari-H**, yang diberikan **setelah hasil M1–M6 ditempelkan** — **belum diberikan sekarang**. Bila tidak disetujui, Fase 3 tidak dijalankan dan H0 tidak lengkap; jangan mengganti diam-diam dengan jeda lebih pendek. Bila disetujui, jalankan di MANAGER:
 
 ```bash
 sudo systemctl restart wazuh-manager
@@ -101,11 +103,13 @@ Kriteria selesai:
 
 ---
 
-## 5a. Gate manual manifest Fase 3 — segera setelah fase dimulai (berlaku H0 ulang dan H1)
+## 5a. Gate manual manifest Fase 3 — dua tahap (berlaku H0 ulang dan H1)
 
-**Latar:** 18 Des 2026 Fase 3 H0 berjalan **tanpa `--art-manifest`** (rekaman `audit(...:3624)` `argc=14`; `bukti_ronde_v3.txt`: `[FASE] subtes_sumber=daftar_lokal_bukan_art`; `f3_iter1.cmd` = `bash -c 'printf ART-T1059-004-1'`) → **D-H0-7**. Skrip `ronde_v3.sh` **beku** (tidak diubah): bila argumen tidak diberikan, skrip diam-diam memakai 10 perintah default. Karena itu gate ini **manual dan wajib**, dijalankan **segera setelah Fase 3 dimulai** — sebelum Fase 3 selesai.
+**Latar:** 18 Des 2026 Fase 3 H0 berjalan **tanpa `--art-manifest`** (rekaman `audit(...:3624)` `argc=14`; `bukti_ronde_v3.txt`: `[FASE] subtes_sumber=daftar_lokal_bukan_art`; `f3_iter1.cmd` = `bash -c 'printf ART-T1059-004-1'`) → **D-H0-7**. Skrip `ronde_v3.sh` **beku** (tidak diubah): bila argumen tidak diberikan, skrip diam-diam memakai 10 perintah default.
 
-**Langkah (di TARGET, sebagai `targetuser`; ganti `<YYYYMMDD>`):**
+**Dua tahap yang dipisah tegas:** **(a) cek awal** — segera setelah Fase 3 mulai, menentukan lanjut/henti; **(b) cek akhir fase** — setelah fase selesai, menentukan sah/tidak berdasarkan beban kerja. **Keduanya wajib**; (a) tidak menggantikan (b).
+
+### 5a.1 Cek awal — segera setelah Fase 3 dimulai
 
 ```bash
 OUT=/home/targetuser/hasil_eksperimen/H0U_fase3_<YYYYMMDD>
@@ -130,21 +134,36 @@ if [ "$L" != "$EXP" ]; then
   pgrep -af ronde_v3.sh || echo "proses_ronde_sudah_berhenti"
   exit 1
 fi
-echo "GATE-MANIFEST OK"
+C1=$(head -n 1 "$OUT/ronde/f3_iter1.cmd" 2>/dev/null)
+echo "GATE_FASE3_ITER1=$C1"
+case "$C1" in
+  *Invoke-AtomicTest*) echo "GATE-ITER1 OK" ;;
+  *) echo "GATE-ITER1 FAIL — hentikan fase sekarang"
+     sudo pkill -f "/home/targetuser/v3/ronde_v3.sh.*${OUT}"
+     exit 1 ;;
+esac
 wait "$BG"
 ```
 
-**Aturan gate:**
-1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, path persis `/home/targetuser/v3/art_manifest_fase3.txt`, dan sha256 `9768c9a4…b90f1`; jangan menambal `EXP`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **300 dtk** → **hentikan fase saat itu juga** (`pkill` di atas), catat sebagai **deviasi** (tanggal, iterasi terakhir, berkas), simpan bukti, jangan skor fasenya.
-2. **Bedakan waktu gagal (tambahan review 19 Des):** bila baris salah/tidak muncul **sebelum** marker `START iter=1` (belum ada pengukuran) → fase belum mengukur; pengulangan di hari yang sama hanya dengan **izin Supervisor**. Bila **sesudah** iterasi berjalan → deviasi; **jangan** ulang di hari yang sama dan jangan skor.
-3. **Cek beban kerja ART (tambahan review 19 Des; skrip hanya menuntut `execve_kerja >= 10`):**
-   - `f3_iter1.cmd` **wajib** memuat `Invoke-AtomicTest` (bukan `bash -c 'printf ART-T1059-004-1'`);
-   - pada akhir fase `[AMBANG-V3] ... execve_kerja_serial` harus **≈ 490** (pembanding r2: 490; delta ≈ 49/iterasi), **bukan** sekadar `LULUS` (32 pun `LULUS` di skrip). Bila ≈32 atau jauh di bawah 490 → fase **tidak sah**, catat deviasi.
-4. **Khusus H1 (tambahan review 19 Des):** selain gate manifest ini, gate `ruleset_manager` wajib `OK` dengan `RONDE_V3_HARAP_RULES_SHA` = sha256 rule tuned yang dibekukan dan `ssh ... 'sudo -n true; echo $?'` = `0`; `LEWAT`/`FAIL` → jangan jalankan H1.
-5. Simpan keluaran konsol (`/tmp/H0U_fase3_console_<YYYYMMDD>.txt`) dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/`. Gate ini kontrol manual operator — bila tidak dijalankan, catat sebagai deviasi prosedur.
-6. **Bukti tambahan (opsional):** catat rekaman EXECVE invokasi yang memuat `--art-manifest`:
-   `sudo grep -a 'ronde_v3.sh' /var/log/audit/audit.log | grep -F 'H0U_fase3' | tail -n 5`
-7. Gate ini **berlaku juga untuk H1** (path `--out` H1 dan sha manifest sama `9768c9a4…b90f1`, sebelum ruleset tuned dipasang), ditambah butir 4.
+**Aturan 5a.1:**
+1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, path persis `/home/targetuser/v3/art_manifest_fase3.txt`, sha256 `9768c9a4…b90f1`; jangan menambal `EXP`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **300 dtk** → **hentikan fase saat itu juga** (`pkill`), catat **deviasi** (tanggal, iterasi terakhir, berkas), simpan bukti, jangan skor.
+2. `f3_iter1.cmd` **wajib** memuat `Invoke-AtomicTest` (bukan `bash -c 'printf ART-T1059-004-1'`); bila tidak → hentikan fase (aturan 1).
+3. **Bedakan waktu gagal (review 19 Des):** bila gagal **sebelum** marker `START iter=1` (belum ada pengukuran) → fase belum mengukur; pengulangan di hari yang sama hanya dengan **izin tertulis Peneliti (setelah tinjauan Supervisor)**. Bila **sesudah** iterasi berjalan → deviasi; **jangan** ulang di hari yang sama dan jangan skor.
+4. **Khusus H1:** selain gate manifest, gate `ruleset_manager` wajib `OK` dengan `RONDE_V3_HARAP_RULES_SHA` = sha256 rule tuned yang dibekukan dan `ssh ... 'sudo -n true; echo $?'` = `0`; `LEWAT`/`FAIL` → jangan jalankan H1.
+5. Simpan keluaran konsol (`/tmp/H0U_fase3_console_<YYYYMMDD>.txt`), `f3_iter1.cmd`, dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/` (oleh Peneliti). Gate ini kontrol manual operator — bila tidak dijalankan, catat sebagai **deviasi prosedur**.
+6. **Bukti tambahan (opsional):** `sudo grep -a 'ronde_v3.sh' /var/log/audit/audit.log | grep -F 'H0U_fase3' | tail -n 5` (rekaman EXECVE invokasi yang memuat `--art-manifest`).
+
+### 5a.2 Cek akhir fase — setelah `[FASE-SELESAI]`, sebelum fase dinyatakan sah
+
+```bash
+sudo grep -a -E '^\[AMBANG-V3\] fase=3' "$OUT/bukti_ronde_v3.txt"
+sudo grep -L 'Invoke-AtomicTest' "$OUT"/ronde/f3_iter*.cmd   # harus KOSONG (semua 10 .cmd memuat Invoke-AtomicTest)
+```
+
+**Aturan 5a.2:**
+1. `[AMBANG-V3] ... execve_kerja_serial` harus **≈ 490** (pembanding **B12** = 490; delta ≈ 49/iterasi), **bukan** sekadar `hasil=LULUS` — skrip hanya menuntut `execve_kerja >= 10`, sehingga 32 pun `LULUS` (kasus D-H0-7). Bila ≈32 atau jauh di bawah 490 → fase **tidak sah**, catat deviasi.
+2. `grep -L` di atas harus **kosong**; bila ada `.cmd` tanpa `Invoke-AtomicTest` → fase **tidak sah**.
+3. Simpan kedua keluaran ke `bukti/` (oleh Peneliti) + sidecar `.sha256`.
 
 ---
 
