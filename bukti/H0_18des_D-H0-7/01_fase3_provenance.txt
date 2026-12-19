@@ -1,0 +1,63 @@
+=== [MULAI]/[FASE]/[AMBANG-V3]/[AKHIR] bukti_ronde_v3.txt Fase 3 ===
+105: [FASE] subtes_sumber=daftar_lokal_bukan_art jumlah=10
+147: [AMBANG-V3] fase=3 iterasi=10 execve_kerja_serial=32 execve_serial_total=446 execdet_serial=496 syarat_min=10 hasil=LULUS
+150: [AKHIR] sesi=20261218T214543 waktu=2026-12-18T22:24:37+08:00 mode=PRODUKSI
+151: [AKHIR] out=/home/targetuser/hasil_eksperimen/H0_fase3_20261218 bukti=/home/targetuser/hasil_eksperimen/H0_fase3_20261218/bukti_ronde_v3.txt
+152: [AKHIR] tabel fase (fase|iterasi|execve_kerja|execve_total|execdet|syarat|hasil):
+153: [AKHIR]   3	10	32	446	496	10	LULUS
+154: [AKHIR] preflight(fase|diperiksa|lulus|gagal|lewat): 3	19	19	0	0
+=== fase_ringkas.tsv ===
+3	10	32	446	496	10	LULUS
+=== f3_iter1..10.cmd ===
+--- f3_iter1.cmd ---
+bash -c 'printf ART-T1059-004-1'
+--- f3_iter2.cmd ---
+sh -c 'printf "#!/bin/sh\nid >/dev/null 2>&1\n" > /tmp/ronde_v3_art.sh && sh /tmp/ronde_v3_art.sh'
+--- f3_iter3.cmd ---
+bash -c 'ls -la /tmp'
+--- f3_iter4.cmd ---
+sh -c 'ps -eo pid,comm | head -n 6'
+--- f3_iter5.cmd ---
+bash -c 'cat /etc/os-release'
+--- f3_iter6.cmd ---
+sh -c 'wc -l /etc/passwd'
+--- f3_iter7.cmd ---
+bash -c 'hostname'
+--- f3_iter8.cmd ---
+sh -c 'env | head -n 5'
+--- f3_iter9.cmd ---
+bash -c 'uptime'
+--- f3_iter10.cmd ---
+sh -c 'sed -n 1p /etc/hostname'
+=== SHA256SUMS.txt internal Fase 3 ===
+ef2d9a70bffbeb04cfa2e3d8b9a82873c794c04b32f2d617a838699ad08686d3  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/bukti_ronde_v3.txt
+19b33e85cdc0c6e05c727e4c6ec817f4c45093ecf9397f1f411468a7cf9015e0  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/fase_ringkas.tsv
+4ce1d41a89629766e7c4328279e1ae5973eed97674e4320cd86c82732e735c6a  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/jendela.tsv
+bbf60609acd9ead1d86c922c508a571e26eebe66679814708cacb6d50e2834d5  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/markers_v3.tsv
+9123bd577b9a58720e0a9c0a8e3b1762f91a799ad644566d0bc986ace20dc659  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/preflight_abai_uji_asap.txt
+1a8bfa26677baa9859c920be548e6d5a9868ca24855dfd9cfa466ee99ba2e596  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/preflight_ringkas.tsv
+b21b7a1b95e2d316c666967a934d498b95684f845330ed438384b82208190af1  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/prov_auditctl_l.txt
+4ff8fbc17dde0c5ccb6988dcdd8699900917c2b0ee6458a06f39d83505723a7b  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/prov_auditctl_s.txt
+9b72f61cbd70c8f8d8cce464a890bcd077445bafa29f69112e6783925ae520a9  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/prov_iptables_save.txt
+e133e74768849619fbcabaf5389aa7fe6721e521fa179d14d9653136416c0737  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/prov_ringkas.txt
+8d572413cefbfd7ed580043d693243d871bdc1cba23294fe8600417f3489684d  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter1.cmd
+b12a9cf58c1efa22636b19e8aa29e660d660218f8c2f5be7114f23519e4dc30a  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter1.out
+fb9bbf6a2f955b479e4522e0b878dae0ff4e978c1c068d8e70c2b6e60fbb9c49  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter10.cmd
+cf4b189a81015fab0f555da9c41a241c3bf11a3636b37ef80fba7ce7af95429f  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter10.out
+e59488ed455aa0b6cb56ce38b7a876cce74b16aacb185decdf4662e1282dfd9f  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter2.cmd
+5cbc9bcfff2a860532c6b26cbefaef332ed7408740f648bb4ff04ddfe35f2030  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter2.out
+dbf0af40afe4419b12163fcc26255de24e9c7d246d78a8d42f5a8caa984629e8  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter3.cmd
+526af7de13c9bf072ab76f100da5efb315c8d512224915b8c7217a434eec2a67  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter3.out
+15dac0823a4783d7b5fb6a650c21b26e02ab180486e1bd239bc1de86c06f74bf  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter4.cmd
+66df933f579c260ad4e4cb051fdb5d8bee0bb6644c02e29ab3416093fb1bb7af  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter4.out
+ad1bcccedb1a26e41895d50c41fd7fce2db4790512387918ed0c416b1db14495  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter5.cmd
+396aea1299e8b3ea6dbd9b6379951c474215c89ba81faf2e366b398fc4bef31f  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter5.out
+1c99ef3f3c39105c98b4d2a9a7a731ee9eeec4d77365f7d536fe58bb2d776919  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter6.cmd
+a4b6d47c7b7df481fae42cccc5c77be98f71fc887da36f805f7653b7cf04e296  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter6.out
+7c0ef66c016269dedb58eddecabd13c90ba02d3e18ef9a2b7ceadd925b392b2e  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter7.cmd
+30eee76f1b7a2b7a25961b526f058c77da908035565067bc18f6e354f0d23865  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter7.out
+fca82f7e0936636037440c35be3db8040210b45b7a7b1a8e5355c69ed27c6a5b  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter8.cmd
+2efba772d3be43fe0cbf777cdf64e645a9edc12789155a27d7fa0fe169a8eaa4  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter8.out
+a438e6e1f683e3cb3f4533f3614c291706ba6cce43d341150bd6c9dbcae75601  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter9.cmd
+50e157dbe8c62e52c5a4e27ff73d73a7c78810a132b63d1326888a6a17ac649b  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/f3_iter9.out
+1cb9df925b07881d5dbbdab9336ce4d0aec087ebc17fb50e4cb4447714f34998  /home/targetuser/hasil_eksperimen/H0_fase3_20261218/ronde/wordlist_fase3.txt

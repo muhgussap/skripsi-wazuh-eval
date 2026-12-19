@@ -1,0 +1,1031 @@
+=== ossec.conf.M6 ===
+sha256: 2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+ossec.conf.M6:11:     <logall>no</logall>
+ossec.conf.M6:12:     <logall_json>yes</logall_json>
+=== tmp_logs/flush_H0_pra_fase3_manager.txt ===
+=== FLUSH PRA-FASE 3 MANAGER 2026-12-18T21:32:40+08:00 ===
+--- Pra-restart ossec.conf ---
+PRE_SHA=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+PRE_HASH=OK
+--- Restart wazuh-manager (flush state) 2026-12-18T21:32:46+08:00 ---
+FLUSH_RESTART_RC=0
+--- sleep 60 mulai 2026-12-18T21:33:42+08:00 ---
+--- sleep 60 selesai 2026-12-18T21:34:42+08:00 ---
+--- Pasca-restart ossec.conf ---
+POST_SHA=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+POST_HASH=OK
+--- M9 ulang ---
+active
+--- M10 ulang ---
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh-manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: target-server-01, IP: any, Active
+
+List of agentless devices:
+
+--- M11 ulang ---
+6845 /var/ossec/bin/wazuh-analysisd
+2026/12/18 21:33:40 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-packages-wazuh-manager.
+2026/12/18 21:33:40 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-vulnerabilities-wazuh-manager.
+2026/12/18 21:33:40 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-system-wazuh-manager.
+2026/12/18 21:33:41 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-processes-wazuh-manager.
+2026/12/18 21:33:41 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+2026/12/18 21:33:41 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-ports-wazuh-manager.
+2026/12/18 21:33:41 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-hotfixes-wazuh-manager.
+2026/12/18 21:33:41 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-hardware-wazuh-manager.
+2026/12/18 21:33:41 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-protocols-wazuh-manager.
+2026/12/18 21:33:42 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-interfaces-wazuh-manager.
+2026/12/18 21:33:42 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-networks-wazuh-manager.
+2026/12/18 21:33:42 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-users-wazuh-manager.
+2026/12/18 21:33:42 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-groups-wazuh-manager.
+2026/12/18 21:33:42 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-browser-extensions-wazuh-manager.
+2026/12/18 21:33:42 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+2026/12/18 21:33:42 logger-helper: INFO: InventoryHarvesterFacade module started.
+2026/12/18 21:33:42 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-services-wazuh-manager.
+2026/12/18 21:33:46 rootcheck: INFO: Ending rootcheck scan.
+2026/12/18 21:33:47 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu22-04.yml'
+2026/12/18 21:33:47 sca: INFO: Security Configuration Assessment scan finished. Duration: 8 seconds.
+2026/12/09 04:48:45 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/09 07:35:30 wazuh-modulesd:vulnerability-scanner: ERROR: Error updating feed: Unable to find resource..
+2026/12/09 12:06:04 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 02:02:13 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Failure when receiving data from the peer - Response body: .
+2026/12/12 03:14:51 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not connect to server - Response body: .
+2026/12/12 04:15:38 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 11:28:38 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 17:08:29 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 18:12:34 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: SSL connect error - Response body: .
+2026/12/12 19:13:10 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+--- Disk & ukuran archives/alerts ---
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   48G   31G   15G  68% /
+8142490 2026-12-18 21:33:49.318108696 +0800 /var/ossec/logs/archives/archives.json
+277143 2026-12-18 21:33:49.318108696 +0800 /var/ossec/logs/alerts/alerts.json
+=== tmp_logs/post_f3_mgr_20261218.txt ===
+=== CEK PASCA-FASE 3 & SNAPSHOT ARSIP MANAGER 2026-12-18T23:13:53+08:00 ===
+--- ossec.conf & local_rules.xml SHA-256 ---
+CUR_OSSEC_CONF_SHA=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+OSSEC_HASH_VS_M6=OK
+LOCAL_RULES_TIDAK_ADA
+custom_rules_etc_rules:
+total 12
+drwxrwx--- 2 root  wazuh 4096 Dec 13 14:45 .
+drwxrwx--- 7 wazuh wazuh 4096 Dec 18 21:32 ..
+-rw-rw---- 1 wazuh wazuh 1453 Nov 24 13:44 local_rules.xml.disabled
+--- M9-M11 pasca-F3 (pastikan PID analysisd masih 6845) ---
+active
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh-manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: target-server-01, IP: any, Active
+
+List of agentless devices:
+
+6845 /var/ossec/bin/wazuh-analysisd
+2026/12/09 04:48:45 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/09 07:35:30 wazuh-modulesd:vulnerability-scanner: ERROR: Error updating feed: Unable to find resource..
+2026/12/09 12:06:04 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 02:02:13 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Failure when receiving data from the peer - Response body: .
+2026/12/12 03:14:51 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not connect to server - Response body: .
+2026/12/12 04:15:38 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 11:28:38 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 17:08:29 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+2026/12/12 18:12:34 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: SSL connect error - Response body: .
+2026/12/12 19:13:10 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+--- Disk & ukuran log aktif sebelum snapshot ---
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   48G   34G   12G  75% /
+440577 2026-12-18 23:13:53.710976456 +0800 /var/ossec/logs/alerts/alerts.json
+14396966 2026-12-18 23:13:53.710976456 +0800 /var/ossec/logs/archives/archives.json
+334226 2026-12-18 22:33:56.361180160 +0800 /var/ossec/logs/ossec.log
+--- Snapshot statis log manager (TANPA truncate / TANPA restart) ---
+=== Pencarian local_rules|M4|M6|M8|b1ec87f4|2a5ce511|logall pada ossec.log ===
+ossec.log:15: 2026/12/06 02:48:54 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:16: 2026/12/06 02:48:54 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:25: 2026/12/06 04:38:49 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:44: 2026/12/09 04:34:46 wazuh-authd: INFO: Started (pid: 1256).
+ossec.log:46: 2026/12/09 04:34:54 wazuh-db: INFO: Started (pid: 1277).
+ossec.log:55: 2026/12/09 04:34:54 :router: INFO: API started successfully
+ossec.log:58: 2026/12/09 04:34:55 wazuh-execd: INFO: Started (pid: 1314).
+ossec.log:61: 2026/12/09 04:34:58 wazuh-analysisd: INFO: Started (pid: 1336).
+ossec.log:62: 2026/12/09 04:34:58 wazuh-remoted: INFO: Started (pid: 1358). Listening on port 1514/TCP (secure).
+ossec.log:69: 2026/12/09 04:34:59 wazuh-logcollector: INFO: Started (pid: 1397).
+ossec.log:70: 2026/12/09 04:34:59 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:72: 2026/12/09 04:35:00 wazuh-monitord: INFO: Started (pid: 1468).
+ossec.log:76: 2026/12/09 04:35:01 wazuh-modulesd: INFO: Started (pid: 1494).
+ossec.log:79: 2026/12/09 04:35:01 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:81: 2026/12/09 04:35:01 wazuh-modulesd:download: INFO: Module started.
+ossec.log:84: 2026/12/09 04:35:01 wazuh-modulesd:database: INFO: Module started.
+ossec.log:86: 2026/12/09 04:35:01 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:87: 2026/12/09 04:35:01 sca: INFO: Module started.
+ossec.log:93: 2026/12/09 04:35:02 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:109: 2026/12/09 04:35:08 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:115: 2026/12/09 04:35:09 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:141: 2026/12/09 04:48:45 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:142: 2026/12/09 04:48:45 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:170: 2026/12/09 05:34:44 wazuh-authd: INFO: Started (pid: 29161).
+ossec.log:172: 2026/12/09 05:34:50 wazuh-db: INFO: Started (pid: 29177).
+ossec.log:181: 2026/12/09 05:34:50 :router: INFO: API started successfully
+ossec.log:182: 2026/12/09 05:34:51 wazuh-execd: INFO: Started (pid: 29218).
+ossec.log:185: 2026/12/09 05:34:53 wazuh-analysisd: INFO: Started (pid: 29230).
+ossec.log:188: 2026/12/09 05:34:53 wazuh-syscheckd: INFO: Started (pid: 29243).
+ossec.log:214: 2026/12/09 05:34:53 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:217: 2026/12/09 05:34:53 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:218: 2026/12/09 05:34:54 wazuh-remoted: INFO: Started (pid: 29309). Listening on port 1514/TCP (secure).
+ossec.log:225: 2026/12/09 05:34:55 wazuh-logcollector: INFO: Started (pid: 29344).
+ossec.log:226: 2026/12/09 05:34:56 wazuh-monitord: INFO: Started (pid: 29365).
+ossec.log:231: 2026/12/09 05:34:57 wazuh-modulesd: INFO: Started (pid: 29387).
+ossec.log:236: 2026/12/09 05:34:57 sca: INFO: Module started.
+ossec.log:238: 2026/12/09 05:34:57 wazuh-modulesd:database: INFO: Module started.
+ossec.log:239: 2026/12/09 05:34:57 wazuh-modulesd:download: INFO: Module started.
+ossec.log:242: 2026/12/09 05:34:57 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:245: 2026/12/09 05:34:58 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:247: 2026/12/09 05:34:58 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:257: 2026/12/09 05:35:00 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:265: 2026/12/09 05:35:01 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:267: 2026/12/09 05:35:03 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:315: 2026/12/09 07:28:51 wazuh-authd: INFO: Started (pid: 1244).
+ossec.log:317: 2026/12/09 07:28:52 wazuh-db: INFO: Started (pid: 1256).
+ossec.log:326: 2026/12/09 07:28:52 :router: INFO: API started successfully
+ossec.log:327: 2026/12/09 07:28:53 wazuh-execd: INFO: Started (pid: 1291).
+ossec.log:330: 2026/12/09 07:28:58 wazuh-analysisd: INFO: Started (pid: 1309).
+ossec.log:333: 2026/12/09 07:28:58 wazuh-syscheckd: INFO: Started (pid: 1327).
+ossec.log:359: 2026/12/09 07:28:58 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:361: 2026/12/09 07:28:59 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:363: 2026/12/09 07:29:00 wazuh-remoted: INFO: Started (pid: 1347). Listening on port 1514/TCP (secure).
+ossec.log:370: 2026/12/09 07:29:01 wazuh-logcollector: INFO: Started (pid: 1427).
+ossec.log:371: 2026/12/09 07:29:02 wazuh-monitord: INFO: Started (pid: 1451).
+ossec.log:375: 2026/12/09 07:29:03 wazuh-modulesd: INFO: Started (pid: 1473).
+ossec.log:378: 2026/12/09 07:29:03 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:380: 2026/12/09 07:29:03 sca: INFO: Module started.
+ossec.log:384: 2026/12/09 07:29:03 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:386: 2026/12/09 07:29:03 wazuh-modulesd:database: INFO: Module started.
+ossec.log:388: 2026/12/09 07:29:03 wazuh-modulesd:download: INFO: Module started.
+ossec.log:391: 2026/12/09 07:29:03 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:408: 2026/12/09 07:29:08 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:410: 2026/12/09 07:29:09 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:412: 2026/12/09 07:29:11 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:431: 2026/12/09 07:35:30 wazuh-modulesd:vulnerability-scanner: ERROR: Error updating feed: Unable to find resource..
+ossec.log:449: 2026/12/09 12:06:04 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:450: 2026/12/09 12:06:04 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:493: 2026/12/11 05:40:30 wazuh-authd: INFO: Started (pid: 1254).
+ossec.log:495: 2026/12/11 05:40:31 wazuh-db: INFO: Started (pid: 1270).
+ossec.log:504: 2026/12/11 05:40:31 :router: INFO: API started successfully
+ossec.log:507: 2026/12/11 05:40:38 wazuh-execd: INFO: Started (pid: 1306).
+ossec.log:511: 2026/12/11 05:40:39 wazuh-syscheckd: INFO: Started (pid: 1335).
+ossec.log:538: 2026/12/11 05:40:39 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:540: 2026/12/11 05:40:39 wazuh-analysisd: INFO: Started (pid: 1319).
+ossec.log:541: 2026/12/11 05:40:40 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:542: 2026/12/11 05:40:41 wazuh-remoted: INFO: Started (pid: 1356). Listening on port 1514/TCP (secure).
+ossec.log:550: 2026/12/11 05:40:42 wazuh-logcollector: INFO: Started (pid: 1437).
+ossec.log:551: 2026/12/11 05:40:43 wazuh-monitord: INFO: Started (pid: 1456).
+ossec.log:555: 2026/12/11 05:40:44 wazuh-modulesd: INFO: Started (pid: 1480).
+ossec.log:559: 2026/12/11 05:40:44 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:561: 2026/12/11 05:40:44 wazuh-modulesd:database: INFO: Module started.
+ossec.log:562: 2026/12/11 05:40:44 sca: INFO: Module started.
+ossec.log:564: 2026/12/11 05:40:44 wazuh-modulesd:download: INFO: Module started.
+ossec.log:569: 2026/12/11 05:40:44 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:572: 2026/12/11 05:40:45 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:588: 2026/12/11 05:40:52 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:590: 2026/12/11 05:40:55 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:592: 2026/12/11 05:40:58 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:635: 2026/12/12 01:40:24 wazuh-authd: INFO: Started (pid: 1248).
+ossec.log:637: 2026/12/12 01:40:24 wazuh-db: INFO: Started (pid: 1260).
+ossec.log:646: 2026/12/12 01:40:24 :router: INFO: API started successfully
+ossec.log:647: 2026/12/12 01:40:25 wazuh-execd: INFO: Started (pid: 1315).
+ossec.log:651: 2026/12/12 01:40:28 wazuh-syscheckd: INFO: Started (pid: 1427).
+ossec.log:677: 2026/12/12 01:40:28 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:680: 2026/12/12 01:40:28 wazuh-analysisd: INFO: Started (pid: 1329).
+ossec.log:681: 2026/12/12 01:40:29 wazuh-remoted: INFO: Started (pid: 1494). Listening on port 1514/TCP (secure).
+ossec.log:683: 2026/12/12 01:40:30 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:690: 2026/12/12 01:40:31 wazuh-logcollector: INFO: Started (pid: 1578).
+ossec.log:691: 2026/12/12 01:40:33 wazuh-monitord: INFO: Started (pid: 1609).
+ossec.log:695: 2026/12/12 01:40:34 wazuh-modulesd: INFO: Started (pid: 1619).
+ossec.log:698: 2026/12/12 01:40:34 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:699: 2026/12/12 01:40:34 wazuh-modulesd:database: INFO: Module started.
+ossec.log:702: 2026/12/12 01:40:34 sca: INFO: Module started.
+ossec.log:707: 2026/12/12 01:40:34 wazuh-modulesd:download: INFO: Module started.
+ossec.log:708: 2026/12/12 01:40:34 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:712: 2026/12/12 01:40:35 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:729: 2026/12/12 01:40:42 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:741: 2026/12/12 01:40:43 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:745: 2026/12/12 01:40:52 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:762: 2026/12/12 02:02:13 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Failure when receiving data from the peer - Response body: .
+ossec.log:763: 2026/12/12 02:02:13 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Failure when receiving data from the peer - Response body: .
+ossec.log:768: 2026/12/12 03:14:51 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not connect to server - Response body: .
+ossec.log:769: 2026/12/12 03:14:51 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not connect to server - Response body: .
+ossec.log:775: 2026/12/12 04:15:38 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:776: 2026/12/12 04:15:38 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:789: 2026/12/12 08:55:27 wazuh-authd: INFO: Started (pid: 1296).
+ossec.log:791: 2026/12/12 08:55:28 wazuh-db: INFO: Started (pid: 1329).
+ossec.log:800: 2026/12/12 08:55:28 :router: INFO: API started successfully
+ossec.log:803: 2026/12/12 08:55:30 wazuh-execd: INFO: Started (pid: 1372).
+ossec.log:806: 2026/12/12 08:55:35 wazuh-monitord: INFO: Started (pid: 1492).
+ossec.log:810: 2026/12/12 08:55:36 wazuh-modulesd: INFO: Started (pid: 1508).
+ossec.log:812: 2026/12/12 08:55:36 sca: INFO: Module started.
+ossec.log:815: 2026/12/12 08:55:36 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:816: 2026/12/12 08:55:36 wazuh-modulesd:database: INFO: Module started.
+ossec.log:820: 2026/12/12 08:55:36 wazuh-modulesd:download: INFO: Module started.
+ossec.log:821: 2026/12/12 08:55:37 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:826: 2026/12/12 08:55:37 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 2 seconds.
+ossec.log:838: 2026/12/12 08:55:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 4 seconds.
+ossec.log:840: 2026/12/12 08:55:40 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:841: 2026/12/12 08:55:40 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:842: 2026/12/12 08:55:44 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 8 seconds.
+ossec.log:843: 2026/12/12 08:55:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 16 seconds.
+ossec.log:844: 2026/12/12 08:56:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:845: 2026/12/12 08:56:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:860: 2026/12/12 08:57:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:861: 2026/12/12 08:57:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:862: 2026/12/12 08:58:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:863: 2026/12/12 08:58:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:864: 2026/12/12 08:59:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:865: 2026/12/12 08:59:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:866: 2026/12/12 09:00:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:867: 2026/12/12 09:00:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:868: 2026/12/12 09:01:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:871: 2026/12/12 09:01:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:872: 2026/12/12 09:02:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:873: 2026/12/12 09:02:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:874: 2026/12/12 09:03:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:875: 2026/12/12 09:03:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:876: 2026/12/12 09:04:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:877: 2026/12/12 09:04:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:878: 2026/12/12 09:05:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:879: 2026/12/12 09:05:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:880: 2026/12/12 09:06:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:881: 2026/12/12 09:06:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:884: 2026/12/12 09:07:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:885: 2026/12/12 09:07:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:886: 2026/12/12 09:08:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:887: 2026/12/12 09:08:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:888: 2026/12/12 09:09:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:889: 2026/12/12 09:09:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:890: 2026/12/12 09:10:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:891: 2026/12/12 09:10:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:892: 2026/12/12 09:11:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:893: 2026/12/12 09:11:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:894: 2026/12/12 09:12:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:895: 2026/12/12 09:12:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:898: 2026/12/12 09:13:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:899: 2026/12/12 09:13:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:900: 2026/12/12 09:14:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:901: 2026/12/12 09:14:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:902: 2026/12/12 09:15:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:903: 2026/12/12 09:15:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:904: 2026/12/12 09:16:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:905: 2026/12/12 09:16:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:906: 2026/12/12 09:17:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:907: 2026/12/12 09:17:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:908: 2026/12/12 09:18:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:909: 2026/12/12 09:18:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:912: 2026/12/12 09:19:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:913: 2026/12/12 09:19:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:914: 2026/12/12 09:20:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:915: 2026/12/12 09:20:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:916: 2026/12/12 09:21:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:917: 2026/12/12 09:21:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:918: 2026/12/12 09:22:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:919: 2026/12/12 09:22:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:920: 2026/12/12 09:23:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:921: 2026/12/12 09:23:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:922: 2026/12/12 09:24:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:925: 2026/12/12 09:24:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:926: 2026/12/12 09:25:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:927: 2026/12/12 09:25:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:928: 2026/12/12 09:26:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:929: 2026/12/12 09:26:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:930: 2026/12/12 09:27:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:931: 2026/12/12 09:27:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:932: 2026/12/12 09:28:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:933: 2026/12/12 09:28:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:934: 2026/12/12 09:29:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:935: 2026/12/12 09:29:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:936: 2026/12/12 09:30:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:939: 2026/12/12 09:30:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:940: 2026/12/12 09:31:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:941: 2026/12/12 09:31:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:942: 2026/12/12 09:32:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:943: 2026/12/12 09:32:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:944: 2026/12/12 09:33:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:945: 2026/12/12 09:33:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:946: 2026/12/12 09:34:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:947: 2026/12/12 09:34:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:948: 2026/12/12 09:35:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:949: 2026/12/12 09:35:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:950: 2026/12/12 09:36:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:953: 2026/12/12 09:36:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:954: 2026/12/12 09:37:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:955: 2026/12/12 09:37:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:956: 2026/12/12 09:38:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:957: 2026/12/12 09:38:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:958: 2026/12/12 09:39:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:959: 2026/12/12 09:39:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:960: 2026/12/12 09:40:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:961: 2026/12/12 09:40:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:962: 2026/12/12 09:41:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:963: 2026/12/12 09:41:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:966: 2026/12/12 09:42:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:967: 2026/12/12 09:42:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:968: 2026/12/12 09:43:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:969: 2026/12/12 09:43:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:970: 2026/12/12 09:44:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:971: 2026/12/12 09:44:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:972: 2026/12/12 09:45:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:973: 2026/12/12 09:45:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:974: 2026/12/12 09:46:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:975: 2026/12/12 09:46:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:976: 2026/12/12 09:47:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:977: 2026/12/12 09:47:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:980: 2026/12/12 09:48:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:981: 2026/12/12 09:48:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:982: 2026/12/12 09:49:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:983: 2026/12/12 09:49:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:984: 2026/12/12 09:50:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:985: 2026/12/12 09:50:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:986: 2026/12/12 09:51:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:987: 2026/12/12 09:51:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:988: 2026/12/12 09:52:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:989: 2026/12/12 09:52:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:990: 2026/12/12 09:53:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:991: 2026/12/12 09:53:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:994: 2026/12/12 09:54:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:995: 2026/12/12 09:54:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:996: 2026/12/12 09:55:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:997: 2026/12/12 09:55:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:998: 2026/12/12 09:56:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:999: 2026/12/12 09:56:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1000: 2026/12/12 09:57:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1001: 2026/12/12 09:57:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1002: 2026/12/12 09:58:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1003: 2026/12/12 09:58:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1004: 2026/12/12 09:59:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1005: 2026/12/12 09:59:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1008: 2026/12/12 10:00:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1009: 2026/12/12 10:00:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1010: 2026/12/12 10:01:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1011: 2026/12/12 10:01:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1012: 2026/12/12 10:02:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1013: 2026/12/12 10:02:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1014: 2026/12/12 10:03:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1015: 2026/12/12 10:03:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1016: 2026/12/12 10:04:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1017: 2026/12/12 10:04:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1018: 2026/12/12 10:05:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1021: 2026/12/12 10:05:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1022: 2026/12/12 10:06:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1023: 2026/12/12 10:06:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1024: 2026/12/12 10:07:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1025: 2026/12/12 10:07:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1026: 2026/12/12 10:08:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1027: 2026/12/12 10:08:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1028: 2026/12/12 10:09:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1029: 2026/12/12 10:09:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1030: 2026/12/12 10:10:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1031: 2026/12/12 10:10:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1032: 2026/12/12 10:11:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1035: 2026/12/12 10:11:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1036: 2026/12/12 10:12:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1037: 2026/12/12 10:12:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1038: 2026/12/12 10:13:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1039: 2026/12/12 10:13:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1040: 2026/12/12 10:14:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1041: 2026/12/12 10:14:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1042: 2026/12/12 10:15:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1043: 2026/12/12 10:15:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1044: 2026/12/12 10:16:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1045: 2026/12/12 10:16:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1046: 2026/12/12 10:17:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1049: 2026/12/12 10:17:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1050: 2026/12/12 10:18:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1051: 2026/12/12 10:18:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1052: 2026/12/12 10:19:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1053: 2026/12/12 10:19:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1054: 2026/12/12 10:20:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1055: 2026/12/12 10:20:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1056: 2026/12/12 10:21:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1057: 2026/12/12 10:21:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1058: 2026/12/12 10:22:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1059: 2026/12/12 10:22:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1062: 2026/12/12 10:23:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1063: 2026/12/12 10:23:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1064: 2026/12/12 10:24:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1065: 2026/12/12 10:24:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1066: 2026/12/12 10:25:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1067: 2026/12/12 10:25:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1068: 2026/12/12 10:26:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1069: 2026/12/12 10:26:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1070: 2026/12/12 10:27:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1071: 2026/12/12 10:27:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1072: 2026/12/12 10:28:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1073: 2026/12/12 10:28:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1076: 2026/12/12 10:29:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1077: 2026/12/12 10:29:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1078: 2026/12/12 10:30:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1079: 2026/12/12 10:30:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1080: 2026/12/12 10:31:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1081: 2026/12/12 10:31:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1082: 2026/12/12 10:32:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1083: 2026/12/12 10:32:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1084: 2026/12/12 10:33:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1085: 2026/12/12 10:33:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1086: 2026/12/12 10:34:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1087: 2026/12/12 10:34:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1090: 2026/12/12 10:35:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1091: 2026/12/12 10:35:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1092: 2026/12/12 10:36:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1093: 2026/12/12 10:36:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1094: 2026/12/12 10:37:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1095: 2026/12/12 10:37:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1096: 2026/12/12 10:38:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1097: 2026/12/12 10:38:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1098: 2026/12/12 10:39:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1099: 2026/12/12 10:39:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1100: 2026/12/12 10:40:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1103: 2026/12/12 10:40:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1104: 2026/12/12 10:41:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1105: 2026/12/12 10:41:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1106: 2026/12/12 10:42:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1107: 2026/12/12 10:42:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1108: 2026/12/12 10:43:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1109: 2026/12/12 10:43:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1110: 2026/12/12 10:44:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1111: 2026/12/12 10:44:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1112: 2026/12/12 10:45:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1113: 2026/12/12 10:45:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1114: 2026/12/12 10:46:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1117: 2026/12/12 10:46:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1118: 2026/12/12 10:47:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1119: 2026/12/12 10:47:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1120: 2026/12/12 10:48:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1121: 2026/12/12 10:48:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1122: 2026/12/12 10:49:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1123: 2026/12/12 10:49:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1124: 2026/12/12 10:50:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1125: 2026/12/12 10:50:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1126: 2026/12/12 10:51:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1127: 2026/12/12 10:51:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1128: 2026/12/12 10:52:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1131: 2026/12/12 10:52:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1132: 2026/12/12 10:53:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1133: 2026/12/12 10:53:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1134: 2026/12/12 10:54:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1135: 2026/12/12 10:54:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1136: 2026/12/12 10:55:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1137: 2026/12/12 10:55:39 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1138: 2026/12/12 10:56:09 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1139: 2026/12/12 10:56:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1140: 2026/12/12 10:57:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1141: 2026/12/12 10:57:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1144: 2026/12/12 10:58:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1145: 2026/12/12 10:58:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1146: 2026/12/12 10:59:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1147: 2026/12/12 10:59:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1148: 2026/12/12 11:00:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1149: 2026/12/12 11:00:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1150: 2026/12/12 11:01:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1151: 2026/12/12 11:01:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1152: 2026/12/12 11:02:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1153: 2026/12/12 11:02:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1154: 2026/12/12 11:03:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1155: 2026/12/12 11:03:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1158: 2026/12/12 11:04:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1159: 2026/12/12 11:04:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1160: 2026/12/12 11:05:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1161: 2026/12/12 11:05:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1162: 2026/12/12 11:06:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1163: 2026/12/12 11:06:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1164: 2026/12/12 11:07:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1165: 2026/12/12 11:07:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1166: 2026/12/12 11:08:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1167: 2026/12/12 11:08:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1168: 2026/12/12 11:09:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1169: 2026/12/12 11:09:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1172: 2026/12/12 11:10:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1173: 2026/12/12 11:10:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1174: 2026/12/12 11:11:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1175: 2026/12/12 11:11:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1176: 2026/12/12 11:12:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1177: 2026/12/12 11:12:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1178: 2026/12/12 11:13:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1179: 2026/12/12 11:13:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1180: 2026/12/12 11:14:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1181: 2026/12/12 11:14:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1182: 2026/12/12 11:15:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1185: 2026/12/12 11:15:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1186: 2026/12/12 11:16:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1187: 2026/12/12 11:16:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1188: 2026/12/12 11:17:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1189: 2026/12/12 11:17:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1190: 2026/12/12 11:18:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1191: 2026/12/12 11:18:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1192: 2026/12/12 11:19:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1193: 2026/12/12 11:19:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1194: 2026/12/12 11:20:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1195: 2026/12/12 11:20:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1196: 2026/12/12 11:21:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1199: 2026/12/12 11:21:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1200: 2026/12/12 11:22:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1201: 2026/12/12 11:22:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1202: 2026/12/12 11:23:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1203: 2026/12/12 11:23:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1204: 2026/12/12 11:24:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1205: 2026/12/12 11:24:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1206: 2026/12/12 11:25:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1207: 2026/12/12 11:25:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1208: 2026/12/12 11:26:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1209: 2026/12/12 11:26:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1210: 2026/12/12 11:27:10 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1211: 2026/12/12 11:27:40 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1212: 2026/12/12 11:28:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1216: 2026/12/12 11:28:38 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:1217: 2026/12/12 11:28:38 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:1218: 2026/12/12 11:29:08 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1219: 2026/12/12 11:29:38 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1220: 2026/12/12 11:36:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1221: 2026/12/12 11:36:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1222: 2026/12/12 11:37:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1223: 2026/12/12 11:37:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1224: 2026/12/12 11:38:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1225: 2026/12/12 11:38:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1226: 2026/12/12 11:39:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1227: 2026/12/12 11:39:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1228: 2026/12/12 11:40:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1231: 2026/12/12 11:40:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1232: 2026/12/12 11:41:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1233: 2026/12/12 11:41:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1234: 2026/12/12 11:42:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1235: 2026/12/12 11:42:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1236: 2026/12/12 11:43:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1237: 2026/12/12 11:43:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1238: 2026/12/12 11:44:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1239: 2026/12/12 11:44:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1240: 2026/12/12 11:45:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1241: 2026/12/12 11:45:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1242: 2026/12/12 11:46:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1243: 2026/12/12 11:46:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1244: 2026/12/12 11:47:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1245: 2026/12/12 11:47:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1246: 2026/12/12 11:48:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1247: 2026/12/12 11:48:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1248: 2026/12/12 11:49:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1249: 2026/12/12 11:49:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1250: 2026/12/12 11:50:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1251: 2026/12/12 11:50:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1252: 2026/12/12 11:51:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1253: 2026/12/12 11:51:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1256: 2026/12/12 11:52:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1257: 2026/12/12 11:52:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1258: 2026/12/12 11:53:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1259: 2026/12/12 11:53:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1260: 2026/12/12 11:54:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1261: 2026/12/12 11:54:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1262: 2026/12/12 11:55:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1263: 2026/12/12 11:55:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1264: 2026/12/12 11:56:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1265: 2026/12/12 11:56:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1266: 2026/12/12 11:57:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1267: 2026/12/12 11:57:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1268: 2026/12/12 11:58:13 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1269: 2026/12/12 11:58:43 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1270: 2026/12/12 11:59:14 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1271: 2026/12/12 11:59:44 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1274: 2026/12/12 12:04:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1275: 2026/12/12 12:04:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1276: 2026/12/12 12:05:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1277: 2026/12/12 12:05:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1278: 2026/12/12 12:06:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1279: 2026/12/12 12:06:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1280: 2026/12/12 12:07:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1281: 2026/12/12 12:07:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1282: 2026/12/12 12:08:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1283: 2026/12/12 12:08:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1284: 2026/12/12 12:09:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1285: 2026/12/12 12:09:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1286: 2026/12/12 12:10:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1287: 2026/12/12 12:10:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1288: 2026/12/12 12:11:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1289: 2026/12/12 12:11:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1290: 2026/12/12 12:12:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1291: 2026/12/12 12:12:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1292: 2026/12/12 12:13:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1293: 2026/12/12 12:13:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1294: 2026/12/12 12:14:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1295: 2026/12/12 12:14:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1298: 2026/12/12 12:15:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1299: 2026/12/12 12:15:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1300: 2026/12/12 12:16:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1301: 2026/12/12 12:16:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1302: 2026/12/12 12:17:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1303: 2026/12/12 12:17:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1304: 2026/12/12 12:18:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1305: 2026/12/12 12:18:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1306: 2026/12/12 12:19:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1307: 2026/12/12 12:19:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1308: 2026/12/12 12:20:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1309: 2026/12/12 12:20:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1310: 2026/12/12 12:21:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1311: 2026/12/12 12:21:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1312: 2026/12/12 12:22:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1313: 2026/12/12 12:22:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1314: 2026/12/12 12:23:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1315: 2026/12/12 12:23:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1316: 2026/12/12 12:24:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1317: 2026/12/12 12:24:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1318: 2026/12/12 12:25:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1319: 2026/12/12 12:25:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1320: 2026/12/12 12:26:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1321: 2026/12/12 12:26:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1324: 2026/12/12 12:27:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1325: 2026/12/12 12:27:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1326: 2026/12/12 12:28:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1327: 2026/12/12 12:28:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1328: 2026/12/12 12:29:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1329: 2026/12/12 12:29:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1330: 2026/12/12 12:30:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1331: 2026/12/12 12:30:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1332: 2026/12/12 12:31:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1333: 2026/12/12 12:31:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1334: 2026/12/12 12:32:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1335: 2026/12/12 12:32:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1336: 2026/12/12 12:33:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1337: 2026/12/12 12:33:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1338: 2026/12/12 12:34:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1339: 2026/12/12 12:34:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1340: 2026/12/12 12:35:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1341: 2026/12/12 12:35:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1342: 2026/12/12 12:36:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1343: 2026/12/12 12:36:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1344: 2026/12/12 12:37:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1345: 2026/12/12 12:37:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1346: 2026/12/12 12:38:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1349: 2026/12/12 12:38:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1350: 2026/12/12 12:39:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1351: 2026/12/12 12:39:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1352: 2026/12/12 12:40:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1353: 2026/12/12 12:40:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1354: 2026/12/12 12:41:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1355: 2026/12/12 12:41:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1356: 2026/12/12 12:42:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1357: 2026/12/12 12:42:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1358: 2026/12/12 12:43:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1359: 2026/12/12 12:43:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1360: 2026/12/12 12:44:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1361: 2026/12/12 12:44:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1362: 2026/12/12 12:45:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1363: 2026/12/12 12:45:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1364: 2026/12/12 12:46:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1365: 2026/12/12 12:46:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1366: 2026/12/12 12:47:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1367: 2026/12/12 12:47:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1368: 2026/12/12 12:48:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1369: 2026/12/12 12:48:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1370: 2026/12/12 12:49:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1371: 2026/12/12 12:49:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1374: 2026/12/12 12:50:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1375: 2026/12/12 12:50:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1376: 2026/12/12 12:51:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1377: 2026/12/12 12:51:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1378: 2026/12/12 12:52:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1379: 2026/12/12 12:52:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1380: 2026/12/12 12:53:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1381: 2026/12/12 12:53:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1382: 2026/12/12 12:54:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1383: 2026/12/12 12:54:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1384: 2026/12/12 12:55:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1385: 2026/12/12 12:55:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1386: 2026/12/12 12:56:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1387: 2026/12/12 12:56:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1388: 2026/12/12 12:57:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1389: 2026/12/12 12:57:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1390: 2026/12/12 12:58:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1391: 2026/12/12 12:58:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1392: 2026/12/12 12:59:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1393: 2026/12/12 12:59:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1394: 2026/12/12 13:00:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1395: 2026/12/12 13:00:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1396: 2026/12/12 13:01:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1397: 2026/12/12 13:01:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1400: 2026/12/12 13:02:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1401: 2026/12/12 13:02:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1402: 2026/12/12 13:03:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1403: 2026/12/12 13:03:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1404: 2026/12/12 13:04:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1405: 2026/12/12 13:04:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1406: 2026/12/12 13:05:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1407: 2026/12/12 13:05:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1408: 2026/12/12 13:06:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1409: 2026/12/12 13:06:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1410: 2026/12/12 13:07:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1411: 2026/12/12 13:07:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1412: 2026/12/12 13:08:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1413: 2026/12/12 13:08:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1414: 2026/12/12 13:09:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1415: 2026/12/12 13:09:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1416: 2026/12/12 13:10:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1417: 2026/12/12 13:10:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1418: 2026/12/12 13:11:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1419: 2026/12/12 13:11:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1420: 2026/12/12 13:12:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1421: 2026/12/12 13:12:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1422: 2026/12/12 13:13:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1425: 2026/12/12 13:13:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1426: 2026/12/12 13:14:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1427: 2026/12/12 13:14:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1428: 2026/12/12 13:15:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1429: 2026/12/12 13:15:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1430: 2026/12/12 13:16:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1431: 2026/12/12 13:16:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1432: 2026/12/12 13:17:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1433: 2026/12/12 13:17:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1434: 2026/12/12 13:18:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1435: 2026/12/12 13:18:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1436: 2026/12/12 13:19:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1437: 2026/12/12 13:19:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1438: 2026/12/12 13:20:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1439: 2026/12/12 13:20:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1440: 2026/12/12 13:21:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1441: 2026/12/12 13:21:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1442: 2026/12/12 13:22:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1443: 2026/12/12 13:22:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1444: 2026/12/12 13:23:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1445: 2026/12/12 13:23:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1446: 2026/12/12 13:24:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1447: 2026/12/12 13:24:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1450: 2026/12/12 13:25:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1451: 2026/12/12 13:25:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1452: 2026/12/12 13:26:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1453: 2026/12/12 13:26:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1454: 2026/12/12 13:27:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1455: 2026/12/12 13:27:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1456: 2026/12/12 13:28:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1457: 2026/12/12 13:28:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1458: 2026/12/12 13:29:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1459: 2026/12/12 13:29:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1460: 2026/12/12 13:30:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1461: 2026/12/12 13:30:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1462: 2026/12/12 13:31:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1463: 2026/12/12 13:31:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1464: 2026/12/12 13:32:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1465: 2026/12/12 13:32:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1466: 2026/12/12 13:33:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1467: 2026/12/12 13:33:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1468: 2026/12/12 13:34:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1469: 2026/12/12 13:34:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1470: 2026/12/12 13:35:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1471: 2026/12/12 13:35:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1472: 2026/12/12 13:36:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1475: 2026/12/12 13:36:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1476: 2026/12/12 13:37:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1477: 2026/12/12 13:37:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1478: 2026/12/12 13:38:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1479: 2026/12/12 13:38:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1480: 2026/12/12 13:39:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1481: 2026/12/12 13:39:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1482: 2026/12/12 13:40:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1483: 2026/12/12 13:40:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1484: 2026/12/12 13:41:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1485: 2026/12/12 13:41:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1486: 2026/12/12 13:42:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1487: 2026/12/12 13:42:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1488: 2026/12/12 13:43:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1489: 2026/12/12 13:43:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1490: 2026/12/12 13:44:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1491: 2026/12/12 13:44:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1492: 2026/12/12 13:45:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1493: 2026/12/12 13:45:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1494: 2026/12/12 13:46:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1495: 2026/12/12 13:46:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1496: 2026/12/12 13:47:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1497: 2026/12/12 13:47:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1498: 2026/12/12 13:48:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1501: 2026/12/12 13:48:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1502: 2026/12/12 13:49:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1503: 2026/12/12 13:49:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1504: 2026/12/12 13:50:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1505: 2026/12/12 13:50:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1506: 2026/12/12 13:51:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1507: 2026/12/12 13:51:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1508: 2026/12/12 13:52:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1509: 2026/12/12 13:52:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1510: 2026/12/12 13:53:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1511: 2026/12/12 13:53:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1512: 2026/12/12 13:54:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1513: 2026/12/12 13:54:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1514: 2026/12/12 13:55:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1515: 2026/12/12 13:55:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1516: 2026/12/12 13:56:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1517: 2026/12/12 13:56:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1518: 2026/12/12 13:57:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1519: 2026/12/12 13:57:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1520: 2026/12/12 13:58:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1521: 2026/12/12 13:58:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1522: 2026/12/12 13:59:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1523: 2026/12/12 13:59:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1526: 2026/12/12 14:00:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1527: 2026/12/12 14:00:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1528: 2026/12/12 14:01:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1529: 2026/12/12 14:01:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1530: 2026/12/12 14:02:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1531: 2026/12/12 14:02:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1532: 2026/12/12 14:03:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1533: 2026/12/12 14:03:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1534: 2026/12/12 14:04:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1535: 2026/12/12 14:04:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1536: 2026/12/12 14:05:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1537: 2026/12/12 14:05:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1538: 2026/12/12 14:06:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1539: 2026/12/12 14:06:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1540: 2026/12/12 14:07:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1541: 2026/12/12 14:07:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1542: 2026/12/12 14:08:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1543: 2026/12/12 14:08:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1544: 2026/12/12 14:09:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1545: 2026/12/12 14:09:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1546: 2026/12/12 14:10:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1547: 2026/12/12 14:10:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1548: 2026/12/12 14:11:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1551: 2026/12/12 14:11:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1552: 2026/12/12 14:12:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1553: 2026/12/12 14:12:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1554: 2026/12/12 14:13:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1555: 2026/12/12 14:13:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1556: 2026/12/12 14:14:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1557: 2026/12/12 14:14:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1558: 2026/12/12 14:15:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1559: 2026/12/12 14:15:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1560: 2026/12/12 14:16:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1561: 2026/12/12 14:16:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1562: 2026/12/12 14:17:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1563: 2026/12/12 14:17:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1564: 2026/12/12 14:18:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1565: 2026/12/12 14:18:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1566: 2026/12/12 14:19:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1567: 2026/12/12 14:19:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1568: 2026/12/12 14:20:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1569: 2026/12/12 14:20:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1570: 2026/12/12 14:21:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1571: 2026/12/12 14:21:52 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1588: 2026/12/12 14:22:22 wazuh-modulesd:vulnerability-scanner: WARNING: Failed to connect to socket 'queue/sockets/queue': Error connecting to socket: Connection refused. Retrying in 30 seconds.
+ossec.log:1597: 2026/12/12 14:22:38 wazuh-authd: INFO: Started (pid: 6084).
+ossec.log:1599: 2026/12/12 14:22:39 wazuh-db: INFO: Started (pid: 6099).
+ossec.log:1608: 2026/12/12 14:22:39 :router: INFO: API started successfully
+ossec.log:1609: 2026/12/12 14:22:40 wazuh-execd: INFO: Started (pid: 6134).
+ossec.log:1612: 2026/12/12 14:22:42 wazuh-analysisd: INFO: Started (pid: 6148).
+ossec.log:1613: 2026/12/12 14:22:42 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:1617: 2026/12/12 14:22:46 wazuh-syscheckd: INFO: Started (pid: 6210).
+ossec.log:1644: 2026/12/12 14:22:46 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:1645: 2026/12/12 14:22:47 wazuh-remoted: INFO: Started (pid: 6232). Listening on port 1514/TCP (secure).
+ossec.log:1652: 2026/12/12 14:22:48 wazuh-logcollector: INFO: Started (pid: 6267).
+ossec.log:1653: 2026/12/12 14:22:49 wazuh-monitord: INFO: Started (pid: 6287).
+ossec.log:1657: 2026/12/12 14:22:49 wazuh-modulesd: INFO: Started (pid: 6296).
+ossec.log:1658: 2026/12/12 14:22:49 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:1661: 2026/12/12 14:22:49 sca: INFO: Module started.
+ossec.log:1663: 2026/12/12 14:22:49 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:1668: 2026/12/12 14:22:49 wazuh-modulesd:database: INFO: Module started.
+ossec.log:1669: 2026/12/12 14:22:49 wazuh-modulesd:download: INFO: Module started.
+ossec.log:1672: 2026/12/12 14:22:50 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:1690: 2026/12/12 14:22:55 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:1692: 2026/12/12 14:22:55 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:1694: 2026/12/12 14:22:57 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:1703: 2026/12/12 17:08:29 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:1704: 2026/12/12 17:08:29 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:1712: 2026/12/12 18:12:34 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: SSL connect error - Response body: .
+ossec.log:1713: 2026/12/12 18:12:34 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: SSL connect error - Response body: .
+ossec.log:1718: 2026/12/12 19:13:10 wazuh-modulesd:content-updater: WARNING: Couldn't run full content download: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:1719: 2026/12/12 19:13:10 wazuh-modulesd:content-updater: ERROR: Action for 'vulnerability_feed_manager' failed: Error -1 from server: Could not resolve hostname - Response body: .
+ossec.log:1754: 2026/12/13 06:13:08 wazuh-authd: INFO: Started (pid: 1245).
+ossec.log:1756: 2026/12/13 06:13:08 wazuh-db: INFO: Started (pid: 1257).
+ossec.log:1765: 2026/12/13 06:13:08 :router: INFO: API started successfully
+ossec.log:1766: 2026/12/13 06:13:18 wazuh-execd: INFO: Started (pid: 1296).
+ossec.log:1770: 2026/12/13 06:13:20 wazuh-syscheckd: INFO: Started (pid: 1326).
+ossec.log:1796: 2026/12/13 06:13:20 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:1799: 2026/12/13 06:13:20 wazuh-analysisd: INFO: Started (pid: 1310).
+ossec.log:1800: 2026/12/13 06:13:22 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:1801: 2026/12/13 06:13:22 wazuh-remoted: INFO: Started (pid: 1345). Listening on port 1514/TCP (secure).
+ossec.log:1809: 2026/12/13 06:13:22 wazuh-logcollector: INFO: Started (pid: 1430).
+ossec.log:1810: 2026/12/13 06:13:24 wazuh-monitord: INFO: Started (pid: 1452).
+ossec.log:1814: 2026/12/13 06:13:25 wazuh-modulesd: INFO: Started (pid: 1475).
+ossec.log:1818: 2026/12/13 06:13:25 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:1819: 2026/12/13 06:13:25 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:1820: 2026/12/13 06:13:25 wazuh-modulesd:database: INFO: Module started.
+ossec.log:1823: 2026/12/13 06:13:25 sca: INFO: Module started.
+ossec.log:1827: 2026/12/13 06:13:25 wazuh-modulesd:download: INFO: Module started.
+ossec.log:1831: 2026/12/13 06:13:25 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:1847: 2026/12/13 06:13:33 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:1849: 2026/12/13 06:13:33 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:1851: 2026/12/13 06:13:36 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:1910: 2026/12/13 12:10:27 wazuh-authd: INFO: Started (pid: 1242).
+ossec.log:1912: 2026/12/13 12:10:28 wazuh-db: INFO: Started (pid: 1259).
+ossec.log:1921: 2026/12/13 12:10:29 :router: INFO: API started successfully
+ossec.log:1922: 2026/12/13 12:10:30 wazuh-execd: INFO: Started (pid: 1295).
+ossec.log:1925: 2026/12/13 12:10:32 wazuh-analysisd: INFO: Started (pid: 1308).
+ossec.log:1928: 2026/12/13 12:10:32 wazuh-syscheckd: INFO: Started (pid: 1320).
+ossec.log:1954: 2026/12/13 12:10:32 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:1956: 2026/12/13 12:10:33 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:1958: 2026/12/13 12:10:34 wazuh-remoted: INFO: Started (pid: 1387). Listening on port 1514/TCP (secure).
+ossec.log:1965: 2026/12/13 12:10:36 wazuh-logcollector: INFO: Started (pid: 1424).
+ossec.log:1966: 2026/12/13 12:10:37 wazuh-monitord: INFO: Started (pid: 1451).
+ossec.log:1970: 2026/12/13 12:10:38 wazuh-modulesd: INFO: Started (pid: 1477).
+ossec.log:1971: 2026/12/13 12:10:38 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:1974: 2026/12/13 12:10:38 sca: INFO: Module started.
+ossec.log:1976: 2026/12/13 12:10:38 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:1979: 2026/12/13 12:10:38 wazuh-modulesd:database: INFO: Module started.
+ossec.log:1980: 2026/12/13 12:10:38 wazuh-modulesd:download: INFO: Module started.
+ossec.log:1987: 2026/12/13 12:10:39 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:2003: 2026/12/13 12:10:45 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:2005: 2026/12/13 12:10:50 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:2007: 2026/12/13 12:10:54 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:2065: 2026/12/16 18:29:24 wazuh-authd: INFO: Started (pid: 1244).
+ossec.log:2067: 2026/12/16 18:29:33 wazuh-db: INFO: Started (pid: 1261).
+ossec.log:2076: 2026/12/16 18:29:33 :router: INFO: API started successfully
+ossec.log:2079: 2026/12/16 18:29:34 wazuh-execd: INFO: Started (pid: 1300).
+ossec.log:2083: 2026/12/16 18:29:37 wazuh-syscheckd: INFO: Started (pid: 1328).
+ossec.log:2110: 2026/12/16 18:29:37 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:2112: 2026/12/16 18:29:37 wazuh-analysisd: INFO: Started (pid: 1314).
+ossec.log:2113: 2026/12/16 18:29:38 wazuh-remoted: INFO: Started (pid: 1346). Listening on port 1514/TCP (secure).
+ossec.log:2115: 2026/12/16 18:29:39 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:2122: 2026/12/16 18:29:39 wazuh-logcollector: INFO: Started (pid: 1432).
+ossec.log:2123: 2026/12/16 18:29:40 wazuh-monitord: INFO: Started (pid: 1455).
+ossec.log:2127: 2026/12/16 18:29:42 wazuh-modulesd: INFO: Started (pid: 1479).
+ossec.log:2128: 2026/12/16 18:29:42 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:2132: 2026/12/16 18:29:42 sca: INFO: Module started.
+ossec.log:2136: 2026/12/16 18:29:42 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:2137: 2026/12/16 18:29:42 wazuh-modulesd:database: INFO: Module started.
+ossec.log:2138: 2026/12/16 18:29:42 wazuh-modulesd:download: INFO: Module started.
+ossec.log:2144: 2026/12/16 18:29:43 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:2159: 2026/12/16 18:29:50 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:2161: 2026/12/16 18:29:50 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:2175: 2026/12/16 18:29:54 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:2222: 2026/12/18 18:14:53 wazuh-authd: INFO: Started (pid: 1262).
+ossec.log:2224: 2026/12/18 18:14:54 wazuh-db: INFO: Started (pid: 1277).
+ossec.log:2233: 2026/12/18 18:14:54 :router: INFO: API started successfully
+ossec.log:2236: 2026/12/18 18:14:56 wazuh-execd: INFO: Started (pid: 1313).
+ossec.log:2239: 2026/12/18 18:14:57 wazuh-analysisd: INFO: Started (pid: 1328).
+ossec.log:2242: 2026/12/18 18:14:58 wazuh-syscheckd: INFO: Started (pid: 1341).
+ossec.log:2268: 2026/12/18 18:14:58 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:2270: 2026/12/18 18:15:00 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:2272: 2026/12/18 18:15:00 wazuh-remoted: INFO: Started (pid: 1363). Listening on port 1514/TCP (secure).
+ossec.log:2279: 2026/12/18 18:15:03 wazuh-logcollector: INFO: Started (pid: 1446).
+ossec.log:2280: 2026/12/18 18:15:04 wazuh-monitord: INFO: Started (pid: 1471).
+ossec.log:2284: 2026/12/18 18:15:05 wazuh-modulesd: INFO: Started (pid: 1495).
+ossec.log:2285: 2026/12/18 18:15:05 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:2286: 2026/12/18 18:15:05 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:2289: 2026/12/18 18:15:05 sca: INFO: Module started.
+ossec.log:2297: 2026/12/18 18:15:05 wazuh-modulesd:download: INFO: Module started.
+ossec.log:2298: 2026/12/18 18:15:05 wazuh-modulesd:database: INFO: Module started.
+ossec.log:2301: 2026/12/18 18:15:06 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:2317: 2026/12/18 18:15:12 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:2319: 2026/12/18 18:15:12 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:2321: 2026/12/18 18:15:16 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:2376: 2026/12/18 20:16:03 wazuh-authd: INFO: Started (pid: 4334).
+ossec.log:2378: 2026/12/18 20:16:04 wazuh-db: INFO: Started (pid: 4349).
+ossec.log:2387: 2026/12/18 20:16:04 :router: INFO: API started successfully
+ossec.log:2388: 2026/12/18 20:16:05 wazuh-execd: INFO: Started (pid: 4384).
+ossec.log:2392: 2026/12/18 20:16:07 wazuh-syscheckd: INFO: Started (pid: 4410).
+ossec.log:2418: 2026/12/18 20:16:07 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:2421: 2026/12/18 20:16:07 wazuh-analysisd: INFO: Started (pid: 4398).
+ossec.log:2423: 2026/12/18 20:16:08 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:2424: 2026/12/18 20:16:10 wazuh-remoted: INFO: Started (pid: 4477). Listening on port 1514/TCP (secure).
+ossec.log:2427: 2026/12/18 20:16:10 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:2433: 2026/12/18 20:16:12 wazuh-logcollector: INFO: Started (pid: 4518).
+ossec.log:2434: 2026/12/18 20:16:13 wazuh-monitord: INFO: Started (pid: 4542).
+ossec.log:2439: 2026/12/18 20:16:14 wazuh-modulesd: INFO: Started (pid: 4607).
+ossec.log:2440: 2026/12/18 20:16:14 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:2446: 2026/12/18 20:16:14 sca: INFO: Module started.
+ossec.log:2448: 2026/12/18 20:16:14 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:2450: 2026/12/18 20:16:14 wazuh-modulesd:download: INFO: Module started.
+ossec.log:2452: 2026/12/18 20:16:14 wazuh-modulesd:database: INFO: Module started.
+ossec.log:2455: 2026/12/18 20:16:14 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:2464: 2026/12/18 20:16:17 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:2472: 2026/12/18 20:16:18 logger-helper: INFO: InventoryHarvesterFacade module started.
+ossec.log:2504: 2026/12/18 21:33:24 wazuh-authd: INFO: Started (pid: 6776).
+ossec.log:2508: 2026/12/18 21:33:26 wazuh-db: INFO: Started (pid: 6791).
+ossec.log:2517: 2026/12/18 21:33:26 :router: INFO: API started successfully
+ossec.log:2519: 2026/12/18 21:33:31 wazuh-execd: INFO: Started (pid: 6827).
+ossec.log:2523: 2026/12/18 21:33:33 wazuh-syscheckd: INFO: Started (pid: 6857).
+ossec.log:2549: 2026/12/18 21:33:33 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+ossec.log:2552: 2026/12/18 21:33:33 wazuh-analysisd: INFO: Started (pid: 6845).
+ossec.log:2553: 2026/12/18 21:33:33 wazuh-analysisd: INFO: (7200): Logtest started
+ossec.log:2555: 2026/12/18 21:33:36 wazuh-remoted: INFO: Started (pid: 6924). Listening on port 1514/TCP (secure).
+ossec.log:2558: 2026/12/18 21:33:36 wazuh-syscheckd: INFO: FIM sync module started.
+ossec.log:2564: 2026/12/18 21:33:37 wazuh-logcollector: INFO: Started (pid: 6962).
+ossec.log:2565: 2026/12/18 21:33:38 wazuh-monitord: INFO: Started (pid: 6984).
+ossec.log:2570: 2026/12/18 21:33:39 wazuh-modulesd: INFO: Started (pid: 7062).
+ossec.log:2572: 2026/12/18 21:33:39 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+ossec.log:2574: 2026/12/18 21:33:39 sca: INFO: Module started.
+ossec.log:2579: 2026/12/18 21:33:39 wazuh-modulesd:task-manager: INFO: (8200): Module Task Manager started.
+ossec.log:2581: 2026/12/18 21:33:39 wazuh-modulesd:database: INFO: Module started.
+ossec.log:2582: 2026/12/18 21:33:39 wazuh-modulesd:download: INFO: Module started.
+ossec.log:2585: 2026/12/18 21:33:39 wazuh-modulesd:syscollector: INFO: Module started.
+ossec.log:2602: 2026/12/18 21:33:42 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+ossec.log:2603: 2026/12/18 21:33:42 logger-helper: INFO: InventoryHarvesterFacade module started.
+=== Pencarian local_rules|M4|M8|b1ec87f4|2a5ce511|logall di seluruh tmp_logs manager & tmp target ===
+flush_H0_pra_fase3_manager.txt:3: PRE_SHA=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+flush_H0_pra_fase3_manager.txt:10: POST_SHA=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+post_f3_mgr_20261218.txt:2: --- ossec.conf & local_rules.xml SHA-256 ---
+post_f3_mgr_20261218.txt:3: CUR_OSSEC_CONF_SHA=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+post_f3_mgr_20261218.txt:5: LOCAL_RULES_TIDAK_ADA
+post_f3_mgr_20261218.txt:10: -rw-rw---- 1 wazuh wazuh 1453 Nov 24 13:44 local_rules.xml.disabled
+H0_fase2_console_20261218.txt:81: [PREFLIGHT] ruleset_manager OK detail=sha256_manager=TIDAK_ADA harap=TIDAK_ADA
+H0_fase3_console_20261218.txt:81: [PREFLIGHT] ruleset_manager OK detail=sha256_manager=TIDAK_ADA harap=TIDAK_ADA

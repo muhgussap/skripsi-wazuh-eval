@@ -1,0 +1,22 @@
+=== [MULAI]/[FASE]/[AMBANG-V3]/[AKHIR] bukti_ronde_v3.txt Fase 2 ===
+146: [AMBANG-V3] fase=2 iterasi=10 execve_kerja_serial=85 execve_serial_total=697 execdet_serial=922 syarat_min=10 hasil=LULUS
+149: [AKHIR] sesi=20261218T203526 waktu=2026-12-18T21:22:24+08:00 mode=PRODUKSI
+150: [AKHIR] out=/home/targetuser/hasil_eksperimen/H0_fase2_20261218 bukti=/home/targetuser/hasil_eksperimen/H0_fase2_20261218/bukti_ronde_v3.txt
+151: [AKHIR] tabel fase (fase|iterasi|execve_kerja|execve_total|execdet|syarat|hasil):
+152: [AKHIR]   2	10	85	697	922	10	LULUS
+153: [AKHIR] preflight(fase|diperiksa|lulus|gagal|lewat): 2	19	19	0	0
+=== preflight_ringkas.tsv ===
+2	19	19	0	0
+=== fase_ringkas.tsv ===
+2	10	85	697	922	10	LULUS
+=== ronde/kelas_benign.tsv ===
+1	B_murni	1797597336
+2	B_murni	1797597593
+3	B_murni	1797597850
+4	B_murni	1797598107
+5	B_murni	1797598364
+6	B_near_miss	1797598621
+7	B_near_miss	1797598975
+8	B_near_miss	1797599329
+9	B_near_miss	1797599684
+10	B_near_miss	1797600038

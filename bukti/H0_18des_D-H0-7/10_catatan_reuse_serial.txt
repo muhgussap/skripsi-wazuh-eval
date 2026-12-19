@@ -1,0 +1,12 @@
+=== Catatan reuse serial auditd pada 03_execve_3614_3620_3624.txt (RB19-08) ===
+Berkas 03_execve_3614_3620_3624.txt tidak disunting (hash tetap sesuai SHA256SUMS.txt awal).
+Hanya baris audit.log ber-epoch 1797601543.* (serial 3614/3620/3624) milik sesi H0 Fase 3 18 Des 2026.
+Koreksi: review_2026-12-19_bukti_D-H0-7.md §5 #9 menyebut audit.log.1 sekitar 17 Des; hitung ulang epoch = 16 Des 2026.
+Epoch unik per berkas (dikonversi WITA +08:00):
+  audit.log : 1797601543 (2026-12-18 21.45.43+08.00)
+  audit.log.1 : 1797425481 (2026-12-16 20.51.21+08.00)
+  audit.log.3 : 1797050370 (2026-12-12 12.39.30+08.00), 1797050439 (2026-12-12 12.40.39+08.00), 1797050453 (2026-12-12 12.40.53+08.00)
+  audit.log.4 : 1796803491 (2026-12-09 16.04.51+08.00)
+=== Catatan cacat metode hash pre-footer (RB19-07) ===
+Hash internal bukti_ronde_v3.txt (ef2d9a70... di 01_fase3_provenance.txt) dihitung sebelum footer [INTEGRITAS]/[ARSIP]/[SELESAI] ditulis (ronde_v3.sh:1087-1095).
+Verifikasi ulang sha256sum -c internal pasti FAILED pada 1 berkas itu saja; jangan ubah hash lama.

@@ -1,0 +1,196 @@
+=== EVALUASI & FORENSIK LENGKAP H0 2026-12-19T00:24:03+08:00 ===
+--- 1. Konfirmasi SHA-256 tar.gz Fase 2 & Fase 3 di manager ---
+6db70c886c8f026237c7d6f837a57173d66896cffeb046a9a361c9003b11551f  /home/wazuhadmin/H0_fase2_20261218.tar.gz
+adbdb53036e6868bc895d41e8586e03dc50646c66207f395827ad2526fa44115  /home/wazuhadmin/H0_fase3_20261218.tar.gz
+--- 2. Isi & urutan rule prov_auditctl_l.txt (Fase 3) ---
+-a always,exit -F arch=b64 -S execve -F key=exec_detection
+-a always,exit -F arch=b32 -S execve -F key=exec_detection
+-w /etc/shadow -p wa -k privilege_escalation
+-w /etc/passwd -p wa -k privilege_escalation
+-w /etc/sudoers -p wa -k privilege_escalation
+-w /etc/sudoers.d -p wa -k privilege_escalation
+-w /usr/bin/python3 -p x -k python_exec
+-w /usr/bin/curl -p x -k network_fetch
+-w /usr/bin/wget -p x -k network_fetch
+-a always,exit -F arch=b64 -S execve -F exe=/bin/bash -F key=T1059_bash
+-a always,exit -F arch=b64 -S execve -F exe=/bin/sh -F key=T1059_sh
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/python3 -F key=T1059_python
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/perl -F key=T1059_perl
+--- 3. Daftar kelas Fase 2 & seluruh perintah payload Fase 3 ---
+[kelas_benign.tsv]
+1	B_murni	1797597336
+2	B_murni	1797597593
+3	B_murni	1797597850
+4	B_murni	1797598107
+5	B_murni	1797598364
+6	B_near_miss	1797598621
+7	B_near_miss	1797598975
+8	B_near_miss	1797599329
+9	B_near_miss	1797599684
+10	B_near_miss	1797600038
+[f3_iter1..10.cmd]
+--- f3_iter1.cmd ---
+bash -c 'printf ART-T1059-004-1'
+
+--- f3_iter2.cmd ---
+sh -c 'printf "#!/bin/sh\nid >/dev/null 2>&1\n" > /tmp/ronde_v3_art.sh && sh /tmp/ronde_v3_art.sh'
+
+--- f3_iter3.cmd ---
+bash -c 'ls -la /tmp'
+
+--- f3_iter4.cmd ---
+sh -c 'ps -eo pid,comm | head -n 6'
+
+--- f3_iter5.cmd ---
+bash -c 'cat /etc/os-release'
+
+--- f3_iter6.cmd ---
+sh -c 'wc -l /etc/passwd'
+
+--- f3_iter7.cmd ---
+bash -c 'hostname'
+
+--- f3_iter8.cmd ---
+sh -c 'env | head -n 5'
+
+--- f3_iter9.cmd ---
+bash -c 'uptime'
+
+--- f3_iter10.cmd ---
+sh -c 'sed -n 1p /etc/hostname'
+
+--- 4. Atribusi alert per jendela, cek Alert tak teratribusi & audit telemetri archives.json ---
+Loaded alerts=473 (err=1), archives=18723 (err=1)
+ALL audit.key across entire archives.json: {'exec_detection': 2413}
+ALL raw key="..." in full_log across entire archives.json: {'exec_detection': 4826}
+
+=== ATRIBUSI ALERT FASE2_BENIGN (2026-12-18T20:35:26+08:00 .. 2026-12-18T21:22:24+08:00) ===
+Total alert lvl>=5 dalam rentang sesi FASE2_BENIGN: 15
+  2026-12-18T20:57:02.709+0800 | ep=1797598622.71 | id=5503 lvl=5 mitre=T1110.001 | +0s=iter6(B_near_miss) +5s=iter6(B_near_miss) +30s=iter6(B_near_miss) | Dec 18 12:57:02 target-server-01 sshd[2956]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=targetuser
+  2026-12-18T20:57:06.594+0800 | ep=1797598626.59 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter6(B_near_miss) +5s=iter6(B_near_miss) +30s=iter6(B_near_miss) | Dec 18 12:57:04 target-server-01 sshd[2956]: Failed password for targetuser from 127.0.0.1 port 45996 ssh2
+  2026-12-18T20:57:08.601+0800 | ep=1797598628.60 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter6(B_near_miss) +5s=iter6(B_near_miss) +30s=iter6(B_near_miss) | Dec 18 12:57:07 target-server-01 sshd[2956]: Failed password for targetuser from 127.0.0.1 port 45996 ssh2
+  2026-12-18T21:02:57.260+0800 | ep=1797598977.26 | id=5503 lvl=5 mitre=T1110.001 | +0s=iter7(B_near_miss) +5s=iter7(B_near_miss) +30s=iter7(B_near_miss) | Dec 18 13:02:56 target-server-01 sshd[3055]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=targetuser
+  2026-12-18T21:02:59.050+0800 | ep=1797598979.05 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter7(B_near_miss) +5s=iter7(B_near_miss) +30s=iter7(B_near_miss) | Dec 18 13:02:58 target-server-01 sshd[3055]: Failed password for targetuser from 127.0.0.1 port 36612 ssh2
+  2026-12-18T21:03:03.053+0800 | ep=1797598983.05 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter7(B_near_miss) +5s=iter7(B_near_miss) +30s=iter7(B_near_miss) | Dec 18 13:03:01 target-server-01 sshd[3055]: Failed password for targetuser from 127.0.0.1 port 36612 ssh2
+  2026-12-18T21:08:51.566+0800 | ep=1797599331.57 | id=5503 lvl=5 mitre=T1110.001 | +0s=iter8(B_near_miss) +5s=iter8(B_near_miss) +30s=iter8(B_near_miss) | Dec 18 13:08:50 target-server-01 sshd[3153]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=targetuser
+  2026-12-18T21:08:53.569+0800 | ep=1797599333.57 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter8(B_near_miss) +5s=iter8(B_near_miss) +30s=iter8(B_near_miss) | Dec 18 13:08:52 target-server-01 sshd[3153]: Failed password for targetuser from 127.0.0.1 port 59910 ssh2
+  2026-12-18T21:08:57.575+0800 | ep=1797599337.58 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter8(B_near_miss) +5s=iter8(B_near_miss) +30s=iter8(B_near_miss) | Dec 18 13:08:56 target-server-01 sshd[3153]: Failed password for targetuser from 127.0.0.1 port 59910 ssh2
+  2026-12-18T21:14:46.115+0800 | ep=1797599686.12 | id=5503 lvl=5 mitre=T1110.001 | +0s=iter9(B_near_miss) +5s=iter9(B_near_miss) +30s=iter9(B_near_miss) | Dec 18 13:14:44 target-server-01 sshd[3251]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=targetuser
+  2026-12-18T21:14:47.979+0800 | ep=1797599687.98 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter9(B_near_miss) +5s=iter9(B_near_miss) +30s=iter9(B_near_miss) | Dec 18 13:14:46 target-server-01 sshd[3251]: Failed password for targetuser from 127.0.0.1 port 56752 ssh2
+  2026-12-18T21:14:49.985+0800 | ep=1797599689.98 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter9(B_near_miss) +5s=iter9(B_near_miss) +30s=iter9(B_near_miss) | Dec 18 13:14:49 target-server-01 sshd[3251]: Failed password for targetuser from 127.0.0.1 port 56752 ssh2
+  2026-12-18T21:20:40.509+0800 | ep=1797600040.51 | id=5503 lvl=5 mitre=T1110.001 | +0s=iter10(B_near_miss) +5s=iter10(B_near_miss) +30s=iter10(B_near_miss) | Dec 18 13:20:39 target-server-01 sshd[3357]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=targetuser
+  2026-12-18T21:20:42.388+0800 | ep=1797600042.39 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter10(B_near_miss) +5s=iter10(B_near_miss) +30s=iter10(B_near_miss) | Dec 18 13:20:40 target-server-01 sshd[3357]: Failed password for targetuser from 127.0.0.1 port 47034 ssh2
+  2026-12-18T21:20:42.388+0800 | ep=1797600042.39 | id=5760 lvl=5 mitre=T1110.001,T1021.004 | +0s=iter10(B_near_miss) +5s=iter10(B_near_miss) +30s=iter10(B_near_miss) | Dec 18 13:20:42 target-server-01 sshd[3357]: Failed password for targetuser from 127.0.0.1 port 47034 ssh2
+Tak teratribusi lvl>=5: pad+0s=0, pad+5s=0, pad+30s=0
+Alert lvl<5 (ringkasan): {('5402', 3, 'LUAR_WIN'): 1, ('5501', 3, 'DALAM_WIN(+30s)'): 45, ('5501', 3, 'LUAR_WIN'): 3, ('5502', 3, 'DALAM_WIN(+30s)'): 45, ('5502', 3, 'LUAR_WIN'): 2, ('5715', 3, 'LUAR_WIN'): 2}
+--- Status per jendela FASE2_BENIGN (ambang level>=5) ---
+  pad_end=+ 0s | iter_hit_non_strict=[6, 7, 8, 9, 10] (n=5/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+  pad_end=+ 5s | iter_hit_non_strict=[6, 7, 8, 9, 10] (n=5/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+  pad_end=+30s | iter_hit_non_strict=[6, 7, 8, 9, 10] (n=5/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+  pad_end=+60s | iter_hit_non_strict=[6, 7, 8, 9, 10] (n=5/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+
+=== ATRIBUSI ALERT FASE3_T1059.004 (2026-12-18T21:45:43+08:00 .. 2026-12-18T22:24:37+08:00) ===
+Total alert lvl>=5 dalam rentang sesi FASE3_T1059.004: 0
+Tak teratribusi lvl>=5: pad+0s=0, pad+5s=0, pad+30s=0
+Alert lvl<5 (ringkasan): {('5402', 3, 'LUAR_WIN'): 1, ('5501', 3, 'DALAM_WIN(+30s)'): 10, ('5501', 3, 'LUAR_WIN'): 3, ('5502', 3, 'DALAM_WIN(+30s)'): 10, ('5502', 3, 'LUAR_WIN'): 2, ('5715', 3, 'LUAR_WIN'): 2}
+--- Status per jendela FASE3_T1059.004 (ambang level>=5) ---
+  pad_end=+ 0s | iter_hit_non_strict=[] (n=0/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+  pad_end=+ 5s | iter_hit_non_strict=[] (n=0/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+  pad_end=+30s | iter_hit_non_strict=[] (n=0/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+  pad_end=+60s | iter_hit_non_strict=[] (n=0/10) | iter_hit_strict_T1059.004=[] (n=0/10)
+
+=== BUKTI TELEMETRI archives.json PER JENDELA FASE 3 (start-1s .. end+5s) ===
+F3 iter 1 [1797601553..1797601556]: auditd_total=97, kandidat_payload=23
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | ''
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | ''
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | ''
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log.4'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+F3 iter 2 [1797601810..1797601813]: auditd_total=50, kandidat_payload=18
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='sh' exe='/usr/bin/dash' key='exec_detection' ok='yes' | 'sh -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='sh' exe='/usr/bin/dash' key='exec_detection' ok='yes' | 'sh /tmp/ronde_v3_art.sh'
+    comm='id' exe='/usr/bin/id' key='exec_detection' ok='yes' | 'id'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797601813 -v'
+F3 iter 3 [1797602067..1797602070]: auditd_total=50, kandidat_payload=16
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797602070 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | ''
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk'
+F3 iter 4 [1797602324..1797602327]: auditd_total=59, kandidat_payload=16
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='sh' exe='/usr/bin/dash' key='exec_detection' ok='yes' | 'sh -c'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797602327 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log'
+F3 iter 5 [1797602581..1797602584]: auditd_total=46, kandidat_payload=17
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat /etc/os-release'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797602584 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log'
+F3 iter 6 [1797602838..1797602841]: auditd_total=45, kandidat_payload=16
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='sh' exe='/usr/bin/dash' key='exec_detection' ok='yes' | 'sh -c'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797602841 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk'
+F3 iter 7 [1797603096..1797603099]: auditd_total=51, kandidat_payload=16
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c hostname'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797603099 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk'
+F3 iter 8 [1797603353..1797603356]: auditd_total=50, kandidat_payload=17
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='sh' exe='/usr/bin/dash' key='exec_detection' ok='yes' | 'sh -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='env' exe='/usr/bin/env' key='exec_detection' ok='yes' | 'env'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797603356 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log'
+F3 iter 9 [1797603609..1797603612]: auditd_total=44, kandidat_payload=16
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c uptime'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797603612 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk'
+F3 iter10 [1797603866..1797603869]: auditd_total=45, kandidat_payload=17
+    comm='runuser' exe='/usr/sbin/runuser' key='exec_detection' ok='yes' | 'runuser -u targetuser -- bash -c'
+    comm='bash' exe='/usr/bin/bash' key='exec_detection' ok='yes' | 'bash -c'
+    comm='sh' exe='/usr/bin/dash' key='exec_detection' ok='yes' | 'sh -c'
+    comm='sed' exe='/usr/bin/sed' key='exec_detection' ok='yes' | 'sed -n 1p /etc/hostname'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=enabled'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v k=lost'
+    comm='awk' exe='/usr/bin/gawk' key='exec_detection' ok='yes' | 'awk -v A=1797601553 -v B=1797603869 -v'
+    comm='cat' exe='/usr/bin/cat' key='exec_detection' ok='yes' | 'cat -- /var/log/audit/audit.log'
+
+=== ALERT lvl>=5 DI LUAR RENTANG SESI F2 & F3 (18:15..23:13): n=2 ===
+  ('2026-12-18T18:15:44.086+0800', '5503', 5, 'PAM: User login failed.')
+  ('2026-12-18T18:15:44.086+0800', '5760', 5, 'sshd: authentication failed.')
