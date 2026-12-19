@@ -119,6 +119,24 @@ sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh
   --user targetuser --target-user targetuser \
   --out "$OUT" > /tmp/H0U_fase3_console_<YYYYMMDD>.txt 2>&1 &
 BG=$!
+
+# Penghentian aman & spesifik: hanya PID proses ronde_v3.sh yang memakai --out "$OUT" ini.
+# JANGAN pakai `pkill -f` berpola luas.
+stop_ronde() {
+  local pola="bash /home/targetuser/v3/ronde_v3\\.sh .*--out ${OUT}( |\$)" pids
+  pids=$(sudo pgrep -f "$pola" || true)
+  echo "GATE_STOP_PIDS=${pids:-tidak_ada}"
+  [ -n "$pids" ] && sudo kill -INT $pids
+  sleep 2
+  pids=$(sudo pgrep -f "$pola" || true)
+  if [ -n "$pids" ]; then
+    echo "GATE_STOP_PIDS_KEDUA=$pids"
+    sudo kill -TERM $pids
+    sleep 2
+  fi
+  sudo pgrep -af "ronde_v3\\.sh" || echo "proses_ronde_sudah_berhenti"
+}
+
 L=""
 for k in $(seq 1 300); do
   L=$(sudo grep -a -m1 -E '^\[FASE\] subtes_sumber=' "$OUT/bukti_ronde_v3.txt" 2>/dev/null)
@@ -129,25 +147,34 @@ EXP="[FASE] subtes_sumber=art_manifest berkas=/home/targetuser/v3/art_manifest_f
 echo "GATE_FASE3_LINE=$L"
 if [ "$L" != "$EXP" ]; then
   echo "GATE-MANIFEST FAIL — hentikan fase sekarang"
-  sudo pkill -f "/home/targetuser/v3/ronde_v3.sh.*${OUT}"
-  sleep 1
-  pgrep -af ronde_v3.sh || echo "proses_ronde_sudah_berhenti"
+  stop_ronde
   exit 1
 fi
-C1=$(head -n 1 "$OUT/ronde/f3_iter1.cmd" 2>/dev/null)
+
+# f3_iter1.cmd ditulis skrip (ronde_v3.sh:869) tepat SEBELUM iterasi 1 dieksekusi
+# (jalankan di baris 870), yaitu segera setelah marker START iter=1 (baris 979 → kerja baris 981).
+# Jadi berkas .cmd sudah ada walau iterasi 1 belum selesai; tunggu maks 120 dtk.
+C1=""
+for k in $(seq 1 120); do
+  C1=$(sudo head -n 1 "$OUT/ronde/f3_iter1.cmd" 2>/dev/null)
+  [ -n "$C1" ] && break
+  sleep 1
+done
 echo "GATE_FASE3_ITER1=$C1"
 case "$C1" in
   *Invoke-AtomicTest*) echo "GATE-ITER1 OK" ;;
   *) echo "GATE-ITER1 FAIL — hentikan fase sekarang"
-     sudo pkill -f "/home/targetuser/v3/ronde_v3.sh.*${OUT}"
+     stop_ronde
      exit 1 ;;
 esac
 wait "$BG"
 ```
 
+> **Catatan eksekusi (19 Des 2026, read-only `skrip/ronde_v3.sh` sha256 `8061705f…690e7`):** baris `[FASE] subtes_sumber=` dicetak **sebelum** loop iterasi (baris 963–968); `f3_iter1.cmd` ditulis di `kerja_t1059` baris **869** lalu perintah dijalankan `jalankan` baris **870** (eksekusi `timeout 200 … bash -c "$cmd"` baris 798–800), dipanggil dari `kerja` baris 981 setelah `marker START` baris 979. **Konsekuensi:** cek `f3_iter1.cmd` dilakukan **sebelum** iterasi 1 selesai (dalam detik pertama fase, jauh sebelum jeda 250 dtk). **Alternatif aman:** jalankan perintah tanpa `&` di foreground lalu tekan **Ctrl+C** (SIGINT) di terminal yang sama saat gate gagal.
+
 **Aturan 5a.1:**
-1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, path persis `/home/targetuser/v3/art_manifest_fase3.txt`, sha256 `9768c9a4…b90f1`; jangan menambal `EXP`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **300 dtk** → **hentikan fase saat itu juga** (`pkill`), catat **deviasi** (tanggal, iterasi terakhir, berkas), simpan bukti, jangan skor.
-2. `f3_iter1.cmd` **wajib** memuat `Invoke-AtomicTest` (bukan `bash -c 'printf ART-T1059-004-1'`); bila tidak → hentikan fase (aturan 1).
+1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, path persis `/home/targetuser/v3/art_manifest_fase3.txt`, sha256 `9768c9a4…b90f1`; jangan menambal `EXP`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **300 dtk** → **hentikan fase saat itu juga** dengan `stop_ronde` (SIGINT ke PID `ronde_v3.sh` yang memakai `--out "$OUT"`; **bukan** `pkill -f` berpola luas), catat **deviasi** (tanggal, iterasi terakhir, berkas), simpan bukti, jangan skor.
+2. `f3_iter1.cmd` **wajib** memuat `Invoke-AtomicTest` (bukan `bash -c 'printf ART-T1059-004-1'`); bila tidak → hentikan fase (aturan 1). Bila setelah `stop_ronde` masih ada anak `timeout 200`/`pwsh` dari PID yang sama, biarkan selesai (maks 200 dtk) atau `sudo kill -TERM <pid anak spesifik>`; jangan pakai pola luas.
 3. **Bedakan waktu gagal (review 19 Des):** bila gagal **sebelum** marker `START iter=1` (belum ada pengukuran) → fase belum mengukur; pengulangan di hari yang sama hanya dengan **izin tertulis Peneliti (setelah tinjauan Supervisor)**. Bila **sesudah** iterasi berjalan → deviasi; **jangan** ulang di hari yang sama dan jangan skor.
 4. **Khusus H1:** selain gate manifest, gate `ruleset_manager` wajib `OK` dengan `RONDE_V3_HARAP_RULES_SHA` = sha256 rule tuned yang dibekukan dan `ssh ... 'sudo -n true; echo $?'` = `0`; `LEWAT`/`FAIL` → jangan jalankan H1.
 5. Simpan keluaran konsol (`/tmp/H0U_fase3_console_<YYYYMMDD>.txt`), `f3_iter1.cmd`, dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/` (oleh Peneliti). Gate ini kontrol manual operator — bila tidak dijalankan, catat sebagai **deviasi prosedur**.

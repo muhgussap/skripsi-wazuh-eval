@@ -20,12 +20,14 @@ type=EXECVE msg=audit(1797601543.916:3624): argc=14 a0="bash" a1="/home/targetus
 {"timestamp":"2026-12-18T18:15:44.086+0800","rule":{"level":5,"description":"sshd: authentication failed.","id":"5760","mitre":{"id":["T1110.001","T1021.004"],"tactic":["Credential Access","Lateral Movement"],"technique":["Password Guessing","SSH"]},"firedtimes":1,"mail":false,"groups":["syslog","sshd","authentication_failed"],"gdpr":["IV_35.7.d","IV_32.2"],"gpg13":["7.1"],"hipaa":["164.312.b"],"nist_800_53":["AU.14","AC.7"],"pci_dss":["10.2.4","10.2.5"],"tsc":["CC6.1","CC6.8","CC7.2","CC7.3"]},"agent":{"id":"000","name":"wazuh-manager"},"manager":{"name":"wazuh-manager"},"id":"1797588944.1677","full_log":"Dec 18 10:15:43 wazuh-manager sshd[2953]: Failed password for wazuhadmin from 192.168.56.1 port 54712 ssh2","predecoder":{"program_name":"sshd","timestamp":"Dec 18 10:15:43","hostname":"wazuh-manager"},"decoder":{"parent":"sshd","name":"sshd"},"data":{"srcip":"192.168.56.1","srcport":"54712","dstuser":"wazuhadmin"},"location":"journald"}
 ```
 
-**Fakta isi alert (bukan tafsir):** kedua alert berasal dari `agent.id=000` (manager sendiri), `location=journald`; log sshd menunjukkan login gagal untuk `wazuhadmin` dari `192.168.56.1` pukul 10:15:42–43 waktu lokal manager. Keduanya **di luar** jendela Fase 2 (20:35–21:22) dan Fase 3 (21:45–22:24).
+**Fakta isi alert (bukan tafsir):** kedua alert berasal dari `agent.id=000` (manager sendiri), `location=journald`, `timestamp` `2026-12-18T18:15:44.086+0800`; isi `full_log` sshd bertanggal `Dec 18 10:15:42`/`10:15:43` yaitu **UTC** (bukan waktu lokal manager); waktu lokal manager (WITA, +08:00) adalah **18:15:42–44**, yaitu **2 jam 19 menit 42 detik sebelum Fase 2 dimulai (20:35:26)**. Deskripsi faktual: gagal autentikasi SSH untuk `wazuhadmin` dari `192.168.56.1` pada agent `000` (rule `5503` + `5760`); penyebabnya **tidak ditebak**. Keduanya **di luar** jendela Fase 2 (20:35:26–21:22:24) dan Fase 3 (21:45:43–22:24:37 +08:00).
 
-## 3. Cara Peneliti menyalin (usul)
+## 3. Cara verifikasi/penyalinan (usul; dikoreksi 19 Des sesuai review)
 
-```bash
-mkdir -p bukti/H0_18des_D-H0-7
-# salin baris di atas dari berkas ini ke bukti/H0_18des_D-H0-7/execve_3624.txt (dan 3614/3620),
-# lalu buat sidecar: sha256sum bukti/H0_18des_D-H0-7/* > bukti/H0_18des_D-H0-7/SHA256SUMS.txt
-```
+- Verifikasi paket **dari dalam** folder (nama berkas di `SHA256SUMS.txt` relatif, tanpa prefiks direktori; `SHA256SUMS.txt` tidak memuat dirinya):
+  ```bash
+  cd bukti/H0_18des_D-H0-7 && sha256sum -c SHA256SUMS.txt
+  ```
+- Bila memperbarui `SHA256SUMS.txt`, **jangan** memakai `sha256sum *` dari folder itu (pola `*` akan memasukkan `SHA256SUMS.txt` sendiri); tulis daftar berkas eksplisit atau `find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -printf '%f\n'`.
+- `05_arsip_induk_sha256.txt` berformat `hash  path  (bytes)` — **transkripsi**, bukan berkas format `sha256sum -c`; pemeriksaan arsip induk memakai sidecar `.sha256` di `H0_arsip_20261218/`.
+- Berkas di `bukti/H0_18des_D-H0-7/` **tidak disunting** oleh Pembimbing.
