@@ -116,7 +116,7 @@ sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh
   --out "$OUT" > /tmp/H0U_fase3_console_<YYYYMMDD>.txt 2>&1 &
 BG=$!
 L=""
-for k in $(seq 1 120); do
+for k in $(seq 1 300); do
   L=$(sudo grep -a -m1 -E '^\[FASE\] subtes_sumber=' "$OUT/bukti_ronde_v3.txt" 2>/dev/null)
   [ -n "$L" ] && break
   sleep 1
@@ -135,12 +135,16 @@ wait "$BG"
 ```
 
 **Aturan gate:**
-1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, berkas, dan sha256 `9768c9a4…b90f1`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **120 dtk** → **hentikan fase saat itu juga** (`pkill` di atas), catat sebagai **deviasi** (tanggal, iterasi terakhir, berkas), jangan ulang di hari yang sama, jangan skor fasenya.
-2. Fase yang dihentikan **tidak boleh** diganti dengan Fase 3 ulang di hari yang sama tanpa keputusan Supervisor/Peneliti (deviasi hari tersebut).
-3. Simpan keluaran konsol (`/tmp/H0U_fase3_console_<YYYYMMDD>.txt`) dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/`.
-4. **Bukti tambahan (opsional):** catat rekaman EXECVE invokasi yang memuat `--art-manifest`:
+1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, path persis `/home/targetuser/v3/art_manifest_fase3.txt`, dan sha256 `9768c9a4…b90f1`; jangan menambal `EXP`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **300 dtk** → **hentikan fase saat itu juga** (`pkill` di atas), catat sebagai **deviasi** (tanggal, iterasi terakhir, berkas), simpan bukti, jangan skor fasenya.
+2. **Bedakan waktu gagal (tambahan review 19 Des):** bila baris salah/tidak muncul **sebelum** marker `START iter=1` (belum ada pengukuran) → fase belum mengukur; pengulangan di hari yang sama hanya dengan **izin Supervisor**. Bila **sesudah** iterasi berjalan → deviasi; **jangan** ulang di hari yang sama dan jangan skor.
+3. **Cek beban kerja ART (tambahan review 19 Des; skrip hanya menuntut `execve_kerja >= 10`):**
+   - `f3_iter1.cmd` **wajib** memuat `Invoke-AtomicTest` (bukan `bash -c 'printf ART-T1059-004-1'`);
+   - pada akhir fase `[AMBANG-V3] ... execve_kerja_serial` harus **≈ 490** (pembanding r2: 490; delta ≈ 49/iterasi), **bukan** sekadar `LULUS` (32 pun `LULUS` di skrip). Bila ≈32 atau jauh di bawah 490 → fase **tidak sah**, catat deviasi.
+4. **Khusus H1 (tambahan review 19 Des):** selain gate manifest ini, gate `ruleset_manager` wajib `OK` dengan `RONDE_V3_HARAP_RULES_SHA` = sha256 rule tuned yang dibekukan dan `ssh ... 'sudo -n true; echo $?'` = `0`; `LEWAT`/`FAIL` → jangan jalankan H1.
+5. Simpan keluaran konsol (`/tmp/H0U_fase3_console_<YYYYMMDD>.txt`) dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/`. Gate ini kontrol manual operator — bila tidak dijalankan, catat sebagai deviasi prosedur.
+6. **Bukti tambahan (opsional):** catat rekaman EXECVE invokasi yang memuat `--art-manifest`:
    `sudo grep -a 'ronde_v3.sh' /var/log/audit/audit.log | grep -F 'H0U_fase3' | tail -n 5`
-5. Gate ini **berlaku juga untuk H1** (path `--out` H1 dan sha manifest sama `9768c9a4…b90f1`, sebelum ruleset tuned dipasang).
+7. Gate ini **berlaku juga untuk H1** (path `--out` H1 dan sha manifest sama `9768c9a4…b90f1`, sebelum ruleset tuned dipasang), ditambah butir 4.
 
 ---
 
