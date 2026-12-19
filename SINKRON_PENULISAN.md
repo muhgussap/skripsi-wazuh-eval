@@ -1,7 +1,7 @@
 # SINKRON_PENULISAN.md
 
 **Fungsi:** berkas penghubung antara eksperimen dan penulisan skripsi; dipakai asisten penulis di chat AI lain.
-**Sinkron terakhir:** 18 Desember 2026 · **Commit acuan (sebelum commit ini):** `799b627` (18 Des 2026) · **Commit terakhir yang menyentuh `LEDGER.md`:** `799b627` (18 Des 2026; deskripsi K-02b, status tidak berubah) · **Commit ini** hanya memperbarui dokumen usulan/pra-registrasi (amandemen kedua 18 Des) dan `SINKRON_PENULISAN.md`; `LEDGER.md`, skrip, manifest, rule beku tidak diubah (hash: `git log -- SINKRON_PENULISAN.md`)
+**Sinkron terakhir:** 19 Desember 2026 · **Commit acuan (sebelum commit ini):** `38ce266` (19 Des 2026) · **Commit terakhir yang menyentuh `LEDGER.md`:** `799b627` (18 Des 2026; deskripsi K-02b, status tidak berubah) · **Commit ini** mencatat deviasi **D-H0-7** (19 Des) di `CATATAN_PEMBIMBING_2026-12-19_D-H0-7.md`, `SINKRON_PENULISAN.md`, dan gate baru di `USULAN_RONDE_H0_2026-12-18.md`; `LEDGER.md`, `PRAREGISTRASI_H0_2026-12-18.md`, skrip, manifest, rule beku tidak diubah (hash: `git log -- SINKRON_PENULISAN.md`)
 **Sumber status:** `LEDGER.md` (dibaca 18 Des 2026). **Aturan pemeliharaan:** berkas ini diperbarui pada commit yang sama setiap kali `LEDGER.md` berubah.
 **Catatan lokasi:** diminta sebagai `catatan/SINKRON_PENULISAN.md`; ditempatkan di **root** karena `PROJECT_CANON.md` §9 menetapkan `catatan/` = Reviewer saja. **Dikonfirmasi Peneliti 18 Des 2026: tetap di root.**
 **Larangan:** jangan menulis angka H0/H1/E0a/E2 (belum ada); jangan mengubah status; jangan mengarang.
@@ -53,7 +53,7 @@
 
 | Item | Status | Catatan |
 |---|---|---|
-| H0 | **belum ada** | Belum dijalankan; **diputuskan 18 Des 2026: cakupan = Fase 2 (BENIGN) + Fase 3 (T1059.004) saja, sama dengan H1**; urutan & skor subset di `PRAREGISTRASI_H0_2026-12-18.md` (**amandemen bertanggal 18 Des 2026, kedua**: endpoint FP rule `100311` per subkelas + CI Wilson; H0 = 0 secara konstruksi, bukan bukti; tanpa klaim "lebih baik" bila CI tumpang tindih; FPR BENIGN default diperkirakan di langit-langit). Pre-flight usulan direvisi (`USULAN_PREFLIGHT_H0_2026-12-18.md`, **belum disetujui/dijalankan**); paket ronde usulan: `USULAN_RONDE_H0_2026-12-18.md` (memuat logistik hari-H; izin M7 & flush Fase 3 diberikan tertulis pada hari-H setelah M1–M6 ditempelkan, **belum sekarang**). |
+| H0 | **belum ada** | **Belum ada H0 yang sah.** 18 Des 2026 dijalankan **H0 percobaan pertama (cacat)**: Fase 3 tidak memakai `--art-manifest` (terekam `audit(...:3624)` tanpa argumen itu; `[FASE] subtes_sumber=daftar_lokal_bukan_art`; `f3_iter1.cmd` = `bash -c 'printf ART-T1059-004-1'`) → **deviasi D-H0-7 (19 Des 2026), Fase 3 TIDAK SAH sebagai H0; angka Fase 3 18 Des tidak dipakai**. Fase 2 (BENIGN) 18 Des valid. **Keputusan Peneliti 19 Des: Opsi B — ulang H0 penuh (Fase 2 lalu Fase 3, satu hari kalender, manifest dipakai)**; `PRAREGISTRASI_H0_2026-12-18.md` tetap beku; `LEDGER.md` belum diubah (menunggu review). Rujukan: `CATATAN_PEMBIMBING_2026-12-19_D-H0-7.md`. Metrik gabungan N=20 dari 18 Des hanya "pelengkap, post-hoc, tidak dipra-registrasi". Gate baru: `USULAN_RONDE_H0_2026-12-18.md` §5a. |
 | H1 (Fase 3 + BENIGN) | **belum ada** | Hold-out temporal; manifest sama; endpoint utama FP BENIGN. |
 | H1 T1110.001 / T1046 | **TIDAK DIUKUR** | Keputusan 17 Des 2026; **bukan 0**, bukan FN. |
 | E0a (T1046) | **belum ada** | Rancangan belum; hold-out baru. |
@@ -72,13 +72,16 @@
 
 **Amandemen 18 Des 2026 (ketiga, arahan Supervisor; sebelum H0):** koreksi mekanisme di `PRAREGISTRASI` §5.3 butir 3 — rule `100311` adalah **promosi dari `100310` pada kecocokan ke-8**, **bukan** pengganti 5760/5503; 5760/5503 tetap menyala dari hydra B_near_miss (rule default = sumber langit-langit). Pre-flight H1: `ssh wazuhadmin@192.168.56.10 'sudo -n true; echo $?'` harus `0` (jangan ubah sudoers tanpa persetujuan Peneliti). Bila izin M7 tidak diberikan setelah M6: pulihkan `ossec.conf` dari cadangan dan catat hash kembali `b1ec87f4…8b36` sebelum menutup sesi.
 
+**Deviasi D-H0-7 (19 Des 2026; insiden 18 Des):** Fase 3 H0 18 Des dijalankan **tanpa `--art-manifest`** — terbukti dari rekaman audit `EXECVE msg=audit(1797601543.916:3624)` (`argc=14`, tanpa `--art-manifest`) di `H0_arsip_20261218/audit_backup_H0_20261218T231221.tar.gz`; `bukti_ronde_v3.txt` mencetak `[FASE] subtes_sumber=daftar_lokal_bukan_art jumlah=10` dan `f3_iter1.cmd` = `bash -c 'printf ART-T1059-004-1'`; `execve_kerja=32` (vs 490 di B12). **Konsekuensi:** Fase 3 H0 18 Des **TIDAK SAH sebagai H0**; klaim "terbukti blindspot" dan "H0 SAH" **ditarik**; Fase 2 (BENIGN) 18 Des tetap valid; temuan `audit.key=exec_detection` dan rule `T1059_*` tertutup tetap berlaku (dari seluruh `archives.json`); angka Fase 3 18 Des **tidak** ditulis sebagai hasil H0; metrik gabungan N=20 18 Des hanya **"pelengkap, post-hoc, tidak dipra-registrasi"**. **Keputusan Peneliti 19 Des: Opsi B — ulang H0 penuh** (Fase 2 lalu Fase 3, satu hari kalender, manifest dipakai). `PRAREGISTRASI_H0` tetap beku; **`LEDGER.md` tidak diubah sampai review** (`catatan/review_2026-12-19_D-H0-7.md` diminta). Rincian: `CATATAN_PEMBIMBING_2026-12-19_D-H0-7.md`.
+
 ### 3.1 Hash dokumen acuan H0 (versi final 18 Des 2026; dihitung dari berkas di commit ini)
 
 | Berkas | sha256 | Status |
 |---|---|---|
 | `PRAREGISTRASI_H0_2026-12-18.md` | `4f728669e3d1a1d0ce0c4019779c2d0b1137e790727f87fdbf6ef7738a387ce1` | amandemen kedua + ketiga; belum ada angka H0 |
 | `USULAN_PREFLIGHT_H0_2026-12-18.md` | `3376402359364f97167a8c426803344b19afc35587e644f0580ef35677d22b60` | usulan; **belum disetujui/dijalankan** |
-| `USULAN_RONDE_H0_2026-12-18.md` | `d925a95a8dcc44f88e96eb6de28f860a011caee3125b7c54441d49a36a37c9ed` | usulan; **belum disetujui/dijalankan** |
+| `USULAN_RONDE_H0_2026-12-18.md` | `5bb4cccb2d3c52dc76d13a7378f20730e3be9d3c37422030d9b870e4f6dc684f` | usulan; **belum disetujui/dijalankan**; revisi 19 Des (header D-H0-7 + §5a gate manifest). Hash 18 Des (`d925a95a…7c9ed`) sudah digantikan. |
+| `CATATAN_PEMBIMBING_2026-12-19_D-H0-7.md` | `8b26eea5170fd27644b7b45ea28027a940c08fe1d956ba9a2107e97483319385` | catatan deviasi D-H0-7 (19 Des) |
 
 Catatan: hash ini berlaku untuk versi berkas sesudah commit ini; bila berkas diubah lagi (amandemen bertanggal), hash baru dicatat di commit perubahan itu. Skrip `skrip/ronde_v3.sh` sha256 `8061705f…690e7` dan manifest `skrip/art_manifest_fase3.txt` sha256 `9768c9a4…b90f1` tidak berubah.
 

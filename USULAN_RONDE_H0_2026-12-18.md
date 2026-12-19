@@ -1,6 +1,7 @@
 # USULAN_RONDE_H0_2026-12-18.md
 
 **Status:** **USULAN — BELUM DISETUJUI, JANGAN DIJALANKAN.** Belum ada izin ronde; tidak ada VM yang disentuh.
+**Pembaruan 19 Des 2026:** Ronde H0 18 Des **cacat** pada Fase 3 (tanpa `--art-manifest`; deviasi **D-H0-7**, `CATATAN_PEMBIMBING_2026-12-19_D-H0-7.md`). Keputusan Peneliti 19 Des: **Opsi B — ulang H0 penuh** (Fase 2 lalu Fase 3, satu hari kalender, manifest dipakai) memakai paket ini; **ditambahkan §5a gate manual manifest** (berlaku H0 ulang dan H1). `PRAREGISTRASI_H0_2026-12-18.md` tetap beku.
 **Tanggal:** 18 Desember 2026
 **Dasar:** keputusan Peneliti 18 Des 2026 (H0 = Fase 3 + BENIGN); `PRAREGISTRASI_H0_2026-12-18.md`; `USULAN_PREFLIGHT_H0_2026-12-18.md`; `PROJECT_CANON.md` §4.4 amandemen 17 Des 2026 dan §7.
 **Sifat:** paket perintah untuk diperiksa Supervisor/Peneliti. `skrip/ronde_v3.sh` **beku** — tidak diubah.
@@ -83,6 +84,8 @@ pgrep -af wazuh-analysisd
 
 ## 5. Fase 3 (T1059.004) — dijalankan di TARGET
 
+> **Jalankan lewat §5a** (mode latar + gate manifest) — blok di bawah adalah isi perintah yang sama; **wajib** memuat `--art-manifest`.
+
 ```bash
 sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
   --fase 3 --iterasi 10 --jeda 250 \
@@ -95,6 +98,49 @@ Kriteria selesai:
 - Kode keluar **0**; log `[FASE-SELESAI] fase=3 ...` dengan `[AMBANG-V3] ... hasil=LULUS`; `[FASE] subtes_sumber=art_manifest` dengan sha256 manifest = `9768c9a4…b90f1`.
 - Artefak + `SHA256SUMS.txt` ada di `--out`.
 - Kode keluar **bukan 0** → H0 **batal**; jangan lanjut; laporkan.
+
+---
+
+## 5a. Gate manual manifest Fase 3 — segera setelah fase dimulai (berlaku H0 ulang dan H1)
+
+**Latar:** 18 Des 2026 Fase 3 H0 berjalan **tanpa `--art-manifest`** (rekaman `audit(...:3624)` `argc=14`; `bukti_ronde_v3.txt`: `[FASE] subtes_sumber=daftar_lokal_bukan_art`; `f3_iter1.cmd` = `bash -c 'printf ART-T1059-004-1'`) → **D-H0-7**. Skrip `ronde_v3.sh` **beku** (tidak diubah): bila argumen tidak diberikan, skrip diam-diam memakai 10 perintah default. Karena itu gate ini **manual dan wajib**, dijalankan **segera setelah Fase 3 dimulai** — sebelum Fase 3 selesai.
+
+**Langkah (di TARGET, sebagai `targetuser`; ganti `<YYYYMMDD>`):**
+
+```bash
+OUT=/home/targetuser/hasil_eksperimen/H0U_fase3_<YYYYMMDD>
+sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
+  --fase 3 --iterasi 10 --jeda 250 \
+  --art-manifest /home/targetuser/v3/art_manifest_fase3.txt \
+  --user targetuser --target-user targetuser \
+  --out "$OUT" > /tmp/H0U_fase3_console_<YYYYMMDD>.txt 2>&1 &
+BG=$!
+L=""
+for k in $(seq 1 120); do
+  L=$(sudo grep -a -m1 -E '^\[FASE\] subtes_sumber=' "$OUT/bukti_ronde_v3.txt" 2>/dev/null)
+  [ -n "$L" ] && break
+  sleep 1
+done
+EXP="[FASE] subtes_sumber=art_manifest berkas=/home/targetuser/v3/art_manifest_fase3.txt sha256=9768c9a47f37c5c36e8240a0f8acaed03e4edf591639e068fc65b7c80e2b90f1"
+echo "GATE_FASE3_LINE=$L"
+if [ "$L" != "$EXP" ]; then
+  echo "GATE-MANIFEST FAIL — hentikan fase sekarang"
+  sudo pkill -f "/home/targetuser/v3/ronde_v3.sh.*${OUT}"
+  sleep 1
+  pgrep -af ronde_v3.sh || echo "proses_ronde_sudah_berhenti"
+  exit 1
+fi
+echo "GATE-MANIFEST OK"
+wait "$BG"
+```
+
+**Aturan gate:**
+1. Baris `[FASE] subtes_sumber=` harus **tepat** `$EXP` (sumber `art_manifest`, berkas, dan sha256 `9768c9a4…b90f1`). Bila `daftar_lokal_bukan_art`, path lain, sha lain, atau baris tidak muncul dalam **120 dtk** → **hentikan fase saat itu juga** (`pkill` di atas), catat sebagai **deviasi** (tanggal, iterasi terakhir, berkas), jangan ulang di hari yang sama, jangan skor fasenya.
+2. Fase yang dihentikan **tidak boleh** diganti dengan Fase 3 ulang di hari yang sama tanpa keputusan Supervisor/Peneliti (deviasi hari tersebut).
+3. Simpan keluaran konsol (`/tmp/H0U_fase3_console_<YYYYMMDD>.txt`) dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/`.
+4. **Bukti tambahan (opsional):** catat rekaman EXECVE invokasi yang memuat `--art-manifest`:
+   `sudo grep -a 'ronde_v3.sh' /var/log/audit/audit.log | grep -F 'H0U_fase3' | tail -n 5`
+5. Gate ini **berlaku juga untuk H1** (path `--out` H1 dan sha manifest sama `9768c9a4…b90f1`, sebelum ruleset tuned dipasang).
 
 ---
 
