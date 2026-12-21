@@ -2,6 +2,7 @@
 
 **Status:** **USULAN DIREVISI 18 Desember 2026 — BELUM DISETUJUI, BELUM DIJALANKAN.** Tidak ada VM yang disentuh dan tidak ada perintah di bawah ini yang dijalankan. Revisi mengikuti arahan Supervisor 18 Des 2026 butir 2–4 (revisi kedua: `sudo` untuk M6 + kode keluar `diff`, kanari `sh -c ":$KANARI_ID"`, izin M7/flush hanya pada hari-H setelah M1–M6 ditempel); izin eksekusi belum ada.
 **Tanggal:** 18 Desember 2026
+**Amandemen bertanggal 20 Des 2026 (arahan Supervisor; GO penjadwalan H0', sebelum ronde dijadwalkan):** pada berkas ini: (1) **K1** — blok manager kini memuat contoh assignment `KANARI_ID` **tanpa kurung sudut**, cek tidak kosong (`: "${KANARI_ID:?kosong}"`) dan pola `KANARI_*` sebelum `grep -a -F -- "$KANARI_ID"` (karena `grep -F ""` cocok semua baris = lulus palsu), dan ID sama wajib tercetak di `kanari_H0_target.txt` & `kanari_H0_manager.txt` (dibandingkan sebelum marker START; pra-Fase 3 wajib ID unik BARU berbeda dari kanari Fase 2); (2) **M6** — nilai `$TS` disimpan ke `~/h0_ts_m6.txt` dan dibaca kembali di M8/pemulihan dengan cek `[ -n "$TS" ]` + keberadaan `~/ossec.conf.bak_H0_$TS`; (3) perkiraan durasi ronde di `USULAN_RONDE_H0_2026-12-18.md` §7 menjadi 2,5–3 jam. Bagian target **T1–T7** dan **§7** berkas ini **tidak diubah** (placeholder `<tgl>` di dalamnya dilaporkan, bukan disunting). Status tetap **BELUM DISETUJUI, BELUM DIJALANKAN**; izin ronde/restart hanya dari Peneliti pada hari-H.
 **Sumber kewenangan:** `PROJECT_CANON.md` §4.4 amandemen bertanggal 17 Des 2026; keputusan Peneliti 18 Des 2026 (H0 = Fase 3 + BENIGN); arahan Supervisor 18 Des 2026.
 **Sifat:** gate **manual** tambahan sebelum ronde H0. `skrip/ronde_v3.sh` **beku** — tidak diubah. Semua keluaran disimpan Peneliti sebagai berkas `bukti/` + sidecar `.sha256` dan diringkas di `bukti/preflight_H0_<tgl>_ringkas.tsv`.
 **Rujukan:** `PRAREGISTRASI_H0_2026-12-18.md` (skor subset + urutan fase), `USULAN_RONDE_H0_2026-12-18.md` (paket perintah ronde).
@@ -36,6 +37,7 @@
 
 ```bash
 TS=$(date +%Y%m%dT%H%M%S)
+printf '%s\n' "$TS" > ~/h0_ts_m6.txt && echo "TS_M6=$TS (tersimpan di ~/h0_ts_m6.txt)"
 sudo cp -a /var/ossec/etc/ossec.conf /home/wazuhadmin/ossec.conf.bak_H0_$TS
 sudo sha256sum /var/ossec/etc/ossec.conf /home/wazuhadmin/ossec.conf.bak_H0_$TS
 sudo grep -n 'logall_json' /var/ossec/etc/ossec.conf
@@ -48,7 +50,7 @@ sudo sha256sum /var/ossec/etc/ossec.conf
 
 **Kriteria M6 (semua wajib):**
 
-1. Berkas cadangan ada; hash cadangan = hash M2.
+1. Berkas cadangan `/home/wazuhadmin/ossec.conf.bak_H0_$TS` ada; hash cadangan = hash M2; nilai `$TS` tersimpan di `~/h0_ts_m6.txt` (dibaca kembali di M8 dan blok pemulihan dengan `[ -n "$TS" ]` + cek keberadaan berkas cadangan).
 2. `sudo grep -n 'logall_json'` menunjukkan **tepat 1 baris**, dan baris itu `<logall_json>no</logall_json>`. Bila tidak → STOP sebelum mengedit.
 3. `sudo diff -u` dengan **`RC_DIFF` harus `1`** (1 = ada beda; `0` = tidak ada perubahan → `sed` gagal → STOP; `2` = galat diff → STOP). Isi diff hanya **tepat satu baris berubah** (satu baris `-` dan satu baris `+` untuk baris yang sama: `no` → `yes`), tanpa hunk lain. Bila tidak → pulihkan dari cadangan (`sudo cp -a /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf`), lalu STOP dan lapor.
 4. `sudo /var/ossec/bin/wazuh-analysisd -t` dengan **`RC_ANALYSISD=0`**. Bila gagal → pulihkan cadangan, STOP, lapor.
@@ -57,11 +59,13 @@ sudo sha256sum /var/ossec/etc/ossec.conf
 | # | Perintah | Kriteria lulus | Bukti |
 |---|---|---|---|
 | M7 | `sudo systemctl restart wazuh-manager` | **Hanya setelah izin tertulis Peneliti (setelah tinjauan Supervisor) pada hari-H, setelah hasil M1–M6 ditempelkan** (belum diberikan sekarang); tanpa izin: STOP dan **pulihkan** (lihat di bawah). Dijalankan **sekali** sebelum H0; waktu (UTC+8) dicatat; bersama M6 dicatat sebagai **deviasi bertanggal** (perubahan konfigurasi + restart). | `bukti/preflight_H0_<tgl>_manager.txt` |
-| M8 | `sudo sha256sum /var/ossec/etc/ossec.conf; sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf; echo "RC_DIFF=$?"` | Hash sesudah restart sama dengan hash hasil M6 (dan berbeda dari M2); `RC_DIFF=1` dan diff terhadap cadangan tepat satu baris. Dicatat sebagai pembanding baru. | sama |
+| M8 | `TS=$(cat ~/h0_ts_m6.txt 2>/dev/null); [ -n "$TS" ] && [ -f /home/wazuhadmin/ossec.conf.bak_H0_$TS ] || { echo "TS/CADANGAN HILANG — STOP"; }; sudo sha256sum /var/ossec/etc/ossec.conf; sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf; echo "RC_DIFF=$?"` | Hash sesudah restart sama dengan hash hasil M6 (dan berbeda dari M2); `RC_DIFF=1` dan diff terhadap cadangan tepat satu baris. Dicatat sebagai pembanding baru. | sama |
 
 **Bila izin M7 TIDAK diberikan setelah M6 (18 Des 2026):** pulihkan `ossec.conf` dari cadangan dan catat hash kembali ke `b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36` **sebelum menutup sesi**; tanpa M7 proses manager belum memuat perubahan (keadaan disk = keadaan berjalan) — [VERIFIKASI] setelah pemulihan.
 
 ```bash
+TS=$(cat ~/h0_ts_m6.txt 2>/dev/null)
+[ -n "$TS" ] && [ -f /home/wazuhadmin/ossec.conf.bak_H0_$TS ] || { echo "TS/CADANGAN HILANG — STOP (jangan menutup sesi)"; }
 sudo cp -a /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf
 sudo sha256sum /var/ossec/etc/ossec.conf   # harus b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36
 sudo diff -u /home/wazuhadmin/ossec.conf.bak_H0_$TS /var/ossec/etc/ossec.conf; echo "RC_DIFF=$?"   # harus 0
@@ -119,25 +123,35 @@ echo "KANARI_ID=$KANARI_ID T0=$T0"
 
 **Kriteria lulus (terlihat di manager `archives.json` dalam ≤ 60 dtk dari `T0`) — status [VERIFIKASI] sampai teramati:**
 
-1. **Satu** `grep -a -F "$KANARI_ID"` pada `/var/ossec/logs/archives/archives.json` memuat **kedua** jenis baris: **(a) baris logger** (`kanari_H0` + `KANARI_ID`), dan **(b) record EXECVE** hasil `sh -c ":$KANARI_ID"` (argumen memuat `:$KANARI_ID`); keduanya bertimestamp ≥ `T0`; dan
+0. **ID valid & sama di kedua berkas:** `KANARI_ID` tidak kosong dan berpola `KANARI_*`, sama persis dengan yang tercetak di `bukti/kanari_H0_target.txt` dan `bukti/kanari_H0_manager.txt`; **kedua berkas dibandingkan sebelum marker START**. Untuk kanari **pra-Fase 3** wajib **ID unik BARU** yang berbeda dari ID kanari Fase 2. ID kosong/salah pola → **FAIL** (jangan pakai `grep -F ""`: cocok semua baris = lulus palsu).
+1. **Satu** `grep -a -F -- "$KANARI_ID"` pada `/var/ossec/logs/archives/archives.json` memuat **kedua** jenis baris: **(a) baris logger** (`kanari_H0` + `KANARI_ID`), dan **(b) record EXECVE** hasil `sh -c ":$KANARI_ID"` (argumen memuat `:$KANARI_ID`); keduanya bertimestamp ≥ `T0`; dan
 2. Ada record **SYSCALL baru dengan `key` = `exec_detection`** (epoch ≥ `T0`) yang sampai ke manager (`archives.json` memuat `exec_detection`).
 
 Pemeriksaan yang dicatat (read-only):
 
 ```bash
-# manager — satu pencarian memuat baris logger DAN record EXECVE
-sudo grep -a -F "$KANARI_ID" /var/ossec/logs/archives/archives.json | tail -n 10
+# manager — satu pencarian memuat baris logger DAN record EXECVE.
+# KANARI_ID diisi dari keluaran target (kanari_H0_target.txt), TANPA kurung sudut.
+KANARI_ID="GANTI_ID_DARI_TARGET"
+: "${KANARI_ID:?kosong}"
+case "$KANARI_ID" in
+  KANARI_*) ;;
+  *) echo "KANARI_ID INVALID"; false ;;
+esac
+# Lanjut HANYA bila kedua cek di atas lulus: `grep -F ""` cocok semua baris = lulus palsu.
+sudo grep -a -F -- "$KANARI_ID" /var/ossec/logs/archives/archives.json | tail -n 10
 # manager — SYSCALL exec_detection dengan epoch >= T0 (periksa manual epoch pada baris)
 sudo grep -a -F 'exec_detection' /var/ossec/logs/archives/archives.json | tail -n 10
 # target (korroborasi; argumen kanari)
-sudo grep -aF "$KANARI_ID" /var/log/audit/audit.log | tail -n 5
+sudo grep -aF -- "$KANARI_ID" /var/log/audit/audit.log | tail -n 5
 ```
 
 - Waktu target `T0` dan waktu pertama kali terlihat di manager dicatat; selisih harus **≤ 60 dtk**.
 - Bila salah satu tidak muncul dalam 60 dtk → **gate FAIL; ronde H0 tidak dimulai**; laporkan (jangan mulai dengan asumsi kanal hidup).
 - **Status [VERIFIKASI]:** apakah `logger -t` (syslog) benar-benar dikumpulkan agen target ke manager belum terbukti di repo (bukti `ossec.conf` target yang ada hanya menunjukkan `localfile` audit). Bila baris logger tidak muncul tetapi EXECVE muncul, gate tetap **FAIL** dan dilaporkan sebagai temuan (kanal syslog tidak terbukti) — bukan diabaikan.
+- **Berkas bukti ID:** `bukti/kanari_H0_target.txt` (dari target; memuat `KANARI_ID` dan `T0`) dan `bukti/kanari_H0_manager.txt` (dari manager); **ID keduanya wajib sama dan dibandingkan sebelum marker START**. Kanari pra-Fase 3: **ID unik BARU**, berbeda dari ID kanari Fase 2.
 - Simpan keluaran sebagai `bukti/kanari_H0_<tgl>.txt` + sidecar `.sha256`; catat `KANARI_ID`, serial SYSCALL/EXECVE, waktu.
-- Kanari dilakukan **sebelum marker START** ronde; karena berada di luar jendela ukur (skrip menghitung dari `mulai_epoch`/marker tiap fase), kanari tidak dihitung ke metrik. Bila ada restart manager sebelum Fase 3 (bila disetujui), kanari diulang setelah M9–M11.
+- Kanari dilakukan **sebelum marker START** ronde; karena berada di luar jendela ukur (skrip menghitung dari `mulai_epoch`/marker tiap fase), kanari tidak dihitung ke metrik. Bila ada restart manager sebelum Fase 3 (bila disetujui), kanari diulang setelah M9–M11 dengan **ID unik baru** yang berbeda dari kanari Fase 2, dan perbandingan ID target–manager diulang sebelum marker START.
 
 ---
 

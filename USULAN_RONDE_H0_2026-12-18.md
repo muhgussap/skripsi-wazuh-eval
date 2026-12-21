@@ -5,6 +5,7 @@
 **Tanggal:** 18 Desember 2026
 **Dasar:** keputusan Peneliti 18 Des 2026 (H0 = Fase 3 + BENIGN); `PRAREGISTRASI_H0_2026-12-18.md`; `USULAN_PREFLIGHT_H0_2026-12-18.md`; `PROJECT_CANON.md` §4.4 amandemen 17 Des 2026 dan §7.
 **Sifat:** paket perintah untuk diperiksa Supervisor/Peneliti. `skrip/ronde_v3.sh` **beku** — tidak diubah.
+**Amandemen bertanggal 20 Des 2026 (arahan Supervisor; GO penjadwalan H0', sebelum ronde):** (1) **§5a.1** — `exit 1` diganti fungsi `gate_f3()` dengan `return 1` (`exit` menutup shell/tmux), dan ditambah `sudo -v && sudo -n true` tepat sebelum `sudo ... &` (mencegah sudo meminta kata sandi dan menggantung di latar); (2) *placeholder* tanggal `YYYYMMDD` (berkurung sudut) di blok perintah diganti `HARI=$(TZ=Asia/Makassar date +%Y%m%d)` + `$HARI` (hindari redirection `<`/`>` dan beda tanggal bila VM berzona UTC); nama arsip historis `20261218` **tidak** diubah; (3) awalan `--out` diseragamkan menjadi **`H0U_`** (`H0U_fase2_$HARI`, `H0U_fase3_$HARI`) agar tidak rancu dengan `H0_fase*_20261218`; (4) **§4** — kanari pra-Fase 3 wajib ID unik BARU (berbeda dari kanari Fase 2), ID sama tercetak di `kanari_H0_target.txt` & `kanari_H0_manager.txt` (dibandingkan sebelum marker START), dan `KANARI_ID` diisi tanpa kurung sudut (lihat `USULAN_PREFLIGHT_H0_2026-12-18.md` §5 K1); (5) **§7** — perkiraan durasi 2,5–3 jam. `ronde_v3.sh`, manifest, rule, `PRAREGISTRASI_H0` tetap beku; status tetap **USULAN — BELUM DISETUJUI, JANGAN DIJALANKAN**.
 
 ---
 
@@ -53,10 +54,11 @@ export RONDE_MANAGER_RULES_CMD="ssh -o BatchMode=yes -o ConnectTimeout=4 wazuhad
 ## 3. Fase 2 (BENIGN) — dijalankan di TARGET
 
 ```bash
+HARI=$(TZ=Asia/Makassar date +%Y%m%d)
 sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
   --fase 2 --iterasi 10 --jeda 250 \
   --user targetuser --target-user targetuser \
-  --out /home/targetuser/hasil_eksperimen/H0_fase2_<YYYYMMDD>
+  --out /home/targetuser/hasil_eksperimen/H0U_fase2_$HARI
 ```
 
 Kriteria selesai:
@@ -79,7 +81,7 @@ pgrep -af wazuh-analysisd
 ```
 
 - Ulangi gate M9–M11; agent `001` harus **Active**.
-- **Ulangi kanari K1** (logger `kanari_H0` + satu perintah shell; SYSCALL `exec_detection` dan baris logger di `archives.json` manager dalam ≤ 60 dtk) sebelum marker START Fase 3; simpan bukti terpisah.
+- **Ulangi kanari K1** (logger `kanari_H0` + satu perintah shell; SYSCALL `exec_detection` dan baris logger di `archives.json` manager dalam ≤ 60 dtk) sebelum marker START Fase 3; **ID unik BARU** yang berbeda dari kanari Fase 2 (dibuat target, diisi ke perintah manager tanpa kurung sudut, dicek tidak kosong + berpola `KANARI_*`), dan ID sama wajib tercetak di `kanari_H0_target.txt` & `kanari_H0_manager.txt` lalu dibandingkan sebelum marker START; simpan bukti terpisah.
 - Bila ada gate gagal → STOP; H0 batal.
 
 ---
@@ -89,11 +91,12 @@ pgrep -af wazuh-analysisd
 > **Jalankan lewat §5a** (mode latar + gate manifest) — blok di bawah adalah isi perintah yang sama; **wajib** memuat `--art-manifest`.
 
 ```bash
+HARI=$(TZ=Asia/Makassar date +%Y%m%d)
 sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
   --fase 3 --iterasi 10 --jeda 250 \
   --art-manifest /home/targetuser/v3/art_manifest_fase3.txt \
   --user targetuser --target-user targetuser \
-  --out /home/targetuser/hasil_eksperimen/H0_fase3_<YYYYMMDD>
+  --out /home/targetuser/hasil_eksperimen/H0U_fase3_$HARI
 ```
 
 Kriteria selesai:
@@ -112,13 +115,9 @@ Kriteria selesai:
 ### 5a.1 Cek awal — segera setelah Fase 3 dimulai
 
 ```bash
-OUT=/home/targetuser/hasil_eksperimen/H0U_fase3_<YYYYMMDD>
-sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
-  --fase 3 --iterasi 10 --jeda 250 \
-  --art-manifest /home/targetuser/v3/art_manifest_fase3.txt \
-  --user targetuser --target-user targetuser \
-  --out "$OUT" > /tmp/H0U_fase3_console_<YYYYMMDD>.txt 2>&1 &
-BG=$!
+HARI=$(TZ=Asia/Makassar date +%Y%m%d)
+OUT=/home/targetuser/hasil_eksperimen/H0U_fase3_$HARI
+CONSOLE=/tmp/H0U_fase3_console_$HARI.txt
 
 # Penghentian aman & spesifik: hanya PID proses ronde_v3.sh yang memakai --out "$OUT" ini.
 # JANGAN pakai `pkill -f` berpola luas.
@@ -137,37 +136,59 @@ stop_ronde() {
   sudo pgrep -af "ronde_v3\\.sh" || echo "proses_ronde_sudah_berhenti"
 }
 
-L=""
-for k in $(seq 1 120); do
-  L=$(sudo grep -a -m1 -E '^\[FASE\] subtes_sumber=' "$OUT/bukti_ronde_v3.txt" 2>/dev/null)
-  [ -n "$L" ] && break
-  sleep 1
-done
-EXP="[FASE] subtes_sumber=art_manifest berkas=/home/targetuser/v3/art_manifest_fase3.txt sha256=9768c9a47f37c5c36e8240a0f8acaed03e4edf591639e068fc65b7c80e2b90f1"
-echo "GATE_FASE3_LINE=$L"
-if [ "$L" != "$EXP" ]; then
-  echo "GATE-MANIFEST FAIL — hentikan fase sekarang"
-  stop_ronde
-  exit 1
-fi
+# Gate fase = FUNGSI dengan `return 1` (bukan `exit 1`: exit menutup shell/tmux interaktif).
+gate_f3() {
+  L=""
+  for k in $(seq 1 120); do
+    L=$(sudo grep -a -m1 -E '^\[FASE\] subtes_sumber=' "$OUT/bukti_ronde_v3.txt" 2>/dev/null)
+    [ -n "$L" ] && break
+    sleep 1
+  done
+  EXP="[FASE] subtes_sumber=art_manifest berkas=/home/targetuser/v3/art_manifest_fase3.txt sha256=9768c9a47f37c5c36e8240a0f8acaed03e4edf591639e068fc65b7c80e2b90f1"
+  echo "GATE_FASE3_LINE=$L"
+  if [ "$L" != "$EXP" ]; then
+    echo "GATE-MANIFEST FAIL — hentikan fase sekarang"
+    stop_ronde
+    return 1
+  fi
 
-# f3_iter1.cmd ditulis skrip (ronde_v3.sh:869) tepat SEBELUM iterasi 1 dieksekusi
-# (jalankan di baris 870), yaitu segera setelah marker START iter=1 (baris 979 → kerja baris 981).
-# Jadi berkas .cmd sudah ada walau iterasi 1 belum selesai; tunggu maks 120 dtk.
-C1=""
-for k in $(seq 1 120); do
-  C1=$(sudo head -n 1 "$OUT/ronde/f3_iter1.cmd" 2>/dev/null)
-  [ -n "$C1" ] && break
-  sleep 1
-done
-echo "GATE_FASE3_ITER1=$C1"
-case "$C1" in
-  *Invoke-AtomicTest*) echo "GATE-ITER1 OK" ;;
-  *) echo "GATE-ITER1 FAIL — hentikan fase sekarang"
-     stop_ronde
-     exit 1 ;;
-esac
-wait "$BG"
+  # f3_iter1.cmd ditulis skrip (ronde_v3.sh:869) tepat SEBELUM iterasi 1 dieksekusi
+  # (jalankan di baris 870), yaitu segera setelah marker START iter=1 (baris 979 → kerja baris 981).
+  # Jadi berkas .cmd sudah ada walau iterasi 1 belum selesai; tunggu maks 120 dtk.
+  C1=""
+  for k in $(seq 1 120); do
+    C1=$(sudo head -n 1 "$OUT/ronde/f3_iter1.cmd" 2>/dev/null)
+    [ -n "$C1" ] && break
+    sleep 1
+  done
+  echo "GATE_FASE3_ITER1=$C1"
+  case "$C1" in
+    *Invoke-AtomicTest*) echo "GATE-ITER1 OK"; return 0 ;;
+    *) echo "GATE-ITER1 FAIL — hentikan fase sekarang"
+       stop_ronde
+       return 1 ;;
+  esac
+}
+
+# Gate sudo SEBELUM latar: `sudo -v` menyegarkan kredensial di foreground, lalu `sudo -n true`
+# memastikan sudo siap tanpa kata sandi; tanpa ini `sudo ... &` bisa menggantung di latar.
+if ! (sudo -v && sudo -n true); then
+  echo "GATE-SUDO FAIL — sudo belum siap; fase TIDAK dijalankan (jangan lanjut)"
+else
+  sudo env RONDE_V3_HARAP_RULES_SHA=TIDAK_ADA bash /home/targetuser/v3/ronde_v3.sh \
+    --fase 3 --iterasi 10 --jeda 250 \
+    --art-manifest /home/targetuser/v3/art_manifest_fase3.txt \
+    --user targetuser --target-user targetuser \
+    --out "$OUT" > "$CONSOLE" 2>&1 &
+  BG=$!
+
+  if gate_f3; then
+    wait "$BG"
+  else
+    echo "GATE_FASE3 GAGAL — gate (a) tidak lulus; fase dihentikan; catat deviasi, jangan skor"
+    # stop_ronde sudah mengirim SIGINT/SIGTERM ke PID spesifik; tidak memakai `wait` di sini.
+  fi
+fi
 ```
 
 > **Batas waktu tunggu diseragamkan 19 Des 2026: SATU angka — 120 dtk** untuk kedua loop §5a.1 (`[FASE] subtes_sumber=` dan `f3_iter1.cmd`), menggantikan 300 dtk pada loop pertama (revisi 19 Des sebelumnya). **Alasan teknis:** (i) `ronde_v3.sh` menjalankan `preflight` (baris 951) dan `buat_wordlist` (952) **sebelum** `mulai` (955) dicatat di baris 956; baris `[FASE] subtes_sumber=` dicetak oleh `case` baris 963–968, hanya 4 panggilan `log` (957–960) sesudahnya, dan **sebelum** loop iterasi (976). (ii) Pada run 18 Des, invokasi `EXECVE 3624` epoch `1797601543.892` → `[FASE] fase=3 mulai=2026-12-18T21:45:53+08:00` epoch `1797601553` = **≈9 dtk** untuk preflight+wordlist, lalu baris sumber muncul ≤1 dtk sesudahnya. (iii) `f3_iter1.cmd` ditulis baris **869** segera setelah `marker START` baris 979 → `kerja` baris 981 → `kerja_t1059`; **tidak ada `sleep`** sebelum iterasi 1; eksekusi baru mulai baris 870 (`jalankan` → 798–800). Maka 120 dtk (polling 1 dtk) memberi margin >10× atas ≈10 dtk terukur, sedangkan 300 dtk tidak menambah keamanan dan hanya memperpanjang fase salah sebelum dihentikan. **Konsekuensi:** loop kedua (`.cmd`, maks 120 dtk) tetap; loop pertama kini juga **120 dtk**.
@@ -179,7 +200,7 @@ wait "$BG"
 2. `f3_iter1.cmd` **wajib** memuat `Invoke-AtomicTest` (bukan `bash -c 'printf ART-T1059-004-1'`); bila tidak → hentikan fase (aturan 1). Bila setelah `stop_ronde` masih ada anak `timeout 200`/`pwsh` dari PID yang sama, biarkan selesai (maks 200 dtk) atau `sudo kill -TERM <pid anak spesifik>`; jangan pakai pola luas.
 3. **Bedakan waktu gagal (review 19 Des):** bila gagal **sebelum** marker `START iter=1` (belum ada pengukuran) → fase belum mengukur; pengulangan di hari yang sama hanya dengan **izin tertulis Peneliti (setelah tinjauan Supervisor)**. Bila **sesudah** iterasi berjalan → deviasi; **jangan** ulang di hari yang sama dan jangan skor.
 4. **Khusus H1:** selain gate manifest, gate `ruleset_manager` wajib `OK` dengan `RONDE_V3_HARAP_RULES_SHA` = sha256 rule tuned yang dibekukan dan `ssh ... 'sudo -n true; echo $?'` = `0`; `LEWAT`/`FAIL` → jangan jalankan H1.
-5. Simpan keluaran konsol (`/tmp/H0U_fase3_console_<YYYYMMDD>.txt`), `f3_iter1.cmd`, dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/` (oleh Peneliti). Gate ini kontrol manual operator — bila tidak dijalankan, catat sebagai **deviasi prosedur**.
+5. Simpan keluaran konsol (`/tmp/H0U_fase3_console_$HARI.txt`), `f3_iter1.cmd`, dan `bukti_ronde_v3.txt` + sidecar `.sha256` ke `bukti/` (oleh Peneliti). Gate ini kontrol manual operator — bila tidak dijalankan, catat sebagai **deviasi prosedur**.
 6. **Bukti tambahan (opsional):** `sudo grep -a 'ronde_v3.sh' /var/log/audit/audit.log | grep -F 'H0U_fase3' | tail -n 5` (rekaman EXECVE invokasi yang memuat `--art-manifest`).
 
 ### 5a.2 Cek akhir fase — setelah `[FASE-SELESAI]`, sebelum fase dinyatakan sah
@@ -207,7 +228,7 @@ sudo grep -L 'Invoke-AtomicTest' "$OUT"/ronde/f3_iter*.cmd   # harus KOSONG (sem
 
 ## 7. Logistik hari-H (daftar periksa, 18 Des 2026)
 
-**Perkiraan lama:** **1,5–2 jam** (Fase 2 ≈ 10 × 250 dtk ≈ 42 mnt + overhead; Fase 3 ≈ 10 × 250 dtk ≈ 42 mnt + overhead ART; sisa untuk pre-flight, kanari, flush/restart manager + 60 dtk, dan penyalinan bukti).
+**Perkiraan (revisi 20 Des 2026):** **2,5–3 jam** — pengukuran 18 Des: Fase 2 ≈ 46 mnt dan Fase 3 ≈ 39 mnt; H0' dapat sedikit lebih lama karena manifest penuh (≈ 490 EXECVE) ditambah pre-flight, restart manager + 60 dtk, kanari, dan pengarsipan. Perkiraan lama 1,5–2 jam tidak dipakai lagi.
 
 **Sebelum mulai (wajib):**
 - [ ] Laptop **tercolok ke listrik** (bukan baterai).
