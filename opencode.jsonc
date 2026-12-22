@@ -40,7 +40,7 @@
         { "action": "edit", "resource": "bukti/**", "effect": "deny" },
 
         // Shell boleh, tetapi perintah VM/penghapusan ditolak.
-        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "*", "effect": "allow" },
         { "action": "shell", "resource": "ssh *", "effect": "deny" },
         { "action": "shell", "resource": "scp *", "effect": "deny" },
         { "action": "shell", "resource": "sftp *", "effect": "deny" },
@@ -65,7 +65,7 @@
         { "action": "edit", "resource": "skrip/**", "effect": "allow" },
         { "action": "edit", "resource": "rules/**", "effect": "allow" },
 
-        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "*", "effect": "allow" },
         { "action": "shell", "resource": "ssh *", "effect": "deny" },
         { "action": "shell", "resource": "scp *", "effect": "deny" },
         { "action": "shell", "resource": "sftp *", "effect": "deny" },
