@@ -1,0 +1,36 @@
+=== 1. KOREKSI LABEL FASE 2 (BENIGN, AGENT 001, lvl>=5) ===
+  iter=1 (B_murni) [1797849083..1797849086] lvl>=5=0 rules={}
+  iter=2 (B_murni) [1797849341..1797849344] lvl>=5=0 rules={}
+  iter=3 (B_murni) [1797849599..1797849603] lvl>=5=0 rules={}
+  iter=4 (B_murni) [1797849857..1797849861] lvl>=5=0 rules={}
+  iter=5 (B_murni) [1797850115..1797850119] lvl>=5=0 rules={}
+  iter=6 (B_near_miss) [1797850372..1797850473] lvl>=5=3 rules={'5503': 1, '5760': 2}
+  iter=7 (B_near_miss) [1797850727..1797850827] lvl>=5=3 rules={'5503': 1, '5760': 2}
+  iter=8 (B_near_miss) [1797851081..1797851181] lvl>=5=3 rules={'5503': 1, '5760': 2}
+  iter=9 (B_near_miss) [1797851434..1797851534] lvl>=5=3 rules={'5503': 1, '5760': 2}
+  iter=10 (B_near_miss) [1797851788..1797851888] lvl>=5=3 rules={'5503': 1, '5760': 2}
+  B_murni=0/5 (Wilson95=0.0-43.4%)
+  B_near_miss=5/5 (Wilson95=56.6-100.0%)
+  TOTAL_BENIGN=5/10 (Wilson95=23.7-76.3%)
+
+=== 2. PINDAI ERROR/CRITICAL/WARNING OSSEC.LOG ===
+  TOTAL_LINES=421 ERROR_CRIT_FATAL=0 WARNING=26
+  WARN: 2026/12/21 17:52:58 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-packages-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:52:58 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-vulnerabilities-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:52:59 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-system-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:52:59 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-processes-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:52:59 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-ports-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:53:00 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-hotfixes-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:53:00 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-hardware-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:53:00 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-protocols-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:53:01 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-interfaces-wazuh-manager', retrying until the connection is successful.
+  WARN: 2026/12/21 17:53:01 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-networks-wazuh-manager', retrying until the connection is successful.
+
+=== 3. PEMETAAN SERIAL EXECVE FASE 3 (TARGET VS ARCHIVES.JSON) ===
+  TARGET_EXECVE_TOTAL_IN_W3=665
+  TARGET_EXECVE_KERJA_UID1001=497
+  ARCHIVES_ALL_AUDIT_SERIALS_001=3449 (EXECVE=2437, SYSCALL=2946)
+  KERJA_MATCH_IN_ARCHIVES_ANY=497/497
+  KERJA_MATCH_IN_ARCHIVES_AS_EXECVE=497/497
+  KERJA_MATCH_IN_ARCHIVES_AS_SYSCALL=497/497
+  SAMPLE_MISSING_SERIALS=[]

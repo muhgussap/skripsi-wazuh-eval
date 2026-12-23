@@ -1,0 +1,46 @@
+=== PRA-ROLLBACK LOGALL_JSON ===
+WAKTU_MULAI=2026-12-21T20:50:05+08:00
+TS_M6=20261221T180139
+CUR_SHA=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9
+BAK_SHA=b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36
+root:wazuh 660 /var/ossec/etc/ossec.conf
+RC_CP=0
+root:wazuh 660 /var/ossec/etc/ossec.conf
+b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36  /var/ossec/etc/ossec.conf
+b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36  /home/wazuhadmin/ossec.conf.bak_H0_20261221T180139
+RC_DIFF=0
+=== RESTART WAZUH-MANAGER ===
+RC_RESTART=0
+RESTART_SELESAI=2026-12-21T20:50:58+08:00
+=== VERIFIKASI PASCA-ROLLBACK ===
+PASCA_ISO=2026-12-21T20:51:58+08:00
+active
+13024 /var/ossec/bin/wazuh-analysisd
+13059 /var/ossec/bin/wazuh-remoted
+13189 /var/ossec/bin/wazuh-modulesd
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh-manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: target-server-01, IP: any, Active
+
+List of agentless devices:
+
+11:    <logall>no</logall>
+12:    <logall_json>no</logall_json>
+2026/12/21 20:50:57 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-ports-wazuh-manager.
+2026/12/21 20:50:57 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-hotfixes-wazuh-manager.
+2026/12/21 20:50:57 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-hardware-wazuh-manager.
+2026/12/21 20:50:58 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-protocols-wazuh-manager.
+2026/12/21 20:50:58 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-interfaces-wazuh-manager.
+2026/12/21 20:50:58 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-networks-wazuh-manager.
+2026/12/21 20:50:58 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-users-wazuh-manager.
+2026/12/21 20:50:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-groups-wazuh-manager.
+2026/12/21 20:50:59 wazuh-modulesd:vulnerability-scanner: INFO: Vulnerability scanner module started.
+2026/12/21 20:50:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-browser-extensions-wazuh-manager.
+2026/12/21 20:50:59 logger-helper: INFO: InventoryHarvesterFacade module started.
+2026/12/21 20:50:59 indexer-connector: INFO: IndexerConnector initialized successfully for index: wazuh-states-inventory-services-wazuh-manager.
+2026/12/21 20:51:04 sca: INFO: Evaluation finished for policy '/var/ossec/ruleset/sca/cis_ubuntu22-04.yml'
+2026/12/21 20:51:04 sca: INFO: Security Configuration Assessment scan finished. Duration: 9 seconds.
+2026/12/21 20:51:05 rootcheck: INFO: Ending rootcheck scan.
+      Avail
+15464906752

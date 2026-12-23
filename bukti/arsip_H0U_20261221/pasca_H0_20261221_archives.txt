@@ -1,0 +1,11 @@
+WAKTU_BUAT=2026-12-22T13:38:09+08:00
+STATUS_OSSEC_CONF_AKTUAL=b1ec87f407e0de7ffaa92b5d89ca1d46fd06aeb6c673e08e92523550e5b98b36 (logall_json=no; rollback 2026-12-21T20:50 WITA atas izin tertulis Peneliti, deviasi D-H0-1 berulang)
+STATUS_OSSEC_CONF_SAAT_H0U=2a5ce5111f68033613c15d591e74f980c3e78f607e1cf685dbd86a815a2404a9 (logall_json=yes)
+PEMETAAN_EXECVE_F3=497/497 (SAMPLE_MISSING_SERIALS=[])
+OSSEC_LOG_PINDAI=TOTAL_LINES=421 ERROR_CRIT_FATAL=0 WARNING=26
+KOREKSI_LABEL_F2=B_murni:0/5 (0.0-43.4%), B_near_miss:5/5 (56.6-100.0%), TOTAL_BENIGN:5/10 (23.7-76.3%)
+=== UKURAN ARSIP ===
+3.4M	/home/muhgussap/arsip_H0U_20261221
+=== DF HOST ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   25G  932G   3% /

@@ -1,0 +1,390 @@
+=== PROVENANCE FASE 2 ===
+FILE=/tmp/cek_H0U_20261221/tgt/H0U_fase2_20261221/bukti_ronde_v3.txt LINES=189
+2:  RONDE v3 — ronde_v3.sh v3.1 (2026-12-03)
+5:  fase=2  iterasi=10  jeda=250 dtk
+7:  bukti=/home/targetuser/hasil_eksperimen/H0U_fase2_20261221/bukti_ronde_v3.txt
+11:  Gate wajib: auditctl -s enabled=1 & lost=0; rule '-S execve' ada;
+14:  Analisis (SISI MANAGER, tidak dijalankan skrip ini):
+17:  Tidak ada truncate log; pre-flight read-only.
+19: [PROV] versi=ronde_v3.sh v3.1 (2026-12-03)
+20: [PROV] sha256_skrip=8061705f9139aafc4542dba77e9575c9a48bd0bf07da92ae6897a8064c8690e7
+21: [PROV] jalur_skrip=/home/targetuser/v3/ronde_v3.sh
+22: [PROV] host=target-server-01
+23: [PROV] kernel=Linux 5.15.0-208-generic
+24: [PROV] waktu=2026-12-21T18:31:11+08:00 epoch=1797849071 zona=+08 +0800
+25: [PROV] pengguna=root uid=0
+26: [PROV] mode=PRODUKSI fase=2
+27: [PROV] auditctl_s=enabled 1|failure 1|pid 630|rate_limit 0|backlog_limit 8192|lost 0|backlog 0|backlog_wait_time 15000|backlog_wait_time_actual 0|loginuid_immutable 0 unlocked|
+28: [PROV] auditctl_l_total=13 rule_execve=6
+29: [PROV] auditctl_l_sha256=b21b7a1b95e2d316c666967a934d498b95684f845330ed438384b82208190af1
+30: [PROV] auditctl_l_key=T1059_bash,T1059_perl,T1059_python,T1059_sh,exec_detection
+31: [PROV] iptables_save_sha256=e071c3c452fca9c1a621cdd9994b6360422be302f48a23050c59562d44fba514 baris=8 ipt_scan_in=1
+32: [PROV] ossec_conf=/var/ossec/etc/ossec.conf sha256=d8257be69720258fd979bd0170b98821b0986561a9cff61b78f7058598efc14b
+33: [PROV] wazuh_versi=v4.14.11
+35: enabled 1
+36: failure 1
+40: lost 0
+73: [PREFLIGHT] root OK detail=uid=0
+74: [PREFLIGHT] tz_offset OK detail=nilai=+0800 sumber=date +%z
+75: [PREFLIGHT] tz_epoch_gerbang OK detail=epoch=1795681231 sumber=date -d
+76: [PREFLIGHT] jam_manager OK detail=metode=M1_ssh_date selisih=652ms rtt=1309ms ambang=2000ms
+77: [PREFLIGHT] audit_status OK detail=auditctl -s terbaca
+78: [PREFLIGHT] audit_enabled OK detail=enabled=1
+79: [PREFLIGHT] audit_lost OK detail=lost=0
+80: [PREFLIGHT] audit_rule_execve OK detail=rule_execve=6 total_rule=13
+81: [PREFLIGHT] ruleset_manager OK detail=sha256_manager=TIDAK_ADA harap=TIDAK_ADA
+82: [PF] uji_asap t0=1797849073 perintah='sh -c id' tunggu=20dtk
+83: [PREFLIGHT] uji_asap_execve OK detail=record_execve_baru=13 muncul_dalam<=0dtk ambang=20dtk
+84: [PF-INFO] uji_asap_serial_dikecualikan=35 berkas=/home/targetuser/hasil_eksperimen/H0U_fase2_20261221/preflight_abai_uji_asap.txt
+85: [PF-INFO] uji_asap_catatan=predikat hanya 'ada EXECVE baru'; perintah 'id' tidak diidentifikasi satu per satu
+86: [PF-INFO] execve_serial_total_jendela_asap=22 (sebelum pengecualian; label = EXECVE, bukan semua tipe)
+87: [PREFLIGHT] iptables_rule OK detail=jumlah=1 bentuk=-j_LOG
+88: [PF-INFO] iptables_limit=--limit 1/sec burst=--limit-burst 120
+89: [PREFLIGHT] agen_wazuh OK detail=systemctl=active
+90: [PREFLIGHT] eksek_user OK detail=user=targetuser uid=1001
+91: [PREFLIGHT] alat_fase OK detail=alat=hydra bash timeout logger
+92: [PREFLIGHT] alat_runuser OK detail=runuser/su tersedia
+93: [PREFLIGHT] ruang_disk OK detail=tersedia_kb=2343108 ambang_kb=204800
+94: [PREFLIGHT] ossec_conf OK detail=berkas_terbaca
+95: [PREFLIGHT] provensi_blok OK detail=baris_prov=15
+96: [PREFLIGHT] audit_log_dir OK detail=dir=/var/log/audit berkas=5
+97: [PREFLIGHT-RINGKAS] fase=2 diperiksa=19 lulus=19 lewat=0 gagal=0
+98: [PREFLIGHT-RINGKAS] hasil=LULUS (semua gate wajib terpenuhi)
+99: [WORDLIST] berkas=/home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/wordlist_fase2.txt entri=12 (semua baru: memuat sesi 20261221T183111)
+100: [FASE] fase=2 nama=BENIGN_b_murni_dan_b_near_miss mulai=2026-12-21T18:31:23+08:00 epoch=1797849083 iterasi=10 jeda=250
+101: [FASE] eksekusi_user=targetuser uid=1001 target_user=targetuser
+102: [UKUR] definisi: execve_kerja_serial = serial unik type=EXECVE dalam jendela yang serial-nya juga muncul pada type=SYSCALL dengan uid=1001; execve_serial_total = serial unik type=EXECVE semua uid; execdet_serial = serial unik type=SYSCALL ber-key exec_detection.
+103: [UKUR] sumber=semua berkas audit.log* (termasuk .gz); jendela inklusif; TIDAK ADA angka 'total isi berkas' dipakai.
+104: [UKUR] pengecualian=serial EXECVE dari uji asap pre-flight (/home/targetuser/hasil_eksperimen/H0U_fase2_20261221/preflight_abai_uji_asap.txt) tidak dihitung ke metrik fase.
+105: [FASE] kelas: iterasi 1..5=B_murni, sisanya=B_near_miss (isolasi 45dtk)
+106: [MARKER] RONDE_V3 fase=2 iter=1 event=START epoch=1797849083 sesi=20261221T183111
+107: [MARKER] RONDE_V3 fase=2 iter=1 event=END epoch=1797849086 sesi=20261221T183111
+108: [TELEMETRI] iter=1 t0=1797849083 t1=1797849086 detik=3 execve_kerja_delta=10 execve_kerja_kum=10 execve_serial_total_kum=71 execdet_serial_kum=96 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+109: [JEDA] iter=1 mode=sleep detik=250 (tujuan: state rule manager flush)
+110: [MARKER] RONDE_V3 fase=2 iter=2 event=START epoch=1797849341 sesi=20261221T183111
+111: [MARKER] RONDE_V3 fase=2 iter=2 event=END epoch=1797849344 sesi=20261221T183111
+112: [TELEMETRI] iter=2 t0=1797849341 t1=1797849344 detik=3 execve_kerja_delta=10 execve_kerja_kum=20 execve_serial_total_kum=138 execdet_serial_kum=188 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+113: [JEDA] iter=2 mode=sleep detik=250 (tujuan: state rule manager flush)
+114: [MARKER] RONDE_V3 fase=2 iter=3 event=START epoch=1797849599 sesi=20261221T183111
+115: [MARKER] RONDE_V3 fase=2 iter=3 event=END epoch=1797849603 sesi=20261221T183111
+116: [TELEMETRI] iter=3 t0=1797849599 t1=1797849603 detik=4 execve_kerja_delta=10 execve_kerja_kum=30 execve_serial_total_kum=203 execdet_serial_kum=278 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+117: [JEDA] iter=3 mode=sleep detik=250 (tujuan: state rule manager flush)
+118: [MARKER] RONDE_V3 fase=2 iter=4 event=START epoch=1797849857 sesi=20261221T183111
+119: [MARKER] RONDE_V3 fase=2 iter=4 event=END epoch=1797849861 sesi=20261221T183111
+120: [TELEMETRI] iter=4 t0=1797849857 t1=1797849861 detik=4 execve_kerja_delta=10 execve_kerja_kum=40 execve_serial_total_kum=271 execdet_serial_kum=371 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+121: [JEDA] iter=4 mode=sleep detik=250 (tujuan: state rule manager flush)
+122: [MARKER] RONDE_V3 fase=2 iter=5 event=START epoch=1797850115 sesi=20261221T183111
+123: [MARKER] RONDE_V3 fase=2 iter=5 event=END epoch=1797850119 sesi=20261221T183111
+124: [TELEMETRI] iter=5 t0=1797850115 t1=1797850119 detik=4 execve_kerja_delta=10 execve_kerja_kum=50 execve_serial_total_kum=339 execdet_serial_kum=464 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+125: [JEDA] iter=5 mode=sleep detik=250 (tujuan: state rule manager flush)
+126: [MARKER] RONDE_V3 fase=2 iter=6 event=START epoch=1797850372 sesi=20261221T183111
+127: [MARKER] RONDE_V3 fase=2 iter=6 event=END epoch=1797850473 sesi=20261221T183111
+128: [TELEMETRI] iter=6 t0=1797850372 t1=1797850473 detik=101 execve_kerja_delta=7 execve_kerja_kum=57 execve_serial_total_kum=411 execdet_serial_kum=556 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=1 status=OK
+129: [JEDA] iter=6 mode=sleep detik=250 (tujuan: state rule manager flush)
+130: [MARKER] RONDE_V3 fase=2 iter=7 event=START epoch=1797850727 sesi=20261221T183111
+131: [MARKER] RONDE_V3 fase=2 iter=7 event=END epoch=1797850827 sesi=20261221T183111
+132: [TELEMETRI] iter=7 t0=1797850727 t1=1797850827 detik=100 execve_kerja_delta=7 execve_kerja_kum=64 execve_serial_total_kum=478 execdet_serial_kum=643 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=1 status=OK
+133: [JEDA] iter=7 mode=sleep detik=250 (tujuan: state rule manager flush)
+134: [MARKER] RONDE_V3 fase=2 iter=8 event=START epoch=1797851081 sesi=20261221T183111
+135: [MARKER] RONDE_V3 fase=2 iter=8 event=END epoch=1797851181 sesi=20261221T183111
+136: [TELEMETRI] iter=8 t0=1797851081 t1=1797851181 detik=100 execve_kerja_delta=7 execve_kerja_kum=71 execve_serial_total_kum=546 execdet_serial_kum=731 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=1 status=OK
+137: [JEDA] iter=8 mode=sleep detik=250 (tujuan: state rule manager flush)
+138: [MARKER] RONDE_V3 fase=2 iter=9 event=START epoch=1797851434 sesi=20261221T183111
+139: [MARKER] RONDE_V3 fase=2 iter=9 event=END epoch=1797851534 sesi=20261221T183111
+140: [TELEMETRI] iter=9 t0=1797851434 t1=1797851534 detik=100 execve_kerja_delta=7 execve_kerja_kum=78 execve_serial_total_kum=613 execdet_serial_kum=818 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=1 status=OK
+141: [JEDA] iter=9 mode=sleep detik=250 (tujuan: state rule manager flush)
+142: [MARKER] RONDE_V3 fase=2 iter=10 event=START epoch=1797851788 sesi=20261221T183111
+143: [MARKER] RONDE_V3 fase=2 iter=10 event=END epoch=1797851888 sesi=20261221T183111
+144: [TELEMETRI] iter=10 t0=1797851788 t1=1797851888 detik=100 execve_kerja_delta=7 execve_kerja_kum=85 execve_serial_total_kum=682 execdet_serial_kum=907 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=1 status=OK
+145: [FASE-SELESAI] fase=2 selesai=2026-12-21T19:18:12+08:00 epoch=1797851892 durasi=2809dtk
+146: [AMBANG-V3] fase=2 iterasi=10 execve_kerja_serial=85 execve_serial_total=697 execdet_serial=922 syarat_min=10 hasil=LULUS
+149: [AKHIR] sesi=20261221T183111 waktu=2026-12-21T19:18:15+08:00 mode=PRODUKSI
+150: [AKHIR] out=/home/targetuser/hasil_eksperimen/H0U_fase2_20261221 bukti=/home/targetuser/hasil_eksperimen/H0U_fase2_20261221/bukti_ronde_v3.txt
+151: [AKHIR] tabel fase (fase|iterasi|execve_kerja|execve_total|execdet|syarat|hasil):
+152: [AKHIR]   2	10	85	697	922	10	LULUS
+153: [AKHIR] preflight(fase|diperiksa|lulus|gagal|lewat): 2	19	19	0	0
+154: [INTEGRITAS] sha256 berkas artefak (ditulis ke /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/SHA256SUMS.txt):
+155: [INTEGRITAS]   8f949ffeb41e55cefabbeab5eda16947411b08392212df991d6e91d08cc134af  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/bukti_ronde_v3.txt
+156: [INTEGRITAS]   9827150dc2e11d0ec41bd1bb8627c660e803a10e16767c08298cce04adf0cffb  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/fase_ringkas.tsv
+157: [INTEGRITAS]   0cce09bb9c8a12257f1bddbb1d89f8ed745c188f30b678f13fa9cada4f192170  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/jendela.tsv
+158: [INTEGRITAS]   321655dbdf7545592418848cc4e37b80a280dabab9127c260d877d6dc4ec94c2  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/markers_v3.tsv
+159: [INTEGRITAS]   07228feaba1cafe51b4c2dd6547afcd1b4101bc7c51169e5afdf88b49b1cab38  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/preflight_abai_uji_asap.txt
+160: [INTEGRITAS]   8cf857b619756d651a1cf9ca123125804e89e23385b1e31ba8d322005e75fa17  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/preflight_ringkas.tsv
+161: [INTEGRITAS]   b21b7a1b95e2d316c666967a934d498b95684f845330ed438384b82208190af1  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/prov_auditctl_l.txt
+162: [INTEGRITAS]   75b5de24c5138d3c8aafdbfcd36be2ba703c23467fa8b7b10193fe03d41f4ad8  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/prov_auditctl_s.txt
+163: [INTEGRITAS]   5993d97b56caa15ed99403341c7672c0cb41a767c20cf36140c151c41dc08bd8  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/prov_iptables_save.txt
+164: [INTEGRITAS]   955f9cb2f22a8b778e3b3247b807b34629a436f27b8b2af78d7c8e5c3ccf38db  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/prov_ringkas.txt
+165: [INTEGRITAS]   54b8c1381f59d1fe9356f3d6097e8a3d29d243a6a39aa25ddd5767ebf45008c9  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter1.out
+166: [INTEGRITAS]   c15e195f6bc9a53b1a3ecee048589769772854a15b3b88f425b3afd9c40aa7dd  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter10.out
+167: [INTEGRITAS]   e3a61bdca70d1676129cb6d0960275cdbde4bbfd27707eabb32e9f3783664b07  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter2.out
+168: [INTEGRITAS]   7110115069360c93cfbd92f5232a15042829295242848158554dc5d42772442c  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter3.out
+169: [INTEGRITAS]   d0347f7526464b2440891ef3439d4be19e69a0b74d03cf52877db3828e978ae6  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter4.out
+170: [INTEGRITAS]   ab8d3163196e2852f109780f4a0fa0f968daa3db944bccf9d47470d0438bcdf2  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter5.out
+171: [INTEGRITAS]   19a0c769e36784e8ea8fef28e9e7b0447d175d396e1e327940a4ad632bb24546  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter6.out
+172: [INTEGRITAS]   3a0de417f21de55bc007b5139d631ab1e45e156624ec83330880353018ae2a3c  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter7.out
+173: [INTEGRITAS]   290127ac627acb2508c17279187039b5f5f75cbe9543983170dcea16fb52313a  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter8.out
+174: [INTEGRITAS]   91f96f5be199dc7b804a72737da009ffc2bcca26c923433745819d6468fd9312  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/f2_iter9.out
+175: [INTEGRITAS]   9b1116c39a466eee90d1ae56e33061e87ee3e876f1d1ce94119bb9b403e489d3  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/kelas_benign.tsv
+176: [INTEGRITAS]   ac89f6f367ab20c7cb4e6d79298f8555d95178036006751b42eb562bd082af1f  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/wl_f2_iter10.txt
+177: [INTEGRITAS]   dc39533a0055374687cb5bcd28b5c15c0cf9c9bae807dd6ca0eb5a46824fa880  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/wl_f2_iter6.txt
+178: [INTEGRITAS]   d2e5354f1824c4f3d054b9ac7250081f260aca62b58206d1184b8bba21dcb251  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/wl_f2_iter7.txt
+179: [INTEGRITAS]   c02cd62e62321086a0f795dcdf95c66db0245204fccb28fb24ea9a956b95d642  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/wl_f2_iter8.txt
+180: [INTEGRITAS]   112514a9b356a190615bfd59856baed0dbbb3ea5c32304636246c6234f1675a7  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/wl_f2_iter9.txt
+181: [INTEGRITAS]   baa187726b5fed44d73ba5490c1dac56974ec74dbd39828eb3b9c3849e433209  /home/targetuser/hasil_eksperimen/H0U_fase2_20261221/ronde/wordlist_fase2.txt
+182: [INTEGRITAS] sha256 skrip ini saat ini=8061705f9139aafc4542dba77e9575c9a48bd0bf07da92ae6897a8064c8690e7
+183: [ARSIP] langkah wajib setelah ronde (JANGAN truncate log):
+184: [ARSIP]   sudo tar czf /home/targetuser/hasil_eksperimen/H0U_fase2_20261221.tar.gz -C /home/targetuser/hasil_eksperimen H0U_fase2_20261221
+185: [ARSIP]   sudo bash -c 'tar czf /home/targetuser/audit_backup_$(date +%Y%m%dT%H%M%S).tar.gz -C /var/log audit'
+186: [ARSIP]   salin keluar VM: scp <berkas>.tar.gz ke mesin Anda (di luar VM)
+187: [ARSIP] analisis manager (manual): alerts.json + markers_v3.tsv + jendela.tsv,
+188: [ARSIP]   ambang level>=5, --strict-mitre, wajib Alert tak teratribusi = 0.
+189: [SELESAI] kode=0
+=== PROVENANCE FASE 3 ===
+FILE=/tmp/cek_H0U_20261221/tgt/H0U_fase3_20261221/bukti_ronde_v3.txt LINES=194
+2:  RONDE v3 — ronde_v3.sh v3.1 (2026-12-03)
+5:  fase=3  iterasi=10  jeda=250 dtk
+7:  bukti=/home/targetuser/hasil_eksperimen/H0U_fase3_20261221/bukti_ronde_v3.txt
+11:  Gate wajib: auditctl -s enabled=1 & lost=0; rule '-S execve' ada;
+14:  Analisis (SISI MANAGER, tidak dijalankan skrip ini):
+17:  Tidak ada truncate log; pre-flight read-only.
+19: [PROV] versi=ronde_v3.sh v3.1 (2026-12-03)
+20: [PROV] sha256_skrip=8061705f9139aafc4542dba77e9575c9a48bd0bf07da92ae6897a8064c8690e7
+21: [PROV] jalur_skrip=/home/targetuser/v3/ronde_v3.sh
+22: [PROV] host=target-server-01
+23: [PROV] kernel=Linux 5.15.0-208-generic
+24: [PROV] waktu=2026-12-21T19:45:49+08:00 epoch=1797853549 zona=+08 +0800
+25: [PROV] pengguna=root uid=0
+26: [PROV] mode=PRODUKSI fase=3
+27: [PROV] auditctl_s=enabled 1|failure 1|pid 630|rate_limit 0|backlog_limit 8192|lost 0|backlog 0|backlog_wait_time 15000|backlog_wait_time_actual 0|loginuid_immutable 0 unlocked|
+28: [PROV] auditctl_l_total=13 rule_execve=6
+29: [PROV] auditctl_l_sha256=b21b7a1b95e2d316c666967a934d498b95684f845330ed438384b82208190af1
+30: [PROV] auditctl_l_key=T1059_bash,T1059_perl,T1059_python,T1059_sh,exec_detection
+31: [PROV] iptables_save_sha256=c41d9fdc4ed77f2f2257ec3ac7067ce8b6141e644f4aa91b74ef77f67a5c0862 baris=8 ipt_scan_in=1
+32: [PROV] ossec_conf=/var/ossec/etc/ossec.conf sha256=d8257be69720258fd979bd0170b98821b0986561a9cff61b78f7058598efc14b
+33: [PROV] wazuh_versi=v4.14.11
+35: enabled 1
+36: failure 1
+40: lost 0
+73: [PREFLIGHT] root OK detail=uid=0
+74: [PREFLIGHT] tz_offset OK detail=nilai=+0800 sumber=date +%z
+75: [PREFLIGHT] tz_epoch_gerbang OK detail=epoch=1795681231 sumber=date -d
+76: [PREFLIGHT] jam_manager OK detail=metode=M1_ssh_date selisih=667ms rtt=1323ms ambang=2000ms
+77: [PREFLIGHT] audit_status OK detail=auditctl -s terbaca
+78: [PREFLIGHT] audit_enabled OK detail=enabled=1
+79: [PREFLIGHT] audit_lost OK detail=lost=0
+80: [PREFLIGHT] audit_rule_execve OK detail=rule_execve=6 total_rule=13
+81: [PREFLIGHT] ruleset_manager OK detail=sha256_manager=TIDAK_ADA harap=TIDAK_ADA
+82: [PF] uji_asap t0=1797853552 perintah='sh -c id' tunggu=20dtk
+83: [PREFLIGHT] uji_asap_execve OK detail=record_execve_baru=7 muncul_dalam<=0dtk ambang=20dtk
+84: [PF-INFO] uji_asap_serial_dikecualikan=35 berkas=/home/targetuser/hasil_eksperimen/H0U_fase3_20261221/preflight_abai_uji_asap.txt
+85: [PF-INFO] uji_asap_catatan=predikat hanya 'ada EXECVE baru'; perintah 'id' tidak diidentifikasi satu per satu
+86: [PF-INFO] execve_serial_total_jendela_asap=16 (sebelum pengecualian; label = EXECVE, bukan semua tipe)
+87: [PREFLIGHT] iptables_rule OK detail=jumlah=1 bentuk=-j_LOG
+88: [PF-INFO] iptables_limit=--limit 1/sec burst=--limit-burst 120
+89: [PREFLIGHT] agen_wazuh OK detail=systemctl=active
+90: [PREFLIGHT] eksek_user OK detail=user=targetuser uid=1001
+91: [PREFLIGHT] alat_fase OK detail=alat=bash sh timeout logger
+92: [PREFLIGHT] alat_runuser OK detail=runuser/su tersedia
+93: [PREFLIGHT] ruang_disk OK detail=tersedia_kb=2504992 ambang_kb=204800
+94: [PREFLIGHT] ossec_conf OK detail=berkas_terbaca
+95: [PREFLIGHT] provensi_blok OK detail=baris_prov=15
+96: [PREFLIGHT] audit_log_dir OK detail=dir=/var/log/audit berkas=5
+97: [PREFLIGHT-RINGKAS] fase=3 diperiksa=19 lulus=19 lewat=0 gagal=0
+98: [PREFLIGHT-RINGKAS] hasil=LULUS (semua gate wajib terpenuhi)
+99: [WORDLIST] berkas=/home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/wordlist_fase3.txt entri=12 (semua baru: memuat sesi 20261221T194549)
+100: [FASE] fase=3 nama=T1059.004_shell_subtes_berbeda mulai=2026-12-21T19:45:59+08:00 epoch=1797853559 iterasi=10 jeda=250
+101: [FASE] eksekusi_user=targetuser uid=1001 target_user=targetuser
+102: [UKUR] definisi: execve_kerja_serial = serial unik type=EXECVE dalam jendela yang serial-nya juga muncul pada type=SYSCALL dengan uid=1001; execve_serial_total = serial unik type=EXECVE semua uid; execdet_serial = serial unik type=SYSCALL ber-key exec_detection.
+103: [UKUR] sumber=semua berkas audit.log* (termasuk .gz); jendela inklusif; TIDAK ADA angka 'total isi berkas' dipakai.
+104: [UKUR] pengecualian=serial EXECVE dari uji asap pre-flight (/home/targetuser/hasil_eksperimen/H0U_fase3_20261221/preflight_abai_uji_asap.txt) tidak dihitung ke metrik fase.
+105: [FASE] subtes_sumber=art_manifest berkas=/home/targetuser/v3/art_manifest_fase3.txt sha256=9768c9a47f37c5c36e8240a0f8acaed03e4edf591639e068fc65b7c80e2b90f1
+106: [FASE] catatan_subtes=manifest disediakan Peneliti; skrip TIDAK memverifikasi isinya ART atau bukan
+107: [MARKER] RONDE_V3 fase=3 iter=1 event=START epoch=1797853559 sesi=20261221T194549
+108: [MARKER] RONDE_V3 fase=3 iter=1 event=END epoch=1797853576 sesi=20261221T194549
+109: [TELEMETRI] iter=1 t0=1797853559 t1=1797853576 detik=17 execve_kerja_delta=56 execve_kerja_kum=56 execve_serial_total_kum=112 execdet_serial_kum=117 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+110: [JEDA] iter=1 mode=sleep detik=250 (tujuan: state rule manager flush)
+111: [MARKER] RONDE_V3 fase=3 iter=2 event=START epoch=1797853829 sesi=20261221T194549
+112: [MARKER] RONDE_V3 fase=3 iter=2 event=END epoch=1797853842 sesi=20261221T194549
+113: [TELEMETRI] iter=2 t0=1797853829 t1=1797853842 detik=13 execve_kerja_delta=49 execve_kerja_kum=105 execve_serial_total_kum=207 execdet_serial_kum=217 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+114: [JEDA] iter=2 mode=sleep detik=250 (tujuan: state rule manager flush)
+115: [MARKER] RONDE_V3 fase=3 iter=3 event=START epoch=1797854096 sesi=20261221T194549
+116: [MARKER] RONDE_V3 fase=3 iter=3 event=END epoch=1797854111 sesi=20261221T194549
+117: [TELEMETRI] iter=3 t0=1797854096 t1=1797854111 detik=15 execve_kerja_delta=49 execve_kerja_kum=154 execve_serial_total_kum=307 execdet_serial_kum=322 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+118: [JEDA] iter=3 mode=sleep detik=250 (tujuan: state rule manager flush)
+119: [MARKER] RONDE_V3 fase=3 iter=4 event=START epoch=1797854364 sesi=20261221T194549
+120: [MARKER] RONDE_V3 fase=3 iter=4 event=END epoch=1797854377 sesi=20261221T194549
+121: [TELEMETRI] iter=4 t0=1797854364 t1=1797854377 detik=13 execve_kerja_delta=49 execve_kerja_kum=203 execve_serial_total_kum=402 execdet_serial_kum=422 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+122: [JEDA] iter=4 mode=sleep detik=250 (tujuan: state rule manager flush)
+123: [MARKER] RONDE_V3 fase=3 iter=5 event=START epoch=1797854631 sesi=20261221T194549
+124: [MARKER] RONDE_V3 fase=3 iter=5 event=END epoch=1797854647 sesi=20261221T194549
+125: [TELEMETRI] iter=5 t0=1797854631 t1=1797854647 detik=16 execve_kerja_delta=49 execve_kerja_kum=252 execve_serial_total_kum=488 execdet_serial_kum=513 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+126: [JEDA] iter=5 mode=sleep detik=250 (tujuan: state rule manager flush)
+127: [MARKER] RONDE_V3 fase=3 iter=6 event=START epoch=1797854900 sesi=20261221T194549
+128: [MARKER] RONDE_V3 fase=3 iter=6 event=END epoch=1797854916 sesi=20261221T194549
+129: [TELEMETRI] iter=6 t0=1797854900 t1=1797854916 detik=16 execve_kerja_delta=49 execve_kerja_kum=301 execve_serial_total_kum=583 execdet_serial_kum=613 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+130: [JEDA] iter=6 mode=sleep detik=250 (tujuan: state rule manager flush)
+131: [MARKER] RONDE_V3 fase=3 iter=7 event=START epoch=1797855170 sesi=20261221T194549
+132: [MARKER] RONDE_V3 fase=3 iter=7 event=END epoch=1797855184 sesi=20261221T194549
+133: [TELEMETRI] iter=7 t0=1797855170 t1=1797855184 detik=14 execve_kerja_delta=49 execve_kerja_kum=350 execve_serial_total_kum=678 execdet_serial_kum=713 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+134: [JEDA] iter=7 mode=sleep detik=250 (tujuan: state rule manager flush)
+135: [MARKER] RONDE_V3 fase=3 iter=8 event=START epoch=1797855438 sesi=20261221T194549
+136: [MARKER] RONDE_V3 fase=3 iter=8 event=END epoch=1797855453 sesi=20261221T194549
+137: [TELEMETRI] iter=8 t0=1797855438 t1=1797855453 detik=15 execve_kerja_delta=49 execve_kerja_kum=399 execve_serial_total_kum=775 execdet_serial_kum=815 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+138: [JEDA] iter=8 mode=sleep detik=250 (tujuan: state rule manager flush)
+139: [MARKER] RONDE_V3 fase=3 iter=9 event=START epoch=1797855706 sesi=20261221T194549
+140: [MARKER] RONDE_V3 fase=3 iter=9 event=END epoch=1797855722 sesi=20261221T194549
+141: [TELEMETRI] iter=9 t0=1797855707 t1=1797855722 detik=15 execve_kerja_delta=49 execve_kerja_kum=448 execve_serial_total_kum=861 execdet_serial_kum=906 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+142: [JEDA] iter=9 mode=sleep detik=250 (tujuan: state rule manager flush)
+143: [MARKER] RONDE_V3 fase=3 iter=10 event=START epoch=1797855976 sesi=20261221T194549
+144: [MARKER] RONDE_V3 fase=3 iter=10 event=END epoch=1797855989 sesi=20261221T194549
+145: [TELEMETRI] iter=10 t0=1797855976 t1=1797855989 detik=13 execve_kerja_delta=49 execve_kerja_kum=497 execve_serial_total_kum=957 execdet_serial_kum=1007 audit_enabled=1 lost=0 agen=active ipt=0 exit_kerja=0 status=OK
+146: [FASE-SELESAI] fase=3 selesai=2026-12-21T20:26:33+08:00 epoch=1797855993 durasi=2434dtk
+147: [AMBANG-V3] fase=3 iterasi=10 execve_kerja_serial=497 execve_serial_total=972 execdet_serial=1022 syarat_min=10 hasil=LULUS
+150: [AKHIR] sesi=20261221T194549 waktu=2026-12-21T20:26:37+08:00 mode=PRODUKSI
+151: [AKHIR] out=/home/targetuser/hasil_eksperimen/H0U_fase3_20261221 bukti=/home/targetuser/hasil_eksperimen/H0U_fase3_20261221/bukti_ronde_v3.txt
+152: [AKHIR] tabel fase (fase|iterasi|execve_kerja|execve_total|execdet|syarat|hasil):
+153: [AKHIR]   3	10	497	972	1022	10	LULUS
+154: [AKHIR] preflight(fase|diperiksa|lulus|gagal|lewat): 3	19	19	0	0
+155: [INTEGRITAS] sha256 berkas artefak (ditulis ke /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/SHA256SUMS.txt):
+156: [INTEGRITAS]   2cd58a678786be696fbf67b2ef2834c05b6ba9fc69f1b612656c4528dbc6f8f1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/bukti_ronde_v3.txt
+157: [INTEGRITAS]   c4d5869497849eb1622e4a38f627e0aba5bf3e2f1199878f1ee5a06710c4eace  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/fase_ringkas.tsv
+158: [INTEGRITAS]   12e67942918a95c01461e117c962e781df15779877ac2f998adcd9f83ea13dfd  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/jendela.tsv
+159: [INTEGRITAS]   2310f3a4f6fdefda93f99fa0c900699e64b6ff9b595d9485f83841766a0bc1a6  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/markers_v3.tsv
+160: [INTEGRITAS]   31821674472f66cde65d5ba6bbd1c8bcaead7fe4e8727f992dfc874865686df9  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/preflight_abai_uji_asap.txt
+161: [INTEGRITAS]   1a8bfa26677baa9859c920be548e6d5a9868ca24855dfd9cfa466ee99ba2e596  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/preflight_ringkas.tsv
+162: [INTEGRITAS]   b21b7a1b95e2d316c666967a934d498b95684f845330ed438384b82208190af1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/prov_auditctl_l.txt
+163: [INTEGRITAS]   75b5de24c5138d3c8aafdbfcd36be2ba703c23467fa8b7b10193fe03d41f4ad8  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/prov_auditctl_s.txt
+164: [INTEGRITAS]   0cdc13a5c1112e2e45e0dc3f0382b69d9152ee77ca1f3509586de2afe149f8ba  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/prov_iptables_save.txt
+165: [INTEGRITAS]   ed2095d587ccb185559bd5113802d31c84ff83ecce288fd1977cdc425f034129  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/prov_ringkas.txt
+166: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter1.cmd
+167: [INTEGRITAS]   147b236720d08bcf2fbfd5c7effcbdfb05af0952abace4a9f1017d23a933e52d  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter1.out
+168: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter10.cmd
+169: [INTEGRITAS]   ab973c1e54fa92e39465710bf1d874d3db64ffbac014440d1b91a9f84d7b0227  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter10.out
+170: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter2.cmd
+171: [INTEGRITAS]   f51cae27bf024007e2c2804e98b98bf4071505cd6dc5f8ae03348f51a0f9af46  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter2.out
+172: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter3.cmd
+173: [INTEGRITAS]   797e8738b15d558d02c3caca31dfe98a99b835f7f913abbcb9641bb6706e4532  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter3.out
+174: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter4.cmd
+175: [INTEGRITAS]   4d19d5479d636b82fb00fbece345d56201bf88c81bbd0da14dd243c95e8e4e49  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter4.out
+176: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter5.cmd
+177: [INTEGRITAS]   bc009da1805c3bdd4ada6ab0c2b0711a4f067334edef888048ce9b93c673cc03  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter5.out
+178: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter6.cmd
+179: [INTEGRITAS]   afdb5f8bc551f01f53083439aa259a4969cd1dea87a71f9929fa12e688213bbc  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter6.out
+180: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter7.cmd
+181: [INTEGRITAS]   5545e21cb17275747afa222fed9d1f05c7d2f6a3b216eae8a59f750ad700cb1e  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter7.out
+182: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter8.cmd
+183: [INTEGRITAS]   d8a49293cdb157e8d70abb5d1410266b3c9f5dd822eab440997ed670700bd3fb  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter8.out
+184: [INTEGRITAS]   966ba3778077f197417bfd30fc9f670fb25a2fb009d131bfacf7222d158ca0b1  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter9.cmd
+185: [INTEGRITAS]   a6542d777b3570f0ea71a99314c0a7c7bcd71da59801f89deee7cdf645577f70  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/f3_iter9.out
+186: [INTEGRITAS]   a893d14d1a58276b99271bd5d7681b0fe9885d0c56bf20733c6466fb0f35a771  /home/targetuser/hasil_eksperimen/H0U_fase3_20261221/ronde/wordlist_fase3.txt
+187: [INTEGRITAS] sha256 skrip ini saat ini=8061705f9139aafc4542dba77e9575c9a48bd0bf07da92ae6897a8064c8690e7
+188: [ARSIP] langkah wajib setelah ronde (JANGAN truncate log):
+189: [ARSIP]   sudo tar czf /home/targetuser/hasil_eksperimen/H0U_fase3_20261221.tar.gz -C /home/targetuser/hasil_eksperimen H0U_fase3_20261221
+190: [ARSIP]   sudo bash -c 'tar czf /home/targetuser/audit_backup_$(date +%Y%m%dT%H%M%S).tar.gz -C /var/log audit'
+191: [ARSIP]   salin keluar VM: scp <berkas>.tar.gz ke mesin Anda (di luar VM)
+192: [ARSIP] analisis manager (manual): alerts.json + markers_v3.tsv + jendela.tsv,
+193: [ARSIP]   ambang level>=5, --strict-mitre, wajib Alert tak teratribusi = 0.
+194: [SELESAI] kode=0
+
+=== JENDELA FASE 2 ===
+FILE=/tmp/cek_H0U_20261221/tgt/H0U_fase2_20261221/jendela.tsv LINES=10
+   2	1	1797849083	1797849086	B_murni	10	OK
+   2	2	1797849341	1797849344	B_murni	10	OK
+   2	3	1797849599	1797849603	B_murni	10	OK
+   2	4	1797849857	1797849861	B_murni	10	OK
+   2	5	1797850115	1797850119	B_murni	10	OK
+   2	6	1797850372	1797850473	B_near_miss	7	OK
+   2	7	1797850727	1797850827	B_near_miss	7	OK
+   2	8	1797851081	1797851181	B_near_miss	7	OK
+   2	9	1797851434	1797851534	B_near_miss	7	OK
+   2	10	1797851788	1797851888	B_near_miss	7	OK
+PARSED_WINDOWS=10
+
+=== JENDELA FASE 3 ===
+FILE=/tmp/cek_H0U_20261221/tgt/H0U_fase3_20261221/jendela.tsv LINES=10
+   3	1	1797853559	1797853576	-	56	OK
+   3	2	1797853829	1797853842	-	49	OK
+   3	3	1797854096	1797854111	-	49	OK
+   3	4	1797854364	1797854377	-	49	OK
+   3	5	1797854631	1797854647	-	49	OK
+   3	6	1797854900	1797854916	-	49	OK
+   3	7	1797855170	1797855184	-	49	OK
+   3	8	1797855438	1797855453	-	49	OK
+   3	9	1797855707	1797855722	-	49	OK
+   3	10	1797855976	1797855989	-	49	OK
+PARSED_WINDOWS=10
+
+=== INTEGRITAS JSON ===
+ALERTS valid=578 bad=0
+ARCHIVES valid=22779 bad=0
+ALERTS_TS_MIN=2026-12-21T17:53:02.458000+08:00 (1797846782.458)
+ALERTS_TS_MAX=2026-12-21T20:36:16.856000+08:00 (1797856576.856)
+ALERTS_AGENTS={('001', 'target-server-01'): 247, ('000', 'wazuh-manager'): 331}
+ARCHIVES_TS_MIN=2026-12-21T18:05:22.477000+08:00 (1797847522.477)
+ARCHIVES_TS_MAX=2026-12-21T20:36:16.856000+08:00 (1797856576.856)
+ARCHIVES_AGENTS={('000', 'wazuh-manager'): 1186, ('001', 'target-server-01'): 21593}
+CUSTOM_RULE_IDS_GE_100000={}
+TOTAL_ALERT_LVL>=5=172
+TOTAL_ALERT_LVL<5=406
+
+=== SKOR ALERTS FASE 2 (AGENT 001; AGENT LAIN DIPISAH) ===
+  iter=2 (B_murni) [1797849083..1797849086] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=5 rules_lo={('5501', 3): 3, ('5502', 3): 2}
+  iter=2 (B_murni) [1797849341..1797849344] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=10 rules_lo={('5501', 3): 5, ('5502', 3): 5}
+  iter=2 (B_murni) [1797849599..1797849603] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=10 rules_lo={('5501', 3): 5, ('5502', 3): 5}
+  iter=2 (B_murni) [1797849857..1797849861] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=10 rules_lo={('5501', 3): 5, ('5502', 3): 5}
+  iter=2 (B_murni) [1797850115..1797850119] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=10 rules_lo={('5501', 3): 5, ('5502', 3): 5}
+  iter=2 (B_murni) [1797850372..1797850473] lvl>=5=3 rules_hi={('5503', 5): 1, ('5760', 5): 2} strict_t1059=0 srcip={'127.0.0.1': 3} lvl<5=8 rules_lo={('5501', 3): 4, ('5502', 3): 4}
+  iter=2 (B_murni) [1797850727..1797850827] lvl>=5=3 rules_hi={('5503', 5): 1, ('5760', 5): 2} strict_t1059=0 srcip={'127.0.0.1': 3} lvl<5=8 rules_lo={('5501', 3): 4, ('5502', 3): 4}
+  iter=2 (B_murni) [1797851081..1797851181] lvl>=5=3 rules_hi={('5503', 5): 1, ('5760', 5): 2} strict_t1059=0 srcip={'127.0.0.1': 3} lvl<5=8 rules_lo={('5501', 3): 4, ('5502', 3): 4}
+  iter=2 (B_murni) [1797851434..1797851534] lvl>=5=3 rules_hi={('5503', 5): 1, ('5760', 5): 2} strict_t1059=0 srcip={'127.0.0.1': 3} lvl<5=8 rules_lo={('5501', 3): 4, ('5502', 3): 4}
+  iter=2 (B_murni) [1797851788..1797851888] lvl>=5=3 rules_hi={('5503', 5): 1, ('5760', 5): 2} strict_t1059=0 srcip={'127.0.0.1': 3} lvl<5=8 rules_lo={('5501', 3): 4, ('5502', 3): 4}
+  RINGKAS_BINARY_LVL>=5_EXACT: 5/10 (Wilson95=23.7-76.3%)
+  SUBKELAS_B_murni: 5/10 (Wilson95=23.7-76.3%)
+  SUBKELAS_B_near_miss: 0/0 (Wilson95=0.0-0.0%)
+  --- ATRIBUSI TAK TERATRIBUSI (lvl>=5) FASE 2 ---
+    pad=+0s: agent001=0 other_agent=0
+    pad=+5s: agent001=0 other_agent=0
+    pad=+30s: agent001=0 other_agent=0
+    pad=+60s: agent001=0 other_agent=0
+
+=== SKOR ALERTS FASE 3 (AGENT 001; AGENT LAIN DIPISAH) ===
+  iter=3 [1797853559..1797853576] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797853829..1797853842] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797854096..1797854111] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797854364..1797854377] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797854631..1797854647] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797854900..1797854916] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797855170..1797855184] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797855438..1797855453] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797855707..1797855722] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  iter=3 [1797855976..1797855989] lvl>=5=0 rules_hi={} strict_t1059=0 srcip={} lvl<5=2 rules_lo={('5501', 3): 1, ('5502', 3): 1}
+  RINGKAS_BINARY_LVL>=5_EXACT: 0/10 (Wilson95=0.0-27.8%)
+  STRICT_MITRE_T1059_004: 0/10 (Wilson95=0.0-27.8%)
+  --- ATRIBUSI TAK TERATRIBUSI (lvl>=5) FASE 3 ---
+    pad=+0s: agent001=0 other_agent=0
+    pad=+5s: agent001=0 other_agent=0
+    pad=+30s: agent001=0 other_agent=0
+    pad=+60s: agent001=0 other_agent=0
+
+=== ALERT LVL>=5 DI LUAR SEMUA JENDELA (+60s) ===
+RINGKAS={('000', '2904', 7): 95, ('000', '2902', 7): 61, ('000', '5503', 5): 1}
+DAFTAR=[('18:16:46', '000', '2902'), ('18:16:46', '000', '2902'), ('18:16:46', '000', '2904'), ('18:16:46', '000', '2904'), ('18:16:46', '000', '2904'), ('18:16:56', '000', '2904'), ('18:16:56', '000', '2904'), ('18:16:56', '000', '2904'), ('18:16:58', '000', '2902'), ('18:16:58', '000', '2902'), ('18:16:58', '000', '2904'), ('18:17:06', '000', '2902'), ('18:17:06', '000', '2902'), ('18:17:06', '000', '2904'), ('18:17:06', '000', '2904'), ('18:17:06', '000', '2904'), ('18:17:14', '000', '2904'), ('18:17:16', '000', '2904'), ('18:17:16', '000', '2904'), ('18:17:18', '000', '2902'), ('18:17:18', '000', '2904'), ('18:17:18', '000', '2904'), ('18:17:22', '000', '2902'), ('18:17:22', '000', '2902'), ('18:17:22', '000', '2902'), ('18:17:22', '000', '2902'), ('18:17:22', '000', '2902'), ('18:17:22', '000', '2904'), ('18:17:22', '000', '2904'), ('18:17:22', '000', '2904'), ('18:17:22', '000', '2904'), ('18:17:22', '000', '2904'), ('18:17:30', '000', '2902'), ('18:17:30', '000', '2902'), ('18:17:30', '000', '2904'), ('18:17:30', '000', '2904'), ('18:17:30', '000', '2904'), ('18:17:38', '000', '2902'), ('18:17:38', '000', '2902'), ('18:17:38', '000', '2904'), ('18:17:38', '000', '2904'), ('18:17:38', '000', '2904'), ('18:17:46', '000', '2904'), ('18:17:46', '000', '2904'), ('18:17:48', '000', '2902'), ('18:17:48', '000', '2902'), ('18:17:48', '000', '2902'), ('18:17:48', '000', '2902'), ('18:17:48', '000', '2904'), ('18:17:48', '000', '2904'), ('18:17:48', '000', '2904'), ('18:17:48', '000', '2904'), ('18:17:58', '000', '2904'), ('18:17:58', '000', '2904'), ('18:17:58', '000', '2904'), ('18:18:04', '000', '2902'), ('18:18:04', '000', '2902'), ('18:18:04', '000', '2904'), ('18:18:04', '000', '2904'), ('18:18:04', '000', '2904'), ('18:18:04', '000', '2904'), ('18:18:06', '000', '2902'), ('18:18:06', '000', '2902'), ('18:18:06', '000', '2902'), ('18:18:06', '000', '2904'), ('18:18:06', '000', '2904'), ('18:18:14', '000', '2902'), ('18:18:14', '000', '2904'), ('18:18:14', '000', '2904'), ('18:18:24', '000', '2904'), ('18:18:26', '000', '2904'), ('18:18:30', '000', '2902'), ('18:18:30', '000', '2902'), ('18:18:30', '000', '2902'), ('18:18:30', '000', '2904'), ('18:18:30', '000', '2904'), ('18:18:38', '000', '2902'), ('18:18:38', '000', '2902'), ('18:18:38', '000', '2902'), ('18:18:38', '000', '2904'), ('18:18:38', '000', '2904'), ('18:18:38', '000', '2904'), ('18:18:38', '000', '2904'), ('18:18:46', '000', '2902'), ('18:18:46', '000', '2902'), ('18:18:46', '000', '2904'), ('18:18:46', '000', '2904'), ('18:18:46', '000', '2904'), ('18:18:52', '000', '2902'), ('18:18:52', '000', '2904'), ('18:18:52', '000', '2904'), ('18:18:54', '000', '2902'), ('18:18:54', '000', '2902'), ('18:18:54', '000', '2902'), ('18:18:54', '000', '2904'), ('18:18:54', '000', '2904'), ('18:18:54', '000', '2904'), ('18:18:54', '000', '2904'), ('18:18:54', '000', '2904'), ('18:19:02', '000', '2904'), ('18:19:02', '000', '2904'), ('18:19:04', '000', '2902'), ('18:19:04', '000', '2902'), ('18:19:04', '000', '2904'), ('18:19:12', '000', '2902'), ('18:19:12', '000', '2902'), ('18:19:12', '000', '2902'), ('18:19:12', '000', '2902'), ('18:19:12', '000', '2904'), ('18:19:12', '000', '2904'), ('18:19:12', '000', '2904'), ('18:19:12', '000', '2904'), ('18:19:12', '000', '2904'), ('18:19:12', '000', '2904'), ('18:19:20', '000', '2902'), ('18:19:20', '000', '2902'), ('18:19:20', '000', '2904'), ('18:19:20', '000', '2904'), ('18:19:20', '000', '2904'), ('18:19:26', '000', '2902'), ('18:19:26', '000', '2902'), ('18:19:26', '000', '2904'), ('18:19:26', '000', '2904'), ('18:19:26', '000', '2904'), ('18:19:26', '000', '2904'), ('18:19:26', '000', '2904'), ('18:19:28', '000', '2902'), ('18:19:28', '000', '2902'), ('18:19:28', '000', '2904'), ('18:19:34', '000', '2902'), ('18:19:34', '000', '2904'), ('18:19:34', '000', '2904'), ('18:19:34', '000', '2904'), ('18:19:36', '000', '2902'), ('18:19:36', '000', '2902'), ('18:19:36', '000', '2904'), ('18:19:42', '000', '2902'), ('18:19:42', '000', '2902'), ('18:19:42', '000', '2904'), ('18:19:42', '000', '2904'), ('18:19:42', '000', '2904'), ('18:19:50', '000', '2904'), ('18:19:50', '000', '2904'), ('18:19:52', '000', '2902'), ('18:19:52', '000', '2902'), ('18:19:52', '000', '2904'), ('18:19:58', '000', '2902'), ('18:19:58', '000', '2902'), ('18:19:58', '000', '2904'), ('18:19:58', '000', '2904'), ('18:19:58', '000', '2904'), ('18:20:06', '000', '2904'), ('18:20:06', '000', '2904'), ('18:20:08', '000', '2902'), ('18:20:08', '000', '2902'), ('18:20:08', '000', '2904'), ('20:36:16', '000', '5503')]
+
+=== ARCHIVES.JSON TELEMETRI AUDITD (AGENT 001) ===
+DECODERS_AGENT001={'auditd': 3665, 'solaris_bsm': 17095, None: 180, 'sudo': 36, 'pam': 193, 'ossec': 195, 'systemd': 22, 'sshd': 30, 'syscollector': 177}
+AUDIT_KEYS_ALL={'exec_detection': 2943, None: 722}
+ARCHIVES_IPT_SCAN_IN_COUNT=60
+  --- AUDITD DALAM JENDELA FASE 3 (pad +0s dan +30s) ---
+  F3 iter=3 [1797853559..1797853576] exact=114 pad+30s=149
+  F3 iter=3 [1797853829..1797853842] exact=76 pad+30s=102
+  F3 iter=3 [1797854096..1797854111] exact=72 pad+30s=100
+  F3 iter=3 [1797854364..1797854377] exact=76 pad+30s=104
+  F3 iter=3 [1797854631..1797854647] exact=76 pad+30s=106
+  F3 iter=3 [1797854900..1797854916] exact=75 pad+30s=107
+  F3 iter=3 [1797855170..1797855184] exact=74 pad+30s=101
+  F3 iter=3 [1797855438..1797855453] exact=75 pad+30s=104
+  F3 iter=3 [1797855707..1797855722] exact=74 pad+30s=102
+  F3 iter=3 [1797855976..1797855989] exact=76 pad+30s=198
+  F3_AUDIT_KEYS(+30s)={'exec_detection': 1031, None: 142}
+  F3_AUDIT_TYPES(+30s)={'SYSCALL': 1031, 'EXECVE': 69, 'CWD': 6, 'PATH': 7, 'PROCTITLE': 3, 'CRED_ACQ': 10, 'USER_START': 12, 'USER_END': 13, 'CRED_DISP': 13, 'SERVICE_START': 1, 'SERVICE_STOP': 1, 'USER_AUTH': 1, 'USER_ACCT': 2, 'CRED_REFR': 2, 'USER_CMD': 2}
+  F3_TOP_EXES(+30s)=[('/usr/bin/dash', 123), ('/usr/bin/gawk', 111), ('/usr/bin/date', 86), (None, 85), ('/usr/sbin/runuser', 60), ('/usr/bin/cat', 55), ('/usr/bin/sed', 53), ('/usr/bin/hostname', 50), ('/usr/bin/id', 50), ('/usr/bin/ip', 40), ('/usr/bin/cut', 40), ('/usr/bin/sha256sum', 36), ('/usr/bin/timeout', 30), ('/usr/bin/bash', 30), ('/usr/bin/whoami', 30), ('/usr/bin/grep', 22), ('/usr/bin/logger', 20), ('/usr/bin/base64', 20), ('/usr/bin/rm', 20), ('"/usr/sbin/runuser"', 20)]
