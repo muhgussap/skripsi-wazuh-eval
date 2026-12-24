@@ -1,0 +1,77 @@
+<!-- DRAF GABUNGAN ARM T (Ronde Final): E0a + E2 + E0b-1 -->
+<!-- Belum beku: wajib lolos wazuh-analysisd -t & wazuh-logtest + hash sebelum Arm D -->
+<!-- Catatan: e0b1_local_rules.xml (97f5ad18...c560) disalin verbatim pada Bagian 3 -->
+
+<!-- BAGIAN 1: E0a (T1046) -->
+<group name="syslog,iptables,t1046,">
+  <rule id="100210" level="3">
+    <if_sid>4100</if_sid>
+    <match>IPT-SCAN-IN IN=</match>
+    <description>Firewall target: event IPT-SCAN-IN (koneksi TCP baru ke port terpantau) diterima manager.</description>
+  </rule>
+
+  <rule id="100211" level="8" frequency="20" timeframe="60" ignore="60">
+    <if_matched_sid>100210</if_matched_sid>
+    <same_source_ip />
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <description>MITRE T1046: Burst event IPT-SCAN-IN dari sumber yang sama (>=20 dalam 60 dtk) — indikasi pemindaian port.</description>
+  </rule>
+</group>
+
+<!-- BAGIAN 2: E2 (T1110.001) — override asli Wazuh v4.14.11 ke level 4 + kompensasi 100320 -->
+<group name="syslog,sshd,authentication_failures,t1110,">
+  <rule id="5760" level="4" overwrite="yes">
+    <if_sid>5700,5716</if_sid>
+    <match>Failed password|Failed keyboard|authentication error</match>
+    <description>sshd: authentication failed.</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1021.004</id>
+    </mitre>
+    <group>authentication_failed,gdpr_IV_35.7.d,gdpr_IV_32.2,gpg13_7.1,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,pci_dss_10.2.4,pci_dss_10.2.5,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>
+  </rule>
+
+  <rule id="5503" level="4" overwrite="yes">
+    <if_sid>5500</if_sid>
+    <match>authentication failure; logname=</match>
+    <description>PAM: User login failed.</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,gpg13_7.8,gdpr_IV_35.7.d,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>
+  </rule>
+
+  <rule id="100320" level="10" frequency="5" timeframe="60" ignore="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <description>MITRE T1110.001: Burst kegagalan autentikasi SSH (5760 level 4) dari sumber yang sama (>=5 dalam 60 dtk) — indikasi brute force.</description>
+  </rule>
+</group>
+
+<!-- BAGIAN 3: E0b-1 (T1059.004) — disalin verbatim dari rules/e0b1_local_rules.xml -->
+<group name="audit,t1059_004,">
+  <rule id="100310" level="3">
+    <if_sid>80700</if_sid>
+    <field name="audit.type" type="pcre2">^SYSCALL$</field>
+    <field name="audit.key" type="pcre2">^exec_detection$</field>
+    <field name="audit.success" type="pcre2">^yes$</field>
+    <field name="audit.exe" type="pcre2">^(/usr/bin/dash|/usr/bin/bash|/bin/sh|/bin/bash|/opt/microsoft/powershell/7/pwsh)$</field>
+    <field name="audit.uid" negate="yes" type="pcre2">^0$</field>
+    <field name="audit.auid" negate="yes" type="pcre2">^4294967295$</field>
+    <description>Auditd: Eksekusi interpreter shell ruang pengguna ($(audit.exe), uid=$(audit.uid), auid=$(audit.auid)).</description>
+  </rule>
+
+  <rule id="100311" level="8" frequency="8" timeframe="20" ignore="60">
+    <if_matched_sid>100310</if_matched_sid>
+    <same_field>audit.auid</same_field>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+    <description>MITRE T1059.004: Burst eksekusi subshell berantai terdeteksi pada sesi auid=$(audit.auid).</description>
+  </rule>
+</group>

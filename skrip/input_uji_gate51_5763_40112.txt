@@ -1,0 +1,18 @@
+# === KASUS 5763: 8 baris gagal SSH dalam 120 detik (sumber IP sama) ===
+Dec 25 08:00:01 target-server-01 sshd[1001]: Failed password for invalid user uji5763 from 192.0.2.10 port 50001 ssh2
+Dec 25 08:00:10 target-server-01 sshd[1002]: Failed password for invalid user uji5763 from 192.0.2.10 port 50002 ssh2
+Dec 25 08:00:20 target-server-01 sshd[1003]: Failed password for invalid user uji5763 from 192.0.2.10 port 50003 ssh2
+Dec 25 08:00:30 target-server-01 sshd[1004]: Failed password for invalid user uji5763 from 192.0.2.10 port 50004 ssh2
+Dec 25 08:00:40 target-server-01 sshd[1005]: Failed password for invalid user uji5763 from 192.0.2.10 port 50005 ssh2
+Dec 25 08:00:50 target-server-01 sshd[1006]: Failed password for invalid user uji5763 from 192.0.2.10 port 50006 ssh2
+Dec 25 08:01:00 target-server-01 sshd[1007]: Failed password for invalid user uji5763 from 192.0.2.10 port 50007 ssh2
+Dec 25 08:01:10 target-server-01 sshd[1008]: Failed password for invalid user uji5763 from 192.0.2.10 port 50008 ssh2
+
+# === KASUS 40112: gagal autentikasi berulang diikuti Accepted password ===
+Dec 25 08:05:01 target-server-01 sshd[2001]: Failed password for uji40112 from 192.0.2.20 port 51001 ssh2
+Dec 25 08:05:10 target-server-01 sshd[2002]: Failed password for uji40112 from 192.0.2.20 port 51002 ssh2
+Dec 25 08:05:20 target-server-01 sshd[2003]: Failed password for uji40112 from 192.0.2.20 port 51003 ssh2
+Dec 25 08:05:30 target-server-01 sshd[2004]: Failed password for uji40112 from 192.0.2.20 port 51004 ssh2
+Dec 25 08:05:40 target-server-01 sshd[2005]: Failed password for uji40112 from 192.0.2.20 port 51005 ssh2
+Dec 25 08:05:50 target-server-01 sshd[2006]: Failed password for uji40112 from 192.0.2.20 port 51006 ssh2
+Dec 25 08:06:00 target-server-01 sshd[2007]: Accepted password for uji40112 from 192.0.2.20 port 51007 ssh2

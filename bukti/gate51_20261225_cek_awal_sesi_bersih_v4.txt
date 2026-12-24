@@ -1,0 +1,20 @@
+=== PASANGAN WAKTU (UTC) ===
+MANAGER: 2026-12-24T18:16:18.206Z
+TARGET : 2026-12-24T18:16:19.507Z
+
+=== MANAGER ===
+                Time zone: Asia/Singapore (+08, +0800)
+System clock synchronized: yes
+              NTP service: active
+active
+[sudo] password for wazuhadmin: 
+KERNEL_BERSIH: 0 temuan
+
+=== TARGET ===
+                Time zone: Asia/Singapore (+08, +0800)
+System clock synchronized: yes
+              NTP service: active
+[sudo] password for targetuser: 
+KERNEL_BERSIH: 0 temuan
+enabled 1
+lost 0
