@@ -1,0 +1,1675 @@
+==============================================================================
+EVAL RONDE v4 ΓÇö skrip/eval_ronde_v4.py versi 2.0.1-draf-2026-12-24
+ronde = Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)
+flag boolean aktif: core_only=TIDAK include_posthoc=TIDAK uji_regresi_posthoc=TIDAK
+agen target: --agent-id='001' --agent-name='target-server-01' (alert agen non-target dilaporkan terpisah, tidak dihitung TP/FP)
+catatan default: pad_end=5 dan pad_tele_start=0/pad_tele_end=0 berasal dari deklarasi D2 parser ini (BUKAN konstanta angka di PRAREGISTRASI_H0); nilai efektif per blok dicetak di [D2].
+[V4] gerbang ketidakabsahan v4 (D14): status!=OK, lost>0, alert tak teratribusi>0, alerts.json json_err/tz_err>0, marker tidak lengkap (bila --markers).
+deklarasi RB19-09 D1-D8: lihat docstring berkas ini (satu berkas tunggal)
+[V4] status berkas: BEKU (commit + sidecar skrip/eval_ronde_v4.py.sha256); perubahan setelah data arm default dilihat = DEVIASI dan hasilnya wajib dilabeli 'post-hoc'.
+==============================================================================
+
+------------------------------------------------------------------------------
+BLOK 1/4
+### BLOK FASE: fase=1 jenis=t1110 ronde=Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)
+ambang_level=5 mitre_mode=strict ruleset=default
+teknik=T1110.001
+
+[D1] SUMBER JENDELA (ronde_v3.sh:1006-1007; 7 kolom)
+  jendela      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\jendela.tsv
+  sha256       = 451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064
+  baris_data   = 10
+[V4] filter_fase=1: 10 dari 40 baris jendela dipakai (D9)
+  kolom_fase   = 1 (argumen --fase=1)
+  markers      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\markers_v3.tsv (sha256 2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce)
+  cek_silang   = COCOK
+[V4]   marker_terpakai = 20 dari 20 (D14e)
+
+[D2] BATAS JENDELA ΓÇö ALERT vs TELEMETRI (dua hal berbeda, TIDAK disatukan)
+  jendela_alert     = [t0+0 .. t1+5]  inklusif  (pad_start=0, pad_end=5)
+  jendela_telemetri = [t0+0 .. t1+0]  inklusif  (pad_tele_start=0, pad_tele_end=0)
+
+[D3] SUMBER ALERT + json_err (baris gagal parse TIDAK dibuang diam-diam)
+  alerts       = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\alerts\alerts.json
+  sha256       = 3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb
+  baris_total  = 1462  terbaca = 1462  json_err = 0
+  json_err_baris = []
+  archives     = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\archives\archives.json
+  sha256       = c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f
+  baris_total  = 118618  terbaca = 118618  json_err = 0
+  json_err_baris = []
+
+[D6] ZONA WAKTU: atribusi HANYA dari field `timestamp` (UTC+8).
+     `full_log` berstempel UTC dan hanya dipakai untuk tampilan/penanda telemetri.
+  tz_err alerts (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+  tz_err archives (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+[V4]   archives: record agen non-target (tidak dipakai telemetri) = 8634; tz_err_non_target=0 tz_err_target=0; record agen target terbaca = 109984; json_err_nyata=0 (D14a,d)
+
+[D4] RENTANG SESI & ATRIBUSI
+  sesi_alert = [1798166394..1798168737] = [2026-12-25T10:39:54+0800 .. 2026-12-25T11:18:57+0800]
+  sesi_epoch = [1798166394..1798168732] (tanpa padding)
+
+[D4-AGEN] FILTER AGEN: target vs non-target (PRAREGISTRASI ┬º2 baris 31 tidak menyebut agen)
+  --agent-id   = '001'
+  --agent-name = 'target-server-01'
+  alert_agen_target     = 1168  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+  alert_agen_non_target = 294  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+[V4]   alert agen target dengan agent.name != 'target-server-01' = 0 (D14b; konsistensi nama)
+  catatan hitungan: kedua angka di atas BUKAN angka TP/FP; hanya subset agen target +
+    dalam jendela fase + level >= ambang + teratribusi yang dihitung TP/FP.
+  ringkasan_non_target (agent.id, agent.name, rule.id, level) -> jumlah:
+    ('000', 'wazuh-manager', '2501', 5) -> 1
+    ('000', 'wazuh-manager', '502', 3) -> 7
+    ('000', 'wazuh-manager', '5402', 3) -> 43
+    ('000', 'wazuh-manager', '5501', 3) -> 105
+    ('000', 'wazuh-manager', '5502', 3) -> 85
+    ('000', 'wazuh-manager', '5503', 5) -> 6
+    ('000', 'wazuh-manager', '5715', 3) -> 44
+    ('000', 'wazuh-manager', '5760', 5) -> 1
+    ('000', 'wazuh-manager', '5762', 4) -> 2
+  daftar alert agen non-target (timestamp, agent.id, agent.name, rule.id, level):
+    NON_TARGET timestamp=2026-12-25T01:57:09.601+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:02.976+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:10.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:43.139+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.542+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.543+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.545+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.983+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:29.644+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.587+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.586+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.592+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.593+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.596+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.207+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:25:49.391+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:29:03.426+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:45.713+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:47.665+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:41.181+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.718+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:16.723+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:59.355+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:17.100+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.569+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.570+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.577+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:32.671+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:00.411+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:00.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:02.439+0800 agent.id=000 agent.name=wazuh-manager rule.id=2501 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:53:16.065+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:44.609+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.683+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:06.903+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.528+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:30:54.260+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T10:33:38.512+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:33:42.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:02.716+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:16.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:18.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5760 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:04.477+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:54.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:24.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+  alert_lvl_di_atas_ambang_dalam_sesi = 90
+  alert_tak_teratribusi_dalam_sesi    = 0  (┬º2.4 baris 31: wajib 0)
+  alert target di luar sesi          = 320  (bukan tak teratribusi; lihat [D4-AGEN])
+  alert_tanpa_level                   = 0
+
+[D4/D7] STATUS JENDELA + BUKTI TELEMETRI PER ITERASI (bukan klaim 'OK' tanpa bukti)
+  iter  1: jendela_alert=[1798166394+0 .. 1798166404+5] = [1798166394..1798166409] | jendela_telemetri=[1798166394+0 .. 1798166404+0] = [1798166394..1798166404] | status=OK delta=2 | auditd_total=120 execdet=100 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  2: jendela_alert=[1798166656+0 .. 1798166662+5] = [1798166656..1798166667] | jendela_telemetri=[1798166656+0 .. 1798166662+0] = [1798166656..1798166662] | status=OK delta=2 | auditd_total=43 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  3: jendela_alert=[1798166913+0 .. 1798166920+5] = [1798166913..1798166925] | jendela_telemetri=[1798166913+0 .. 1798166920+0] = [1798166913..1798166920] | status=OK delta=2 | auditd_total=43 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  4: jendela_alert=[1798167171+0 .. 1798167181+5] = [1798167171..1798167186] | jendela_telemetri=[1798167171+0 .. 1798167181+0] = [1798167171..1798167181] | status=OK delta=2 | auditd_total=43 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  5: jendela_alert=[1798167432+0 .. 1798167438+5] = [1798167432..1798167443] | jendela_telemetri=[1798167432+0 .. 1798167438+0] = [1798167432..1798167438] | status=OK delta=2 | auditd_total=40 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  6: jendela_alert=[1798167689+0 .. 1798167696+5] = [1798167689..1798167701] | jendela_telemetri=[1798167689+0 .. 1798167696+0] = [1798167689..1798167696] | status=OK delta=2 | auditd_total=41 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  7: jendela_alert=[1798167947+0 .. 1798167957+5] = [1798167947..1798167962] | jendela_telemetri=[1798167947+0 .. 1798167957+0] = [1798167947..1798167957] | status=OK delta=2 | auditd_total=43 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  8: jendela_alert=[1798168208+0 .. 1798168215+5] = [1798168208..1798168220] | jendela_telemetri=[1798168208+0 .. 1798168215+0] = [1798168208..1798168215] | status=OK delta=2 | auditd_total=43 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  9: jendela_alert=[1798168465+0 .. 1798168474+5] = [1798168465..1798168479] | jendela_telemetri=[1798168465+0 .. 1798168474+0] = [1798168465..1798168474] | status=OK delta=2 | auditd_total=41 execdet=26 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter 10: jendela_alert=[1798168725+0 .. 1798168732+5] = [1798168725..1798168737] | jendela_telemetri=[1798168725+0 .. 1798168732+0] = [1798168725..1798168732] | status=OK delta=2 | auditd_total=54 execdet=35 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+
+[VALIDITAS] indikator (bukan keputusan sah/tidaknya ronde)
+  status_semua_OK        = YA  (┬º2.5 baris 32)
+  jendela_status!=OK_atau_lost>0 = 0  (┬º2.5 baris 32; wajib 0)
+  alert_tak_teratribusi  = 0  (┬º2.4 baris 31)
+  bukti_telemetri        = TERBUKTI untuk semua iterasi
+[V4] archives_agen_target_di_luar_semua_jendela_telemetri = 107153 dari 109984 (D14g)
+[V4]
+[V4] TELEMETRI EVENT MENTAH (D12; agen target saja; diagnostik, BUKAN gerbang skor) jenis=t1110 utama=failed_password harap_unik>=5
+[V4]   bukti = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\bukti_ronde_v3.txt (sha256 c15bd45fbdeda4f772b49fb910a2b57a7e874a9d54b1ff898339280f10cf580e)
+[V4]   iter  1: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=5 | margin_vs_harap=+0
+[V4]   iter  2: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=4 | margin_vs_harap=+0
+[V4]   iter  3: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=4 | margin_vs_harap=+0
+[V4]   iter  4: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=5 | margin_vs_harap=+0
+[V4]   iter  5: failed_password total=4 unik=4 duplikat=0 harap=5 -> KURANG | invalid_user=0 pam_fail=4 | margin_vs_harap=-1
+[V4]   iter  6: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=5 | margin_vs_harap=+0
+[V4]   iter  7: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=5 | margin_vs_harap=+0
+[V4]   iter  8: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=4 | margin_vs_harap=+0
+[V4]   iter  9: failed_password total=5 unik=5 duplikat=0 harap=5 -> CUKUP | invalid_user=0 pam_fail=5 | margin_vs_harap=+0
+[V4]   iter 10: failed_password total=4 unik=4 duplikat=0 harap=5 -> KURANG | invalid_user=0 pam_fail=4 | margin_vs_harap=-1
+[V4]   iterasi_event_kurang = [5, 10] (2/10); FN pada iterasi ini tidak dapat langsung dibaca sebagai rule gagal.
+
+[INTI ΓÇö PRAREGISTRASI_H0 ┬º3.1 baris 40-41]
+  unit          = 10 iterasi
+  TP_unit       = 10   FN_unit = 0
+  iter_hit      = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  recall        = 10/10 = 100,0%
+  CI Wilson 95% (n=10) = [72,2; 100,0]%  (┬º3.1 baris 41)
+  catatan       = ambang level>=5; mitre_mode=strict; teknik=T1110.001
+[V4]
+[V4] ATRIBUSI PER RULE ID PER ITERASI (D11; bukan metrik pra-registrasi)
+[V4]   kustom = rule.id >= 100000; bawaan = lainnya; sub_ambang = level<5 di jendela alert
+[V4]   iter  1: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  2: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  3: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  4: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  5: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  6: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  7: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  8: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  9: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter 10: TP=YA cocok={'5503': 4, '5760': 5} kustom=TIDAK bawaan=YA | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   TP_unit_kustom  = 0/10  CI Wilson 95% = [0,0; 27,8]%
+[V4]   TP_unit_bawaan  = 10/10  CI Wilson 95% = [72,2; 100,0]%
+[V4]   hanya_kustom = 0/10; hanya_bawaan = 10/10 (iterasi TP yang hanya dijelaskan oleh satu golongan rule)
+[V4]   bising_lintas_teknik (alert level>=5 tak cocok T1110.001; bukan TP, bukan gerbang) = 0
+[V4]   ruleset=default: TP_unit_kustom = 0 secara KONSTRUKSI (tidak ada rule kustom); bukan temuan.
+
+[PELENGKAP ΓÇö DIPRA-REGISTRASI ┬º3.1 baris 42]
+  derau alert level<5 (bukan TP/FN) = 758
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+BLOK 2/4
+### BLOK FASE: fase=2 jenis=benign ronde=Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)
+ambang_level=5 mitre_mode=strict ruleset=default
+
+[D1] SUMBER JENDELA (ronde_v3.sh:1006-1007; 7 kolom)
+  jendela      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\jendela.tsv
+  sha256       = 451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064
+  baris_data   = 10
+[V4] filter_fase=2: 10 dari 40 baris jendela dipakai (D9)
+  kolom_fase   = 2 (argumen --fase=2)
+  markers      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\markers_v3.tsv (sha256 2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce)
+  cek_silang   = COCOK
+[V4]   marker_terpakai = 20 dari 20 (D14e)
+
+[D2] BATAS JENDELA ΓÇö ALERT vs TELEMETRI (dua hal berbeda, TIDAK disatukan)
+  jendela_alert     = [t0+0 .. t1+5]  inklusif  (pad_start=0, pad_end=5)
+  jendela_telemetri = [t0+0 .. t1+0]  inklusif  (pad_tele_start=0, pad_tele_end=0)
+
+[D3] SUMBER ALERT + json_err (baris gagal parse TIDAK dibuang diam-diam)
+  alerts       = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\alerts\alerts.json
+  sha256       = 3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb
+  baris_total  = 1462  terbaca = 1462  json_err = 0
+  json_err_baris = []
+  archives     = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\archives\archives.json
+  sha256       = c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f
+  baris_total  = 118618  terbaca = 118618  json_err = 0
+  json_err_baris = []
+
+[D6] ZONA WAKTU: atribusi HANYA dari field `timestamp` (UTC+8).
+     `full_log` berstempel UTC dan hanya dipakai untuk tampilan/penanda telemetri.
+  tz_err alerts (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+  tz_err archives (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+[V4]   archives: record agen non-target (tidak dipakai telemetri) = 8634; tz_err_non_target=0 tz_err_target=0; record agen target terbaca = 109984; json_err_nyata=0 (D14a,d)
+
+[D4] RENTANG SESI & ATRIBUSI
+  sesi_alert = [1798168736..1798171517] = [2026-12-25T11:18:56+0800 .. 2026-12-25T12:05:17+0800]
+  sesi_epoch = [1798168736..1798171512] (tanpa padding)
+
+[D4-AGEN] FILTER AGEN: target vs non-target (PRAREGISTRASI ┬º2 baris 31 tidak menyebut agen)
+  --agent-id   = '001'
+  --agent-name = 'target-server-01'
+  alert_agen_target     = 1168  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+  alert_agen_non_target = 294  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+[V4]   alert agen target dengan agent.name != 'target-server-01' = 0 (D14b; konsistensi nama)
+  catatan hitungan: kedua angka di atas BUKAN angka TP/FP; hanya subset agen target +
+    dalam jendela fase + level >= ambang + teratribusi yang dihitung TP/FP.
+  ringkasan_non_target (agent.id, agent.name, rule.id, level) -> jumlah:
+    ('000', 'wazuh-manager', '2501', 5) -> 1
+    ('000', 'wazuh-manager', '502', 3) -> 7
+    ('000', 'wazuh-manager', '5402', 3) -> 43
+    ('000', 'wazuh-manager', '5501', 3) -> 105
+    ('000', 'wazuh-manager', '5502', 3) -> 85
+    ('000', 'wazuh-manager', '5503', 5) -> 6
+    ('000', 'wazuh-manager', '5715', 3) -> 44
+    ('000', 'wazuh-manager', '5760', 5) -> 1
+    ('000', 'wazuh-manager', '5762', 4) -> 2
+  daftar alert agen non-target (timestamp, agent.id, agent.name, rule.id, level):
+    NON_TARGET timestamp=2026-12-25T01:57:09.601+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:02.976+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:10.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:43.139+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.542+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.543+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.545+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.983+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:29.644+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.587+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.586+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.592+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.593+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.596+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.207+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:25:49.391+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:29:03.426+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:45.713+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:47.665+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:41.181+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.718+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:16.723+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:59.355+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:17.100+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.569+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.570+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.577+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:32.671+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:00.411+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:00.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:02.439+0800 agent.id=000 agent.name=wazuh-manager rule.id=2501 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:53:16.065+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:44.609+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.683+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:06.903+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.528+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:30:54.260+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T10:33:38.512+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:33:42.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:02.716+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:16.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:18.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5760 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:04.477+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:54.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:24.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+  alert_lvl_di_atas_ambang_dalam_sesi = 15
+  alert_tak_teratribusi_dalam_sesi    = 0  (┬º2.4 baris 31: wajib 0)
+  alert target di luar sesi          = 395  (bukan tak teratribusi; lihat [D4-AGEN])
+  alert_tanpa_level                   = 0
+
+[D4/D7] STATUS JENDELA + BUKTI TELEMETRI PER ITERASI (bukan klaim 'OK' tanpa bukti)
+  iter  1: jendela_alert=[1798168736+0 .. 1798168739+5] = [1798168736..1798168744] | jendela_telemetri=[1798168736+0 .. 1798168739+0] = [1798168736..1798168739] | status=OK delta=10 | auditd_total=115 execdet=91 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  2: jendela_alert=[1798168989+0 .. 1798168993+5] = [1798168989..1798168998] | jendela_telemetri=[1798168989+0 .. 1798168993+0] = [1798168989..1798168993] | status=OK delta=10 | auditd_total=81 execdet=61 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  3: jendela_alert=[1798169243+0 .. 1798169246+5] = [1798169243..1798169251] | jendela_telemetri=[1798169243+0 .. 1798169246+0] = [1798169243..1798169246] | status=OK delta=10 | auditd_total=81 execdet=61 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  4: jendela_alert=[1798169497+0 .. 1798169500+5] = [1798169497..1798169505] | jendela_telemetri=[1798169497+0 .. 1798169500+0] = [1798169497..1798169500] | status=OK delta=10 | auditd_total=81 execdet=61 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  5: jendela_alert=[1798169751+0 .. 1798169754+5] = [1798169751..1798169759] | jendela_telemetri=[1798169751+0 .. 1798169754+0] = [1798169751..1798169754] | status=OK delta=10 | auditd_total=81 execdet=61 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  6: jendela_alert=[1798170005+0 .. 1798170106+5] = [1798170005..1798170111] | jendela_telemetri=[1798170005+0 .. 1798170106+0] = [1798170005..1798170106] | status=OK delta=7 | auditd_total=76 execdet=55 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  7: jendela_alert=[1798170357+0 .. 1798170455+5] = [1798170357..1798170460] | jendela_telemetri=[1798170357+0 .. 1798170455+0] = [1798170357..1798170455] | status=OK delta=7 | auditd_total=76 execdet=55 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  8: jendela_alert=[1798170706+0 .. 1798170805+5] = [1798170706..1798170810] | jendela_telemetri=[1798170706+0 .. 1798170805+0] = [1798170706..1798170805] | status=OK delta=7 | auditd_total=76 execdet=55 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  9: jendela_alert=[1798171058+0 .. 1798171161+5] = [1798171058..1798171166] | jendela_telemetri=[1798171058+0 .. 1798171161+0] = [1798171058..1798171161] | status=OK delta=7 | auditd_total=76 execdet=55 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter 10: jendela_alert=[1798171412+0 .. 1798171512+5] = [1798171412..1798171517] | jendela_telemetri=[1798171412+0 .. 1798171512+0] = [1798171412..1798171512] | status=OK delta=7 | auditd_total=76 execdet=55 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+
+[VALIDITAS] indikator (bukan keputusan sah/tidaknya ronde)
+  status_semua_OK        = YA  (┬º2.5 baris 32)
+  jendela_status!=OK_atau_lost>0 = 0  (┬º2.5 baris 32; wajib 0)
+  alert_tak_teratribusi  = 0  (┬º2.4 baris 31)
+  bukti_telemetri        = TERBUKTI untuk semua iterasi
+[V4] archives_agen_target_di_luar_semua_jendela_telemetri = 105586 dari 109984 (D14g)
+
+[INTI ΓÇö PRAREGISTRASI_H0 ┬º3.2 baris 46-48]
+  unit          = 10 iterasi
+  FP_unit       = 5   iter_hit = [6, 7, 8, 9, 10]
+  FPR           = 5/10 = 50,0%
+  CI Wilson 95% (n=10) = [23,7; 76,3]%  (┬º3.3 baris 55)
+  subkelas B_murni      = 0/5 unit FP | CI Wilson 95% (n=5) = [0,0; 43,4]% | iter=[]
+  subkelas B_near_miss  = 5/5 unit FP | CI Wilson 95% (n=5) = [56,6; 100,0]% | iter=[6, 7, 8, 9, 10]
+  volume        = 15 alert lvl>=5; rata-rata 1.50 alert/iterasi (n=10)
+    iter  1 (B_murni): 0 alert lvl>=5
+    iter  2 (B_murni): 0 alert lvl>=5
+    iter  3 (B_murni): 0 alert lvl>=5
+    iter  4 (B_murni): 0 alert lvl>=5
+    iter  5 (B_murni): 0 alert lvl>=5
+    iter  6 (B_near_miss): 3 alert lvl>=5
+    iter  7 (B_near_miss): 3 alert lvl>=5
+    iter  8 (B_near_miss): 3 alert lvl>=5
+    iter  9 (B_near_miss): 3 alert lvl>=5
+    iter 10 (B_near_miss): 3 alert lvl>=5
+
+[INTI ΓÇö PRAREGISTRASI_H0 ┬º5.2 baris 86] E-FP-311 (rule 100311)
+  E-FP-311 B_murni      = 0/5 unit | CI Wilson 95% (n=5) = [0,0; 43,4]%
+  E-FP-311 B_near_miss  = 0/5 unit | CI Wilson 95% (n=5) = [0,0; 43,4]%
+  volume 100311 per iterasi = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  0 secara KONSTRUKSI: rule 100311 tidak ada pada ruleset default (┬º5.2 baris 87).
+  Angka 0 ini BUKAN bukti apa pun dan TIDAK boleh dipakai sebagai dasar klaim peningkatan (┬º5.3 baris 97).
+[V4]
+[V4] SUB-AMBANG DALAM JENDELA PER SUBKELAS (D11; level<5; BUKAN FP)
+[V4]   subkelas B_murni      sub_ambang={'11/L4': 1, '5501/L3': 25, '5502/L3': 25}
+[V4]   subkelas B_near_miss  sub_ambang={'5501/L3': 20, '5502/L3': 20}
+[V4]   alert_kustom_ge_ambang_di_jendela = 0
+[V4]   catatan: FP=0 disertai alert sub-ambang > 0 berarti nol karena AMBANG (konstruksi), bukan karena event tidak muncul.
+
+[PELENGKAP ΓÇö DIPRA-REGISTRASI ┬º3.2 baris 49]
+  derau alert level<5 (bukan FP) = 758
+  rincian FP per rule_id/level (┬º3.2 baris 49) = {('5503', 5): 5, ('5760', 5): 10}
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+BLOK 3/4
+### BLOK FASE: fase=3 jenis=t1059 ronde=Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)
+ambang_level=5 mitre_mode=strict ruleset=default
+teknik=T1059.004
+
+[D1] SUMBER JENDELA (ronde_v3.sh:1006-1007; 7 kolom)
+  jendela      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\jendela.tsv
+  sha256       = 451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064
+  baris_data   = 10
+[V4] filter_fase=3: 10 dari 40 baris jendela dipakai (D9)
+  kolom_fase   = 3 (argumen --fase=3)
+  markers      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\markers_v3.tsv (sha256 2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce)
+  cek_silang   = COCOK
+[V4]   marker_terpakai = 20 dari 20 (D14e)
+
+[D2] BATAS JENDELA ΓÇö ALERT vs TELEMETRI (dua hal berbeda, TIDAK disatukan)
+  jendela_alert     = [t0+0 .. t1+5]  inklusif  (pad_start=0, pad_end=5)
+  jendela_telemetri = [t0+0 .. t1+0]  inklusif  (pad_tele_start=0, pad_tele_end=0)
+
+[D3] SUMBER ALERT + json_err (baris gagal parse TIDAK dibuang diam-diam)
+  alerts       = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\alerts\alerts.json
+  sha256       = 3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb
+  baris_total  = 1462  terbaca = 1462  json_err = 0
+  json_err_baris = []
+  archives     = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\archives\archives.json
+  sha256       = c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f
+  baris_total  = 118618  terbaca = 118618  json_err = 0
+  json_err_baris = []
+
+[D6] ZONA WAKTU: atribusi HANYA dari field `timestamp` (UTC+8).
+     `full_log` berstempel UTC dan hanya dipakai untuk tampilan/penanda telemetri.
+  tz_err alerts (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+  tz_err archives (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+[V4]   archives: record agen non-target (tidak dipakai telemetri) = 8634; tz_err_non_target=0 tz_err_target=0; record agen target terbaca = 109984; json_err_nyata=0 (D14a,d)
+
+[D4] RENTANG SESI & ATRIBUSI
+  sesi_alert = [1798171516..1798173865] = [2026-12-25T12:05:16+0800 .. 2026-12-25T12:44:25+0800]
+  sesi_epoch = [1798171516..1798173860] (tanpa padding)
+
+[D4-AGEN] FILTER AGEN: target vs non-target (PRAREGISTRASI ┬º2 baris 31 tidak menyebut agen)
+  --agent-id   = '001'
+  --agent-name = 'target-server-01'
+  alert_agen_target     = 1168  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+  alert_agen_non_target = 294  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+[V4]   alert agen target dengan agent.name != 'target-server-01' = 0 (D14b; konsistensi nama)
+  catatan hitungan: kedua angka di atas BUKAN angka TP/FP; hanya subset agen target +
+    dalam jendela fase + level >= ambang + teratribusi yang dihitung TP/FP.
+  ringkasan_non_target (agent.id, agent.name, rule.id, level) -> jumlah:
+    ('000', 'wazuh-manager', '2501', 5) -> 1
+    ('000', 'wazuh-manager', '502', 3) -> 7
+    ('000', 'wazuh-manager', '5402', 3) -> 43
+    ('000', 'wazuh-manager', '5501', 3) -> 105
+    ('000', 'wazuh-manager', '5502', 3) -> 85
+    ('000', 'wazuh-manager', '5503', 5) -> 6
+    ('000', 'wazuh-manager', '5715', 3) -> 44
+    ('000', 'wazuh-manager', '5760', 5) -> 1
+    ('000', 'wazuh-manager', '5762', 4) -> 2
+  daftar alert agen non-target (timestamp, agent.id, agent.name, rule.id, level):
+    NON_TARGET timestamp=2026-12-25T01:57:09.601+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:02.976+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:10.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:43.139+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.542+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.543+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.545+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.983+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:29.644+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.587+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.586+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.592+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.593+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.596+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.207+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:25:49.391+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:29:03.426+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:45.713+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:47.665+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:41.181+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.718+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:16.723+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:59.355+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:17.100+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.569+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.570+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.577+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:32.671+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:00.411+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:00.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:02.439+0800 agent.id=000 agent.name=wazuh-manager rule.id=2501 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:53:16.065+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:44.609+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.683+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:06.903+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.528+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:30:54.260+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T10:33:38.512+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:33:42.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:02.716+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:16.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:18.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5760 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:04.477+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:54.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:24.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+  alert_lvl_di_atas_ambang_dalam_sesi = 0
+  alert_tak_teratribusi_dalam_sesi    = 0  (┬º2.4 baris 31: wajib 0)
+  alert target di luar sesi          = 410  (bukan tak teratribusi; lihat [D4-AGEN])
+  alert_tanpa_level                   = 0
+
+[D4/D7] STATUS JENDELA + BUKTI TELEMETRI PER ITERASI (bukan klaim 'OK' tanpa bukti)
+  iter  1: jendela_alert=[1798171516+0 .. 1798171525+5] = [1798171516..1798171530] | jendela_telemetri=[1798171516+0 .. 1798171525+0] = [1798171516..1798171525] | status=OK delta=49 | auditd_total=124 execdet=106 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  2: jendela_alert=[1798171776+0 .. 1798171784+5] = [1798171776..1798171789] | jendela_telemetri=[1798171776+0 .. 1798171784+0] = [1798171776..1798171784] | status=OK delta=49 | auditd_total=73 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  3: jendela_alert=[1798172035+0 .. 1798172043+5] = [1798172035..1798172048] | jendela_telemetri=[1798172035+0 .. 1798172043+0] = [1798172035..1798172043] | status=OK delta=49 | auditd_total=76 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  4: jendela_alert=[1798172294+0 .. 1798172303+5] = [1798172294..1798172308] | jendela_telemetri=[1798172294+0 .. 1798172303+0] = [1798172294..1798172303] | status=OK delta=49 | auditd_total=73 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  5: jendela_alert=[1798172554+0 .. 1798172562+5] = [1798172554..1798172567] | jendela_telemetri=[1798172554+0 .. 1798172562+0] = [1798172554..1798172562] | status=OK delta=49 | auditd_total=73 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  6: jendela_alert=[1798172813+0 .. 1798172821+5] = [1798172813..1798172826] | jendela_telemetri=[1798172813+0 .. 1798172821+0] = [1798172813..1798172821] | status=OK delta=49 | auditd_total=73 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  7: jendela_alert=[1798173072+0 .. 1798173081+5] = [1798173072..1798173086] | jendela_telemetri=[1798173072+0 .. 1798173081+0] = [1798173072..1798173081] | status=OK delta=49 | auditd_total=75 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  8: jendela_alert=[1798173332+0 .. 1798173341+5] = [1798173332..1798173346] | jendela_telemetri=[1798173332+0 .. 1798173341+0] = [1798173332..1798173341] | status=OK delta=49 | auditd_total=76 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  9: jendela_alert=[1798173591+0 .. 1798173600+5] = [1798173591..1798173605] | jendela_telemetri=[1798173591+0 .. 1798173600+0] = [1798173591..1798173600] | status=OK delta=49 | auditd_total=76 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter 10: jendela_alert=[1798173851+0 .. 1798173860+5] = [1798173851..1798173865] | jendela_telemetri=[1798173851+0 .. 1798173860+0] = [1798173851..1798173860] | status=OK delta=49 | auditd_total=72 execdet=68 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+
+[VALIDITAS] indikator (bukan keputusan sah/tidaknya ronde)
+  status_semua_OK        = YA  (┬º2.5 baris 32)
+  jendela_status!=OK_atau_lost>0 = 0  (┬º2.5 baris 32; wajib 0)
+  alert_tak_teratribusi  = 0  (┬º2.4 baris 31)
+  bukti_telemetri        = TERBUKTI untuk semua iterasi
+[V4] archives_agen_target_di_luar_semua_jendela_telemetri = 104497 dari 109984 (D14g)
+
+[INTI ΓÇö PRAREGISTRASI_H0 ┬º3.1 baris 40-41]
+  unit          = 10 iterasi
+  TP_unit       = 0   FN_unit = 10
+  iter_hit      = []
+  recall        = 0/10 = 0,0%
+  CI Wilson 95% (n=10) = [0,0; 27,8]%  (┬º3.1 baris 41)
+  catatan       = ambang level>=5; mitre_mode=strict; teknik=T1059.004
+[V4]
+[V4] ATRIBUSI PER RULE ID PER ITERASI (D11; bukan metrik pra-registrasi)
+[V4]   kustom = rule.id >= 100000; bawaan = lainnya; sub_ambang = level<5 di jendela alert
+[V4]   iter  1: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  2: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  3: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  4: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  5: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  6: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  7: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  8: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  9: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter 10: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   TP_unit_kustom  = 0/10  CI Wilson 95% = [0,0; 27,8]%
+[V4]   TP_unit_bawaan  = 0/10  CI Wilson 95% = [0,0; 27,8]%
+[V4]   hanya_kustom = 0/10; hanya_bawaan = 0/10 (iterasi TP yang hanya dijelaskan oleh satu golongan rule)
+[V4]   bising_lintas_teknik (alert level>=5 tak cocok T1059.004; bukan TP, bukan gerbang) = 0
+[V4]   ruleset=default: TP_unit_kustom = 0 secara KONSTRUKSI (tidak ada rule kustom); bukan temuan.
+
+[PELENGKAP ΓÇö DIPRA-REGISTRASI ┬º3.1 baris 42]
+  derau alert level<5 (bukan TP/FN) = 758
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+BLOK 4/4
+### BLOK FASE: fase=4 jenis=t1046 ronde=Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)
+ambang_level=5 mitre_mode=strict ruleset=default
+teknik=T1046
+
+[D1] SUMBER JENDELA (ronde_v3.sh:1006-1007; 7 kolom)
+  jendela      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\jendela.tsv
+  sha256       = 451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064
+  baris_data   = 10
+[V4] filter_fase=4: 10 dari 40 baris jendela dipakai (D9)
+  kolom_fase   = 4 (argumen --fase=4)
+  markers      = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\markers_v3.tsv (sha256 2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce)
+  cek_silang   = COCOK
+[V4]   marker_terpakai = 20 dari 20 (D14e)
+
+[D2] BATAS JENDELA ΓÇö ALERT vs TELEMETRI (dua hal berbeda, TIDAK disatukan)
+  jendela_alert     = [t0+0 .. t1+5]  inklusif  (pad_start=0, pad_end=5)
+  jendela_telemetri = [t0+0 .. t1+0]  inklusif  (pad_tele_start=0, pad_tele_end=0)
+
+[D3] SUMBER ALERT + json_err (baris gagal parse TIDAK dibuang diam-diam)
+  alerts       = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\alerts\alerts.json
+  sha256       = 3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb
+  baris_total  = 1462  terbaca = 1462  json_err = 0
+  json_err_baris = []
+  archives     = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\var\ossec\logs\archives\archives.json
+  sha256       = c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f
+  baris_total  = 118618  terbaca = 118618  json_err = 0
+  json_err_baris = []
+
+[D6] ZONA WAKTU: atribusi HANYA dari field `timestamp` (UTC+8).
+     `full_log` berstempel UTC dan hanya dipakai untuk tampilan/penanda telemetri.
+  tz_err alerts (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+  tz_err archives (timestamp tanpa zona/tak terbaca, DITOLAK) = 0
+[V4]   archives: record agen non-target (tidak dipakai telemetri) = 8634; tz_err_non_target=0 tz_err_target=0; record agen target terbaca = 109984; json_err_nyata=0 (D14a,d)
+
+[D4] RENTANG SESI & ATRIBUSI
+  sesi_alert = [1798173864..1798176157] = [2026-12-25T12:44:24+0800 .. 2026-12-25T13:22:37+0800]
+  sesi_epoch = [1798173864..1798176152] (tanpa padding)
+
+[D4-AGEN] FILTER AGEN: target vs non-target (PRAREGISTRASI ┬º2 baris 31 tidak menyebut agen)
+  --agent-id   = '001'
+  --agent-name = 'target-server-01'
+  alert_agen_target     = 1168  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+  alert_agen_non_target = 294  (hitung SELURUH snapshot valid pasca-tz_err: dalam & luar sesi, semua level)
+[V4]   alert agen target dengan agent.name != 'target-server-01' = 0 (D14b; konsistensi nama)
+  catatan hitungan: kedua angka di atas BUKAN angka TP/FP; hanya subset agen target +
+    dalam jendela fase + level >= ambang + teratribusi yang dihitung TP/FP.
+  ringkasan_non_target (agent.id, agent.name, rule.id, level) -> jumlah:
+    ('000', 'wazuh-manager', '2501', 5) -> 1
+    ('000', 'wazuh-manager', '502', 3) -> 7
+    ('000', 'wazuh-manager', '5402', 3) -> 43
+    ('000', 'wazuh-manager', '5501', 3) -> 105
+    ('000', 'wazuh-manager', '5502', 3) -> 85
+    ('000', 'wazuh-manager', '5503', 5) -> 6
+    ('000', 'wazuh-manager', '5715', 3) -> 44
+    ('000', 'wazuh-manager', '5760', 5) -> 1
+    ('000', 'wazuh-manager', '5762', 4) -> 2
+  daftar alert agen non-target (timestamp, agent.id, agent.name, rule.id, level):
+    NON_TARGET timestamp=2026-12-25T01:57:09.601+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:58:34.947+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:02.976+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:08.979+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T01:59:10.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:39.137+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:41.138+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:00:43.139+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:40.035+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:01:42.039+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:25.074+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.076+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:27.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.078+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:05:29.079+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:27.327+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:29.328+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:10:31.331+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:21.473+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:23.540+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.542+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:25.543+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.545+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:11:29.544+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.986+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:12:49.983+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:29.644+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:14:43.628+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.587+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:15:58.586+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.592+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.593+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:18.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.596+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.594+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:20.595+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:16:36.599+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:37.197+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.207+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.209+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:24:43.208+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:25:49.391+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T02:28:58.418+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:29:03.426+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:32:03.488+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:43.704+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T02:33:45.713+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T03:13:47.283+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:45.664+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:00:47.665+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:39.179+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T04:39:41.181+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.719+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:02.718+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:14.722+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:25:16.723+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:54.838+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:44:59.355+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:45:00.790+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.097+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:11.096+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:17.100+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:47:25.103+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:49:33.191+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T05:50:27.245+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.569+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.570+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T06:29:38.577+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T07:16:08.341+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T07:55:38.739+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:37:24.649+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:30.672+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:38:32.671+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:00.411+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:00.987+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:02.439+0800 agent.id=000 agent.name=wazuh-manager rule.id=2501 level=5
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:49:14.441+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T08:53:16.065+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:28.603+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:34.605+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:05:44.609+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.681+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:04.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:06.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.682+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:09:10.683+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:04.902+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:10:06.903+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.527+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T09:49:01.528+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:30:54.260+0800 agent.id=000 agent.name=wazuh-manager rule.id=502 level=3
+    NON_TARGET timestamp=2026-12-25T10:33:38.512+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:33:42.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5762 level=4
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:00.707+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:02.716+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:16.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:18.842+0800 agent.id=000 agent.name=wazuh-manager rule.id=5760 level=5
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:26.869+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:34:36.934+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:38:54.446+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:04.477+0800 agent.id=000 agent.name=wazuh-manager rule.id=5503 level=5
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.533+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:14.534+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:52.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T10:39:54.656+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T11:18:55.316+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:05:16.004+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:22.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T12:44:24.519+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:15.107+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5502 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5402 level=3
+    NON_TARGET timestamp=2026-12-25T13:31:21.109+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5715 level=3
+    NON_TARGET timestamp=2026-12-25T13:32:44.068+0800 agent.id=000 agent.name=wazuh-manager rule.id=5501 level=3
+  alert_lvl_di_atas_ambang_dalam_sesi = 0
+  alert_tak_teratribusi_dalam_sesi    = 0  (┬º2.4 baris 31: wajib 0)
+  alert target di luar sesi          = 410  (bukan tak teratribusi; lihat [D4-AGEN])
+  alert_tanpa_level                   = 0
+
+[D4/D7] STATUS JENDELA + BUKTI TELEMETRI PER ITERASI (bukan klaim 'OK' tanpa bukti)
+  iter  1: jendela_alert=[1798173864+0 .. 1798173867+5] = [1798173864..1798173872] | jendela_telemetri=[1798173864+0 .. 1798173867+0] = [1798173864..1798173867] | status=OK delta=2 | auditd_total=81 execdet=66 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  2: jendela_alert=[1798174118+0 .. 1798174121+5] = [1798174118..1798174126] | jendela_telemetri=[1798174118+0 .. 1798174121+0] = [1798174118..1798174121] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  3: jendela_alert=[1798174372+0 .. 1798174375+5] = [1798174372..1798174380] | jendela_telemetri=[1798174372+0 .. 1798174375+0] = [1798174372..1798174375] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  4: jendela_alert=[1798174626+0 .. 1798174629+5] = [1798174626..1798174634] | jendela_telemetri=[1798174626+0 .. 1798174629+0] = [1798174626..1798174629] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  5: jendela_alert=[1798174879+0 .. 1798174883+5] = [1798174879..1798174888] | jendela_telemetri=[1798174879+0 .. 1798174883+0] = [1798174879..1798174883] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  6: jendela_alert=[1798175133+0 .. 1798175136+5] = [1798175133..1798175141] | jendela_telemetri=[1798175133+0 .. 1798175136+0] = [1798175133..1798175136] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  7: jendela_alert=[1798175387+0 .. 1798175390+5] = [1798175387..1798175395] | jendela_telemetri=[1798175387+0 .. 1798175390+0] = [1798175387..1798175390] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  8: jendela_alert=[1798175641+0 .. 1798175644+5] = [1798175641..1798175649] | jendela_telemetri=[1798175641+0 .. 1798175644+0] = [1798175641..1798175644] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter  9: jendela_alert=[1798175895+0 .. 1798175898+5] = [1798175895..1798175903] | jendela_telemetri=[1798175895+0 .. 1798175898+0] = [1798175895..1798175898] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+  iter 10: jendela_alert=[1798176149+0 .. 1798176152+5] = [1798176149..1798176157] | jendela_telemetri=[1798176149+0 .. 1798176152+0] = [1798176149..1798176152] | status=OK delta=2 | auditd_total=21 execdet=17 | audit_enabled=0:0 lost_max=None | bukti_telemetri=TERBUKTI
+
+[VALIDITAS] indikator (bukan keputusan sah/tidaknya ronde)
+  status_semua_OK        = YA  (┬º2.5 baris 32)
+  jendela_status!=OK_atau_lost>0 = 0  (┬º2.5 baris 32; wajib 0)
+  alert_tak_teratribusi  = 0  (┬º2.4 baris 31)
+  bukti_telemetri        = TERBUKTI untuk semua iterasi
+[V4] archives_agen_target_di_luar_semua_jendela_telemetri = 107252 dari 109984 (D14g)
+[V4]
+[V4] TELEMETRI EVENT MENTAH (D12; agen target saja; diagnostik, BUKAN gerbang skor) jenis=t1046 utama=ipt harap_unik>=20
+[V4]   bukti = C:\Users\ASUS\arsip_armD_20261225_r4\ekstrak\ronde_final_armD_20261225_r4\bukti_ronde_v3.txt (sha256 c15bd45fbdeda4f772b49fb910a2b57a7e874a9d54b1ff898339280f10cf580e)
+[V4]   iter  1: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  2: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  3: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  4: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  5: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+4=124 rasio=0.97 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  6: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  7: ipt total=113 unik=113 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.92 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  8: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter  9: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iter 10: ipt total=120 unik=120 duplikat=0 harap=20 -> CUKUP | anggaran_limiter=120+3=123 rasio=0.98 SATURASI_LIMITER (wajar; bukan kegagalan nmap/rule) ipt_bukti_ronde=120
+[V4]   iterasi_event_kurang = [] (0/10); FN pada iterasi ini tidak dapat langsung dibaca sebagai rule gagal.
+
+[INTI ΓÇö PRAREGISTRASI_H0 ┬º3.1 baris 40-41]
+  unit          = 10 iterasi
+  TP_unit       = 0   FN_unit = 10
+  iter_hit      = []
+  recall        = 0/10 = 0,0%
+  CI Wilson 95% (n=10) = [0,0; 27,8]%  (┬º3.1 baris 41)
+  catatan       = ambang level>=5; mitre_mode=strict; teknik=T1046
+[V4]
+[V4] ATRIBUSI PER RULE ID PER ITERASI (D11; bukan metrik pra-registrasi)
+[V4]   kustom = rule.id >= 100000; bawaan = lainnya; sub_ambang = level<5 di jendela alert
+[V4]   iter  1: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  2: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  3: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  4: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  5: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  6: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  7: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  8: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter  9: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 1}
+[V4]   iter 10: TP=TIDAK cocok={} kustom=TIDAK bawaan=TIDAK | bising_lintas_teknik={} | sub_ambang={'5501/L3': 1, '5502/L3': 2}
+[V4]   TP_unit_kustom  = 0/10  CI Wilson 95% = [0,0; 27,8]%
+[V4]   TP_unit_bawaan  = 0/10  CI Wilson 95% = [0,0; 27,8]%
+[V4]   hanya_kustom = 0/10; hanya_bawaan = 0/10 (iterasi TP yang hanya dijelaskan oleh satu golongan rule)
+[V4]   bising_lintas_teknik (alert level>=5 tak cocok T1046; bukan TP, bukan gerbang) = 0
+[V4]   ruleset=default: TP_unit_kustom = 0 secara KONSTRUKSI (tidak ada rule kustom); bukan temuan.
+
+[PELENGKAP ΓÇö DIPRA-REGISTRASI ┬º3.1 baris 42]
+  derau alert level<5 (bukan TP/FN) = 758
+
+==============================================================================
+[V4] json_out=C:\Users\ASUS\arsip_armD_20261225_r4\eval_armD_20261225_r4.json sha256=0450b274dd80c6211047cfd2238eab2db0fbc0deb3e44be47adc4fa6802e88f3 blok=4
+SELESAI

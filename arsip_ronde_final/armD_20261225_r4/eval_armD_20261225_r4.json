@@ -1,0 +1,935 @@
+[
+  {
+    "agent_id": "001",
+    "agent_name": "target-server-01",
+    "alerts_sha256": "3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb",
+    "ambang": 5,
+    "archives_sha256": "c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f",
+    "arsip_non_target": 8634,
+    "arsip_target_di_luar_jendela": 107153,
+    "bising_lintas_teknik": 0,
+    "ci95": [
+      0.7224672001371106,
+      0.9999999999999999
+    ],
+    "custom_min": 100000,
+    "event": {
+      "harap": 5,
+      "iterasi_kurang": [
+        5,
+        10
+      ],
+      "per_iter": [
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 5,
+              "unik": 5
+            }
+          },
+          "iterasi": 1,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 4,
+              "unik": 4
+            }
+          },
+          "iterasi": 2,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 4,
+              "unik": 4
+            }
+          },
+          "iterasi": 3,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 5,
+              "unik": 5
+            }
+          },
+          "iterasi": 4,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 4,
+              "unik": 4
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 4,
+              "unik": 4
+            }
+          },
+          "iterasi": 5,
+          "status": "KURANG"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 5,
+              "unik": 5
+            }
+          },
+          "iterasi": 6,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 5,
+              "unik": 5
+            }
+          },
+          "iterasi": 7,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 4,
+              "unik": 4
+            }
+          },
+          "iterasi": 8,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 5,
+              "unik": 5
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 5,
+              "unik": 5
+            }
+          },
+          "iterasi": 9,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "failed_password": {
+              "total": 4,
+              "unik": 4
+            },
+            "invalid_user": {
+              "total": 0,
+              "unik": 0
+            },
+            "pam_fail": {
+              "total": 4,
+              "unik": 4
+            }
+          },
+          "iterasi": 10,
+          "status": "KURANG"
+        }
+      ],
+      "tersedia": true
+    },
+    "fase": 1,
+    "fase_arg": 1,
+    "gate": [],
+    "hanya_bawaan": 10,
+    "hanya_kustom": 0,
+    "harap_event": null,
+    "iter_hit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "jendela_sha256": "451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064",
+    "jenis": "t1110",
+    "level": 5,
+    "markers_diberikan": true,
+    "markers_sha256": "2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce",
+    "markers_status": "COCOK",
+    "metrik": "recall",
+    "mitre_mode": "strict",
+    "n": 10,
+    "n_harap": 10,
+    "pad": [
+      0,
+      5
+    ],
+    "pad_tele": [
+      0,
+      0
+    ],
+    "per_iter": [
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 1,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 2,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 3,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 4,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 5,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 6,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 7,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 8,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 9,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      },
+      {
+        "bawaan": true,
+        "bising_lintas_teknik": {},
+        "cocok": {
+          "5503": 4,
+          "5760": 5
+        },
+        "iterasi": 10,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": true
+      }
+    ],
+    "ronde": "Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)",
+    "ruleset": "default",
+    "sensitivitas_pad": {},
+    "status": "DIHITUNG",
+    "status_beku": true,
+    "teknik": "T1110.001",
+    "telemetri_terbukti": true,
+    "tp_bawaan": 10,
+    "tp_kustom": 0,
+    "versi_parser": "2.0.1-draf-2026-12-24",
+    "x": 10
+  },
+  {
+    "agent_id": "001",
+    "agent_name": "target-server-01",
+    "alerts_sha256": "3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb",
+    "ambang": 5,
+    "archives_sha256": "c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f",
+    "arsip_non_target": 8634,
+    "arsip_target_di_luar_jendela": 105586,
+    "ci95": [
+      0.236593090512564,
+      0.763406909487436
+    ],
+    "custom_min": 100000,
+    "e_fp_311": {
+      "B_murni": [
+        0,
+        5
+      ],
+      "B_near_miss": [
+        0,
+        5
+      ]
+    },
+    "fase": 2,
+    "fase_arg": 2,
+    "gate": [],
+    "harap_event": null,
+    "jendela_sha256": "451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064",
+    "jenis": "benign",
+    "kustom_ge_ambang": 0,
+    "level": 5,
+    "markers_diberikan": true,
+    "markers_sha256": "2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce",
+    "markers_status": "COCOK",
+    "metrik": "FPR",
+    "mitre_mode": "strict",
+    "n": 10,
+    "n_harap": 10,
+    "pad": [
+      0,
+      5
+    ],
+    "pad_tele": [
+      0,
+      0
+    ],
+    "ronde": "Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)",
+    "ruleset": "default",
+    "status": "DIHITUNG",
+    "status_beku": true,
+    "sub_ambang_per_kelas": {
+      "B_murni": {
+        "11/L4": 1,
+        "5501/L3": 25,
+        "5502/L3": 25
+      },
+      "B_near_miss": {
+        "5501/L3": 20,
+        "5502/L3": 20
+      }
+    },
+    "subkelas": {
+      "B_murni": [
+        0,
+        5
+      ],
+      "B_near_miss": [
+        5,
+        5
+      ]
+    },
+    "teknik": null,
+    "telemetri_terbukti": true,
+    "versi_parser": "2.0.1-draf-2026-12-24",
+    "x": 5
+  },
+  {
+    "agent_id": "001",
+    "agent_name": "target-server-01",
+    "alerts_sha256": "3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb",
+    "ambang": 5,
+    "archives_sha256": "c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f",
+    "arsip_non_target": 8634,
+    "arsip_target_di_luar_jendela": 104497,
+    "bising_lintas_teknik": 0,
+    "ci95": [
+      0.0,
+      0.2775327998628892
+    ],
+    "custom_min": 100000,
+    "fase": 3,
+    "fase_arg": 3,
+    "gate": [],
+    "hanya_bawaan": 0,
+    "hanya_kustom": 0,
+    "harap_event": null,
+    "iter_hit": [],
+    "jendela_sha256": "451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064",
+    "jenis": "t1059",
+    "level": 5,
+    "markers_diberikan": true,
+    "markers_sha256": "2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce",
+    "markers_status": "COCOK",
+    "metrik": "recall",
+    "mitre_mode": "strict",
+    "n": 10,
+    "n_harap": 10,
+    "pad": [
+      0,
+      5
+    ],
+    "pad_tele": [
+      0,
+      0
+    ],
+    "per_iter": [
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 1,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 2,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 3,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 4,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 5,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 6,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 7,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 8,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 9,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 10,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      }
+    ],
+    "ronde": "Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)",
+    "ruleset": "default",
+    "sensitivitas_pad": {},
+    "status": "DIHITUNG",
+    "status_beku": true,
+    "teknik": "T1059.004",
+    "telemetri_terbukti": true,
+    "tp_bawaan": 0,
+    "tp_kustom": 0,
+    "versi_parser": "2.0.1-draf-2026-12-24",
+    "x": 0
+  },
+  {
+    "agent_id": "001",
+    "agent_name": "target-server-01",
+    "alerts_sha256": "3a65ab76d9076359487a95cea791fcdef1697f7a7232c056a1f0154be37dbfdb",
+    "ambang": 5,
+    "archives_sha256": "c2c88953191fe1b9c5580dc0875ea334d02d30af75b4ce9be5a2c1de9aeb450f",
+    "arsip_non_target": 8634,
+    "arsip_target_di_luar_jendela": 107252,
+    "bising_lintas_teknik": 0,
+    "ci95": [
+      0.0,
+      0.2775327998628892
+    ],
+    "custom_min": 100000,
+    "event": {
+      "harap": 20,
+      "iterasi_kurang": [],
+      "per_iter": [
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 1,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 2,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 3,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 4,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 5,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 6,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 113,
+              "unik": 113
+            }
+          },
+          "iterasi": 7,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 8,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 9,
+          "status": "CUKUP"
+        },
+        {
+          "hitung": {
+            "ipt": {
+              "total": 120,
+              "unik": 120
+            }
+          },
+          "iterasi": 10,
+          "status": "CUKUP"
+        }
+      ],
+      "tersedia": true
+    },
+    "fase": 4,
+    "fase_arg": 4,
+    "gate": [],
+    "hanya_bawaan": 0,
+    "hanya_kustom": 0,
+    "harap_event": null,
+    "iter_hit": [],
+    "jendela_sha256": "451e704c8acf7627b55258431d9d7bf07c8d78e0c9607f6948528f7b5a211064",
+    "jenis": "t1046",
+    "level": 5,
+    "markers_diberikan": true,
+    "markers_sha256": "2ba54dbc40e8b1ad1c05eaa9967af47bd47d6ef8236a3a18659b7c2a9c9636ce",
+    "markers_status": "COCOK",
+    "metrik": "recall",
+    "mitre_mode": "strict",
+    "n": 10,
+    "n_harap": 10,
+    "pad": [
+      0,
+      5
+    ],
+    "pad_tele": [
+      0,
+      0
+    ],
+    "per_iter": [
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 1,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 2,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 3,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 4,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 5,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 6,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 7,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 8,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 9,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 1
+        },
+        "tp": false
+      },
+      {
+        "bawaan": false,
+        "bising_lintas_teknik": {},
+        "cocok": {},
+        "iterasi": 10,
+        "kustom": false,
+        "sub_ambang": {
+          "5501/L3": 1,
+          "5502/L3": 2
+        },
+        "tp": false
+      }
+    ],
+    "ronde": "Ronde Final arm D (r4, 2026-12-25, AMD-V 4 vCPU)",
+    "ruleset": "default",
+    "sensitivitas_pad": {},
+    "status": "DIHITUNG",
+    "status_beku": true,
+    "teknik": "T1046",
+    "telemetri_terbukti": true,
+    "tp_bawaan": 0,
+    "tp_kustom": 0,
+    "versi_parser": "2.0.1-draf-2026-12-24",
+    "x": 0
+  }
+]

@@ -1,0 +1,47 @@
+==============================================================================
+PERBANDINGAN ARM D (default) vs ARM T (tuned) ΓÇö bandingkan_D_T.py DRAF
+D = C:\Users\ASUS\arsip_armD_20261225_r4\eval_armD_20261225_r4.json | T = C:\Users\ASUS\arsip_armT_20261225_r1\eval_armT_20261225_r1.json
+sha256 D = 0450b274dd80c6211047cfd2238eab2db0fbc0deb3e44be47adc4fa6802e88f3
+sha256 T = 614303d64222983619bc95f9c19615edc6febb01e8ca88e4debb66a44b89eb8f
+==============================================================================
+
+fase=1 jenis=t1110 teknik=T1110.001 metrik=recall
+  [total]
+    D: 10/10 = 100,0%  CI Wilson 95% = [72,2; 100,0]%
+    T: 10/10 = 100,0%  CI Wilson 95% = [72,2; 100,0]%
+    selisih T-D = +0,0 pp  CI Newcombe 95% = [-27,8; +27,8] pp
+    aturan_klaim: Wilson_D_T_tumpang_tindih=YA Newcombe_memuat_0=YA -> klaim_selisih=TIDAK-DIPENUHI [KLAIM-TIDAK-DIPENUHI]
+  T: TP_kustom=10 TP_bawaan=0 hanya_kustom=10 bising_lintas_teknik=0
+  D: TP_kustom=0 TP_bawaan=10
+
+fase=2 jenis=benign teknik=- metrik=FPR
+  [total]
+    D: 5/10 = 50,0%  CI Wilson 95% = [23,7; 76,3]%
+    T: 0/10 = 0,0%  CI Wilson 95% = [0,0; 27,8]%
+    selisih T-D = -50,0 pp  CI Newcombe 95% = [-76,3; -11,7] pp
+    aturan_klaim: Wilson_D_T_tumpang_tindih=YA Newcombe_memuat_0=TIDAK -> klaim_selisih=TIDAK-DIPENUHI [KLAIM-TIDAK-DIPENUHI]
+  [B_murni]
+    D: 0/5 = 0,0%  CI Wilson 95% = [0,0; 43,4]%
+    T: 0/5 = 0,0%  CI Wilson 95% = [0,0; 43,4]%
+    selisih T-D = +0,0 pp  CI Newcombe 95% = [-43,4; +43,4] pp
+    aturan_klaim: Wilson_D_T_tumpang_tindih=YA Newcombe_memuat_0=YA -> klaim_selisih=TIDAK-DIPENUHI [KLAIM-TIDAK-DIPENUHI]
+  [B_near_miss]
+    D: 5/5 = 100,0%  CI Wilson 95% = [56,6; 100,0]%
+    T: 0/5 = 0,0%  CI Wilson 95% = [0,0; 43,4]%
+    selisih T-D = -100,0 pp  CI Newcombe 95% = [-100,0; -38,6] pp
+    aturan_klaim: Wilson_D_T_tumpang_tindih=TIDAK Newcombe_memuat_0=TIDAK -> klaim_selisih=DIPENUHI
+
+fase=3 jenis=t1059 teknik=T1059.004 metrik=recall
+  [total]
+    D: 0/10 = 0,0%  CI Wilson 95% = [0,0; 27,8]%
+    T: 10/10 = 100,0%  CI Wilson 95% = [72,2; 100,0]%
+    selisih T-D = +100,0 pp  CI Newcombe 95% = [+60,8; +100,0] pp
+    aturan_klaim: Wilson_D_T_tumpang_tindih=TIDAK Newcombe_memuat_0=TIDAK -> klaim_selisih=DIPENUHI
+  T: TP_kustom=10 TP_bawaan=0 hanya_kustom=10 bising_lintas_teknik=0
+  D: TP_kustom=0 TP_bawaan=0
+
+[GALAT] parameter blok ('4', 't1046', 'T1046'): T: telemetri_terbukti=False (wajib True)
+  TIDAK DIBANDINGKAN: pelanggaran parameter wajib
+
+GALAT: 1 pelanggaran wajib ΓÇö perbandingan TIDAK SAH (kode keluar 1)
+SELESAI
