@@ -1,0 +1,17 @@
+# Konfigurasi agen & cache Python
+.agents/
+__pycache__/
+*.py[cod]
+
+# Arsip biner eksperimen (disimpan lokal & backup cloud, bukan di Git)
+*.tar.gz
+*.tar
+*.zip
+
+# Folder hasil ekstraksi sementara
+ekstrak/
+*_ekstrak/
+
+# Berkas sistem OS / editor
+.DS_Store
+Thumbs.db
