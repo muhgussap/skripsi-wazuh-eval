@@ -1,0 +1,8 @@
+=== UJI B2: NEAR-MISS PEMERIKSAAN PORT SAH (n=5, jeda=250s) ===
+uid=1001 user=targetuser mulai=2026-12-31T19:48:04+08:00
+[B2] iter=1 t0=1798717684 t1=1798717687 rc=0 checked=15 open=[] closed=15 selesai=2026-12-31T19:48:07+08:00
+[B2] iter=2 t0=1798717937 t1=1798717940 rc=0 checked=15 open=[] closed=15 selesai=2026-12-31T19:52:20+08:00
+[B2] iter=3 t0=1798718190 t1=1798718193 rc=0 checked=15 open=[] closed=15 selesai=2026-12-31T19:56:33+08:00
+[B2] iter=4 t0=1798718443 t1=1798718446 rc=0 checked=15 open=[] closed=15 selesai=2026-12-31T20:00:46+08:00
+[B2] iter=5 t0=1798718696 t1=1798718699 rc=0 checked=15 open=[] closed=15 selesai=2026-12-31T20:04:59+08:00
+selesai=2026-12-31T20:04:59+08:00

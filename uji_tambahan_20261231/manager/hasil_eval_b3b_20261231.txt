@@ -1,0 +1,7 @@
+=== B3B_SSH4_DEFAULT (agent=001, pad_end=5, pad_tele_end=0) ===
+  iter 1: ssh_fail_tele=4(+pad:0) | alert>=5={'5503/L5': 4, '5760/L5': 4} | sub_ambang<5={}
+  iter 2: ssh_fail_tele=4(+pad:0) | alert>=5={'5503/L5': 4, '5760/L5': 4} | sub_ambang<5={}
+  iter 3: ssh_fail_tele=4(+pad:0) | alert>=5={'5503/L5': 4, '5760/L5': 4} | sub_ambang<5={}
+  iter 4: ssh_fail_tele=4(+pad:0) | alert>=5={'5503/L5': 4, '5760/L5': 4} | sub_ambang<5={}
+  iter 5: ssh_fail_tele=4(+pad:0) | alert>=5={'5503/L5': 4, '5760/L5': 4} | sub_ambang<5={}
+  RINGKASAN B3B_SSH4_DEFAULT: iterasi_dengan_alert>=5 = 5/5

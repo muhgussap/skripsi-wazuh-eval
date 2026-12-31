@@ -1,0 +1,23 @@
+=== B1_SHELL (agent=001, pad_end=5, pad_tele_end=0) ===
+  iter 1: exec_detection=48 | alert>=5={} | sub_ambang<5={'100310/L3': 4}
+  iter 2: exec_detection=30 | alert>=5={} | sub_ambang<5={'100310/L3': 4}
+  iter 3: exec_detection=30 | alert>=5={} | sub_ambang<5={'100310/L3': 4}
+  iter 4: exec_detection=30 | alert>=5={} | sub_ambang<5={'100310/L3': 4}
+  iter 5: exec_detection=30 | alert>=5={} | sub_ambang<5={'100310/L3': 4}
+  RINGKASAN B1_SHELL: iterasi_dengan_alert>=5 = 0/5
+
+=== B2_PORT (agent=001, pad_end=5, pad_tele_end=0) ===
+  iter 1: ipt_tele=15(+pad:0) | alert>=5={} | sub_ambang<5={'100210/L3': 15}
+  iter 2: ipt_tele=15(+pad:0) | alert>=5={} | sub_ambang<5={'100210/L3': 15}
+  iter 3: ipt_tele=15(+pad:0) | alert>=5={} | sub_ambang<5={'100210/L3': 15}
+  iter 4: ipt_tele=15(+pad:0) | alert>=5={} | sub_ambang<5={'100210/L3': 15}
+  iter 5: ipt_tele=15(+pad:0) | alert>=5={} | sub_ambang<5={'100210/L3': 15}
+  RINGKASAN B2_PORT: iterasi_dengan_alert>=5 = 0/5
+
+=== B3A_SSH4_TUNED (agent=001, pad_end=5, pad_tele_end=0) ===
+  iter 1: ssh_fail_tele=4(+pad:0) | alert>=5={} | sub_ambang<5={'5503/L4': 4, '5760/L4': 4}
+  iter 2: ssh_fail_tele=4(+pad:0) | alert>=5={} | sub_ambang<5={'5503/L4': 4, '5760/L4': 4}
+  iter 3: ssh_fail_tele=4(+pad:0) | alert>=5={} | sub_ambang<5={'5503/L4': 4, '5760/L4': 4}
+  iter 4: ssh_fail_tele=4(+pad:0) | alert>=5={} | sub_ambang<5={'5503/L4': 4, '5760/L4': 4}
+  iter 5: ssh_fail_tele=4(+pad:0) | alert>=5={} | sub_ambang<5={'5503/L4': 4, '5760/L4': 4}
+  RINGKASAN B3A_SSH4_TUNED: iterasi_dengan_alert>=5 = 0/5

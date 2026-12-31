@@ -1,0 +1,8 @@
+=== UJI B3a (r2): BATAS 4 PERCOBAAN SSH PADA TUNED (n=5, jeda=250s) ===
+uid=1001 user=targetuser mulai=2026-12-31T20:15:03+08:00
+[B3a-r2] iter=1 t0=1798719303 t1=1798719310 rc=0 wl=4 att=4 selesai=2026-12-31T20:15:10+08:00
+[B3a-r2] iter=2 t0=1798719560 t1=1798719567 rc=0 wl=4 att=4 selesai=2026-12-31T20:19:27+08:00
+[B3a-r2] iter=3 t0=1798719817 t1=1798719823 rc=0 wl=4 att=4 selesai=2026-12-31T20:23:43+08:00
+[B3a-r2] iter=4 t0=1798720073 t1=1798720080 rc=0 wl=4 att=4 selesai=2026-12-31T20:28:00+08:00
+[B3a-r2] iter=5 t0=1798720330 t1=1798720337 rc=0 wl=4 att=4 selesai=2026-12-31T20:32:17+08:00
+selesai=2026-12-31T20:32:17+08:00
