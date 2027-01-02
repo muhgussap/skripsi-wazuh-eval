@@ -15,3 +15,29 @@ ekstrak/
 # Berkas sistem OS / editor
 .DS_Store
 Thumbs.db
+
+# --- Berkas internal AI Agent & catatan kerja pra-final ---
+AGENTS.md
+AGENTS_*.md
+CATATAN_EKSEKUSI_*.md
+CATATAN_PEMBIMBING_*.md
+CATATAN_TEKNIS_*.md
+DRAF_CATATAN_TUNDA_*.md
+DRAF_AMANDEMEN_*.md
+DRAF_DAFTAR_TUNGGU_*.md
+DRAF_LAMPIRAN_*.md
+DRAF_PRAREG_EXT_*.md
+DRAF_PRAREG_RONDE_FINAL_2026-12-23.md
+DRAF_PROSEDUR_PEMBEKUAN_*.md
+DRAF_RENCANA_UJI_*.md
+DRAF_SPESIFIKASI_*.md
+catatan/catatan_reviewer_untuk_agent.md
+catatan/review_penguncian_baseline_untuk_agent.md
+catatan/review_2026-12-23_*.md
+catatan/review_2026-12-24_gate51_recheck_*.md
+catatan/review_2026-12-24_gate_v4_*.md
+rules/ext1_local_rules_DRAF_*.xml
+skrip/eval_ext_DRAF_*.py
+skrip/eval_ronde_v4_DRAF_*
+skrip/ronde_ext_v1_DRAF_*.sh
+skrip/uji_eval_v4_20261223/
