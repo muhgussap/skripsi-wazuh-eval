@@ -41,3 +41,22 @@ skrip/eval_ext_DRAF_*.py
 skrip/eval_ronde_v4_DRAF_*
 skrip/ronde_ext_v1_DRAF_*.sh
 skrip/uji_eval_v4_20261223/
+
+# --- Dokumen setup/sinkronisasi & catatan tahap pra-final (K01/H0/H0U) ---
+SETUP_OPENCODE.md
+SINKRON_PENULISAN.md
+BAHAN_SALINAN_H0_*.md
+CHECKPOINT_*.md
+INSTRUKSI_EKSEKUSI_*.md
+PRAREGISTRASI_H0_*.md
+PRAREGISTRASI_K01.md
+USULAN_PREFLIGHT_H0_*.md
+USULAN_RONDE_H0_*.md
+catatan/review_2026-12-01_*.md
+catatan/review_2026-12-03_*.md
+catatan/review_2026-12-09_*.md
+catatan/review_2026-12-12_*.md
+catatan/review_2026-12-13_*.md
+catatan/review_2026-12-19_*.md
+catatan/review_2026-12-21_*.md
+catatan/review_2026-12-22_*.md
